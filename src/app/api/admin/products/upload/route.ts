@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import jwt from 'jsonwebtoken'
 import * as XLSX from 'xlsx'
+import fs from 'fs'
+import path from 'path'
 
 export async function POST(request: NextRequest) {
   try {
@@ -118,25 +120,134 @@ export async function POST(request: NextRequest) {
       return product
     })
 
-    // In a real application, save to database
-    // For now, we'll simulate success and return the processed data
+    // Transform admin products to match our standard format
+    const standardProducts = processedProducts.map((product, index) => ({
+      id: `${product.category.toLowerCase()}-${product.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${Date.now()}-${index}`,
+      name: product.name,
+      category: product.category.toLowerCase(),
+      basePrice: product.basePrice,
+      finalPrice: product.finalPrice,
+      unit: product.unit,
+      moq: product.moq || product.minOrderQty,
+      description: product.description || `Premium quality ${product.name.toLowerCase()} for export`,
+      hsnCode: product.hsnCode || Math.floor(1000 + Math.random() * 9000).toString(),
+      exportGrade: product.exportGrade || 'A',
+      subsidy: product.subsidy || 5,
+      leadTime: product.leadTime || `${Math.floor(5 + Math.random() * 20)} days`,
+      specifications: product.specifications || 'Export quality specifications available on request',
+      image: null
+    }))
+
+    // Save to the same products.json file that the UI reads from
+    const dataDir = path.join(process.cwd(), 'data')
+    if (!fs.existsSync(dataDir)) {
+      fs.mkdirSync(dataDir, { recursive: true })
+    }
+
+    const productsFile = path.join(dataDir, 'products.json')
+    
+    // Load existing products if file exists
+    let existingProducts: any[] = []
+    if (fs.existsSync(productsFile)) {
+      try {
+        const existingData = fs.readFileSync(productsFile, 'utf8')
+        existingProducts = JSON.parse(existingData)
+      } catch (error) {
+        console.log('No existing products file found, creating new one')
+        existingProducts = []
+      }
+    }
+
+    // Create a map of existing products by name and category for efficient lookup
+    const existingProductsMap = new Map()
+    existingProducts.forEach(product => {
+      const key = `${product.name.toLowerCase()}-${product.category.toLowerCase()}`
+      existingProductsMap.set(key, product)
+    })
+
+    // Process new products: update existing or add new
+    let updatedCount = 0
+    let addedCount = 0
+    
+    const finalProcessedProducts = standardProducts.map(newProduct => {
+      const key = `${newProduct.name.toLowerCase()}-${newProduct.category.toLowerCase()}`
+      
+      if (existingProductsMap.has(key)) {
+        // Update existing product while preserving id and other metadata
+        const existingProduct = existingProductsMap.get(key)
+        updatedCount++
+        
+        return {
+          ...existingProduct,
+          basePrice: newProduct.basePrice,
+          finalPrice: newProduct.finalPrice,
+          subsidy: newProduct.subsidy,
+          moq: newProduct.moq,
+          unit: newProduct.unit,
+          description: newProduct.description || existingProduct.description,
+          specifications: newProduct.specifications || existingProduct.specifications,
+          hsnCode: newProduct.hsnCode || existingProduct.hsnCode,
+          exportGrade: newProduct.exportGrade || existingProduct.exportGrade,
+          leadTime: newProduct.leadTime || existingProduct.leadTime,
+          lastUpdated: new Date().toISOString(),
+          updatedBy: decoded.name || decoded.email
+        }
+      } else {
+        // Add new product
+        addedCount++
+        return {
+          ...newProduct,
+          createdAt: new Date().toISOString(),
+          lastUpdated: new Date().toISOString(),
+          createdBy: decoded.name || decoded.email
+        }
+      }
+    })
+
+    // Merge with existing products that weren't in the upload
+    const uploadedKeys = new Set(standardProducts.map(p => `${p.name.toLowerCase()}-${p.category.toLowerCase()}`))
+    const unchangedProducts = existingProducts.filter(product => {
+      const key = `${product.name.toLowerCase()}-${product.category.toLowerCase()}`
+      return !uploadedKeys.has(key)
+    })
+
+    // Combine all products
+    const allProducts = [...unchangedProducts, ...finalProcessedProducts]
+
+    // Save updated products to JSON file
+    fs.writeFileSync(productsFile, JSON.stringify(allProducts, null, 2))
+
+    console.log(`✅ Admin upload: Successfully processed ${standardProducts.length} products`)
+    console.log(`📝 Updated ${updatedCount} existing products`)
+    console.log(`➕ Added ${addedCount} new products`)
+    console.log(`📊 Total products in system: ${allProducts.length}`)
+
+    // Get unique categories
+    const categories = Array.from(new Set(allProducts.map(p => p.category)))
     
     // Log the upload activity
     const uploadLog = {
       timestamp: new Date().toISOString(),
       adminUser: decoded.name || decoded.email,
       fileName: file.name,
-      recordsProcessed: processedProducts.length,
+      recordsProcessed: standardProducts.length,
+      updatedCount,
+      addedCount,
+      totalProducts: allProducts.length,
       status: 'success'
     }
 
     return NextResponse.json({
       success: true,
-      message: `Successfully processed ${processedProducts.length} products`,
+      message: `Successfully processed ${standardProducts.length} products (${updatedCount} updated, ${addedCount} new)`,
       data: {
-        productsProcessed: processedProducts.length,
+        productsProcessed: standardProducts.length,
+        updatedCount,
+        addedCount,
+        totalProducts: allProducts.length,
+        categories,
         uploadLog,
-        sampleProducts: processedProducts.slice(0, 3) // Return first 3 for preview
+        sampleProducts: finalProcessedProducts.slice(0, 3) // Return first 3 for preview
       }
     })
 

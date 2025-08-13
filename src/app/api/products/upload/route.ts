@@ -104,22 +104,94 @@ export async function POST(request: NextRequest) {
       fs.mkdirSync(dataDir, { recursive: true })
     }
 
-    // Save products to JSON file
     const productsFile = path.join(dataDir, 'products.json')
-    fs.writeFileSync(productsFile, JSON.stringify(products, null, 2))
+    
+    // Load existing products if file exists
+    let existingProducts: any[] = []
+    if (fs.existsSync(productsFile)) {
+      try {
+        const existingData = fs.readFileSync(productsFile, 'utf8')
+        existingProducts = JSON.parse(existingData)
+      } catch (error) {
+        console.log('No existing products file found, creating new one')
+        existingProducts = []
+      }
+    }
+
+    // Create a map of existing products by name and category for efficient lookup
+    const existingProductsMap = new Map()
+    existingProducts.forEach(product => {
+      const key = `${product.name.toLowerCase()}-${product.category.toLowerCase()}`
+      existingProductsMap.set(key, product)
+    })
+
+    // Process new products: update existing or add new
+    let updatedCount = 0
+    let addedCount = 0
+    
+    const processedProducts = products.map(newProduct => {
+      const key = `${newProduct.name.toLowerCase()}-${newProduct.category.toLowerCase()}`
+      
+      if (existingProductsMap.has(key)) {
+        // Update existing product while preserving id and other metadata
+        const existingProduct = existingProductsMap.get(key)
+        updatedCount++
+        
+        return {
+          ...existingProduct,
+          basePrice: newProduct.basePrice,
+          finalPrice: newProduct.finalPrice,
+          subsidy: newProduct.subsidy,
+          moq: newProduct.moq,
+          unit: newProduct.unit,
+          description: newProduct.description || existingProduct.description,
+          specifications: newProduct.specifications || existingProduct.specifications,
+          hsnCode: newProduct.hsnCode || existingProduct.hsnCode,
+          exportGrade: newProduct.exportGrade || existingProduct.exportGrade,
+          leadTime: newProduct.leadTime || existingProduct.leadTime,
+          lastUpdated: new Date().toISOString()
+        }
+      } else {
+        // Add new product
+        addedCount++
+        return {
+          ...newProduct,
+          createdAt: new Date().toISOString(),
+          lastUpdated: new Date().toISOString()
+        }
+      }
+    })
+
+    // Merge with existing products that weren't in the upload
+    const uploadedKeys = new Set(products.map(p => `${p.name.toLowerCase()}-${p.category.toLowerCase()}`))
+    const unchangedProducts = existingProducts.filter(product => {
+      const key = `${product.name.toLowerCase()}-${product.category.toLowerCase()}`
+      return !uploadedKeys.has(key)
+    })
+
+    // Combine all products
+    const finalProducts = [...unchangedProducts, ...processedProducts]
+
+    // Save updated products to JSON file
+    fs.writeFileSync(productsFile, JSON.stringify(finalProducts, null, 2))
 
     // Get unique categories
-    const categories = Array.from(new Set(products.map(p => p.category)))
+    const categories = Array.from(new Set(finalProducts.map(p => p.category)))
 
     console.log(`✅ Successfully processed ${products.length} products from Excel`)
-    console.log(`📂 Categories: ${categories.join(', ')}`)
+    console.log(`📝 Updated ${updatedCount} existing products`)
+    console.log(`➕ Added ${addedCount} new products`)
+    console.log(`� Total products in system: ${finalProducts.length}`)
+    console.log(`�📂 Categories: ${categories.join(', ')}`)
 
     return NextResponse.json({
       success: true,
-      message: `Successfully uploaded ${products.length} products`,
-      count: products.length,
+      message: `Successfully processed ${products.length} products (${updatedCount} updated, ${addedCount} new)`,
+      totalProducts: finalProducts.length,
+      updatedCount,
+      addedCount,
       categories,
-      products: products.slice(0, 3) // Return first 3 products as preview
+      products: processedProducts.slice(0, 5) // Return first 5 processed products as preview
     })
 
   } catch (error) {

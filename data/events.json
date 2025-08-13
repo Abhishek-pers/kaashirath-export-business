@@ -4033,5 +4033,1202 @@
     "metadata": {
       "timestamp": "2025-08-13T15:57:03.542Z"
     }
+  },
+  {
+    "id": "event_1755100993810_xdty603av",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/products/textiles",
+    "data": {},
+    "timestamp": "2025-08-13T16:03:12.539Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "referrer": "http://localhost:3002/products/textiles",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T16:03:13.810Z"
+    }
+  },
+  {
+    "id": "event_1755100995440_4op96bl87",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/products/textiles",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T16:03:13.920Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "referrer": "http://localhost:3002/products/textiles",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T16:03:15.440Z"
+    }
+  },
+  {
+    "id": "event_1755100998457_8hrgjqhdl",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/products/textiles",
+    "data": {},
+    "timestamp": "2025-08-13T16:03:18.360Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "referrer": "http://localhost:3002/products/textiles",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T16:03:18.457Z"
+    }
+  },
+  {
+    "id": "event_1755100998592_0wyk7h6lt",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/products/textiles",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T16:03:18.550Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "referrer": "http://localhost:3002/products/textiles",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T16:03:18.592Z"
+    }
+  },
+  {
+    "id": "event_1755101029892_5p684tyhq",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/products/garments",
+    "data": {},
+    "timestamp": "2025-08-13T16:03:49.743Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "referrer": "http://localhost:3002/products/garments",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T16:03:49.892Z"
+    }
+  },
+  {
+    "id": "event_1755101030062_8l627plsv",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/products/garments",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T16:03:49.744Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "referrer": "http://localhost:3002/products/garments",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T16:03:50.062Z"
+    }
+  },
+  {
+    "id": "event_1755101037190_hqsm1gw9v",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/products/spices",
+    "data": {},
+    "timestamp": "2025-08-13T16:03:57.054Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "referrer": "http://localhost:3002/products/spices",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T16:03:57.190Z"
+    }
+  },
+  {
+    "id": "event_1755101037360_n30v87eja",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/products/spices",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T16:03:57.055Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "referrer": "http://localhost:3002/products/spices",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T16:03:57.360Z"
+    }
+  },
+  {
+    "id": "event_1755101044808_93hybo3sh",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/products/vegetables",
+    "data": {},
+    "timestamp": "2025-08-13T16:04:04.573Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "referrer": "http://localhost:3002/products/vegetables",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T16:04:04.809Z"
+    }
+  },
+  {
+    "id": "event_1755101044975_83h5kapny",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/products/vegetables",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T16:04:04.574Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": "http://localhost:3002/products/vegetables",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T16:04:04.975Z"
+    }
+  },
+  {
+    "id": "event_1755101053037_w87zu2cgi",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/products/grains",
+    "data": {},
+    "timestamp": "2025-08-13T16:04:10.330Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "referrer": "http://localhost:3002/products/grains",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T16:04:13.037Z"
+    }
+  },
+  {
+    "id": "event_1755101053212_5idbivha9",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/products/grains",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T16:04:10.331Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "referrer": "http://localhost:3002/products/grains",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T16:04:13.212Z"
+    }
+  },
+  {
+    "id": "event_1755101080649_i9dy7s20j",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/",
+    "data": {},
+    "timestamp": "2025-08-13T16:04:40.414Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "referrer": "http://localhost:3002/",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T16:04:40.649Z"
+    }
+  },
+  {
+    "id": "event_1755101080824_wjmpjf6bb",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T16:04:40.414Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "referrer": "http://localhost:3002/",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T16:04:40.824Z"
+    }
+  },
+  {
+    "id": "event_1755101100340_ewlf1iot5",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/contact",
+    "data": {},
+    "timestamp": "2025-08-13T16:05:00.121Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "referrer": "http://localhost:3002/contact",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T16:05:00.340Z"
+    }
+  },
+  {
+    "id": "event_1755101100490_wj9jrvkv0",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/contact",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T16:05:00.123Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "referrer": "http://localhost:3002/contact",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T16:05:00.490Z"
+    }
+  },
+  {
+    "id": "event_1755101238807_qd6rugn8p",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/",
+    "data": {},
+    "timestamp": "2025-08-13T16:07:16.561Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "referrer": "http://localhost:3000/",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T16:07:18.808Z"
+    }
+  },
+  {
+    "id": "event_1755101238867_fdaf68im7",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T16:07:18.777Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "referrer": "http://localhost:3000/",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T16:07:18.867Z"
+    }
+  },
+  {
+    "id": "event_1755101242620_3h8tfmuxf",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "page_view",
+    "page": "/",
+    "data": {},
+    "timestamp": "2025-08-13T16:07:22.566Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "referrer": "http://localhost:3000/",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T16:07:22.620Z"
+    }
+  },
+  {
+    "id": "event_1755101242771_9rbokh4a3",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "user_login",
+    "page": "/",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T16:07:22.695Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "referrer": "http://localhost:3000/",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T16:07:22.771Z"
+    }
+  },
+  {
+    "id": "event_1755101245599_ditu9tr66",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "page_view",
+    "page": "/faq",
+    "data": {},
+    "timestamp": "2025-08-13T16:07:25.561Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "referrer": "http://localhost:3000/faq",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T16:07:25.599Z"
+    }
+  },
+  {
+    "id": "event_1755101245637_y37ml21fv",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "user_login",
+    "page": "/faq",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T16:07:25.562Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "referrer": "http://localhost:3000/faq",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T16:07:25.637Z"
+    }
+  },
+  {
+    "id": "event_1755101260894_irx6l012e",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "page_view",
+    "page": "/about",
+    "data": {},
+    "timestamp": "2025-08-13T16:07:40.506Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "referrer": "http://localhost:3000/about",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T16:07:40.894Z"
+    }
+  },
+  {
+    "id": "event_1755101261171_p5d8ms7fn",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "user_login",
+    "page": "/about",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T16:07:40.507Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "referrer": "http://localhost:3000/about",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T16:07:41.171Z"
+    }
+  },
+  {
+    "id": "event_1755101274918_s9fqr2nya",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "page_view",
+    "page": "/",
+    "data": {},
+    "timestamp": "2025-08-13T16:07:54.773Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "referrer": "http://localhost:3000/",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T16:07:54.918Z"
+    }
+  },
+  {
+    "id": "event_1755101275081_xq4nr2zmw",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "user_login",
+    "page": "/",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T16:07:54.774Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "referrer": "http://localhost:3000/",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T16:07:55.081Z"
+    }
+  },
+  {
+    "id": "event_1755101283423_ytkuwy1b6",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "page_view",
+    "page": "/government-subsidy",
+    "data": {},
+    "timestamp": "2025-08-13T16:08:03.154Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "referrer": "http://localhost:3000/government-subsidy",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T16:08:03.423Z"
+    }
+  },
+  {
+    "id": "event_1755101283568_y2mtzw7oa",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "user_login",
+    "page": "/government-subsidy",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T16:08:03.154Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": "http://localhost:3000/government-subsidy",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T16:08:03.568Z"
+    }
+  },
+  {
+    "id": "event_1755101432166_pllo7v5cv",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "page_view",
+    "page": "/products/textiles",
+    "data": {},
+    "timestamp": "2025-08-13T16:10:26.353Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": "http://localhost:3000/products/textiles",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T16:10:32.166Z"
+    }
+  },
+  {
+    "id": "event_1755101432423_daal0jlzn",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "user_login",
+    "page": "/products/textiles",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T16:10:31.943Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "referrer": "http://localhost:3000/products/textiles",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T16:10:32.423Z"
+    }
+  },
+  {
+    "id": "event_1755101520879_r01b7v1ur",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "page_view",
+    "page": "/products",
+    "data": {},
+    "timestamp": "2025-08-13T16:11:55.841Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": "http://localhost:3000/products",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T16:12:00.880Z"
+    }
+  },
+  {
+    "id": "event_1755101521145_h7e7ezzgg",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "user_login",
+    "page": "/products",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T16:12:00.721Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "referrer": "http://localhost:3000/products",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T16:12:01.145Z"
+    }
+  },
+  {
+    "id": "event_1755101787541_06uai74ev",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/dashboard",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T16:16:24.551Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "referrer": "http://localhost:3000/dashboard",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T16:16:27.541Z"
+    }
+  },
+  {
+    "id": "event_1755101787608_adoeh0ft0",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/dashboard",
+    "data": {},
+    "timestamp": "2025-08-13T16:16:24.549Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "referrer": "http://localhost:3000/dashboard",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T16:16:27.608Z"
+    }
+  },
+  {
+    "id": "event_1755102018595_ux7onpxed",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "page_view",
+    "page": "/products/textiles",
+    "data": {},
+    "timestamp": "2025-08-13T16:20:15.441Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "referrer": "http://localhost:3000/products/textiles",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T16:20:18.596Z"
+    }
+  },
+  {
+    "id": "event_1755102026618_znqq113mt",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "user_login",
+    "page": "/products/textiles",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T16:20:19.989Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "referrer": "http://localhost:3000/products/textiles",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T16:20:26.621Z"
+    }
+  },
+  {
+    "id": "event_1755102282391_x39pykedt",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/products/textiles",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T16:24:38.497Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "referrer": "http://localhost:3000/products/textiles",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T16:24:42.392Z"
+    }
+  },
+  {
+    "id": "event_1755102282446_00een17kn",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/products/textiles",
+    "data": {},
+    "timestamp": "2025-08-13T16:24:38.496Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "referrer": "http://localhost:3000/products/textiles",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T16:24:42.446Z"
+    }
+  },
+  {
+    "id": "event_1755102300667_zfgjeapjh",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/products/vegetables",
+    "data": {},
+    "timestamp": "2025-08-13T16:25:00.077Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "referrer": "http://localhost:3000/products/vegetables",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T16:25:00.667Z"
+    }
+  },
+  {
+    "id": "event_1755102300990_61sx4lvzn",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/products/vegetables",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T16:25:00.079Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "referrer": "http://localhost:3000/products/vegetables",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T16:25:00.991Z"
+    }
+  },
+  {
+    "id": "event_1755102330903_lgpzjzh16",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/products/grains",
+    "data": {},
+    "timestamp": "2025-08-13T16:25:30.591Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": "http://localhost:3000/products/grains",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T16:25:30.903Z"
+    }
+  },
+  {
+    "id": "event_1755102331084_mwki7m6qy",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/products/grains",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T16:25:30.593Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "referrer": "http://localhost:3000/products/grains",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T16:25:31.084Z"
+    }
   }
 ]

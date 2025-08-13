@@ -13,26 +13,28 @@ export async function GET(request: NextRequest) {
     const limit = parseInt(url.searchParams.get('limit') || '12')
     const search = url.searchParams.get('search')
 
-    // Try to load products from file if not in memory
-    if (products.length === 0) {
-      try {
-        const dataDir = join(process.cwd(), 'data')
-        const filePath = join(dataDir, 'products.json')
-        
-        if (existsSync(filePath)) {
-          const fileContent = await readFile(filePath, 'utf-8')
-          products = JSON.parse(fileContent)
-        } else {
-          // Load default sample products if no uploaded data exists
-          products = getSampleProducts()
-        }
-      } catch (error) {
-        console.log('Loading sample products as fallback')
-        products = getSampleProducts()
+    // Always read fresh data from file to get latest uploads
+    let currentProducts: any[] = []
+    
+    try {
+      const dataDir = join(process.cwd(), 'data')
+      const filePath = join(dataDir, 'products.json')
+      
+      if (existsSync(filePath)) {
+        const fileContent = await readFile(filePath, 'utf-8')
+        currentProducts = JSON.parse(fileContent)
+        console.log(`📖 Loaded ${currentProducts.length} products from uploaded data`)
+      } else {
+        // Load default sample products if no uploaded data exists
+        currentProducts = getSampleProducts()
+        console.log(`📦 Using ${currentProducts.length} sample products (no uploads yet)`)
       }
+    } catch (error) {
+      console.log('Loading sample products as fallback due to error:', error)
+      currentProducts = getSampleProducts()
     }
 
-    let filteredProducts = [...products]
+    let filteredProducts = [...currentProducts]
 
     // Filter by category
     if (category && category !== 'all') {
@@ -56,7 +58,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       products: limitedProducts,
       total: filteredProducts.length,
-      categories: Array.from(new Set(products.map(p => p.category))),
+      categories: Array.from(new Set(currentProducts.map(p => p.category))),
       hasMore: filteredProducts.length > limit
     })
 
