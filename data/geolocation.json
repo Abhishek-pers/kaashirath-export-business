@@ -2327,5 +2327,243 @@
     "isNewVisitor": false,
     "referrer": "http://localhost:3004/",
     "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T15:51:40.232Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": 1,
+    "page": "/",
+    "duration": 3607460,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3004/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T15:51:41.155Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": 1,
+    "page": "/",
+    "duration": 3608383,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3004/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T15:52:10.677Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": 1,
+    "page": "/",
+    "duration": 3637905,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3004/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T15:52:10.779Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": 1,
+    "page": "/",
+    "duration": 3638007,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3004/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T15:54:45.416Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": 1,
+    "page": "/products/textiles",
+    "duration": 3792644,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3003/products/textiles",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T15:54:48.291Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": 1,
+    "page": "/products/textiles",
+    "duration": 3795519,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3003/products/textiles",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T15:54:51.072Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": 1,
+    "page": "/products/textiles",
+    "duration": 3798300,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3003/products/textiles",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T15:54:51.302Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": 1,
+    "page": "/products/textiles",
+    "duration": 3798530,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3003/products/textiles",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T15:56:01.168Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 1,
+    "page": "/products/textiles",
+    "duration": 3318914,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/products/textiles",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T15:56:14.825Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 1,
+    "page": "/products/spices",
+    "duration": 3332571,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/products/spices",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T15:56:28.946Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 1,
+    "page": "/products/vegetables",
+    "duration": 3346692,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/products/vegetables",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T15:56:41.928Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 1,
+    "page": "/products/grains",
+    "duration": 3359674,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/products/grains",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T15:56:54.414Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 1,
+    "page": "/products/garments",
+    "duration": 3372160,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/products/garments",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T15:57:03.402Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 1,
+    "page": "/products/textiles",
+    "duration": 3381148,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/products/textiles",
+    "businessPotential": "medium"
   }
 ]
