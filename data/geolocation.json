@@ -3534,5 +3534,1909 @@
     "isNewVisitor": false,
     "referrer": "http://localhost:3001/contact?type=quote",
     "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:04:44.598Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/contact",
+    "duration": 7991826,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/contact?type=quote",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:04:44.245Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/",
+    "duration": 7991473,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:04:44.353Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/government-subsidy",
+    "duration": 7991581,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3000/government-subsidy",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:05:15.124Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/",
+    "duration": 8022352,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:05:15.396Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/government-subsidy",
+    "duration": 8022624,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3000/government-subsidy",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:05:15.528Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/contact",
+    "duration": 8022756,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/contact?type=quote",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:05:46.912Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/",
+    "duration": 8054140,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:05:47.486Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/contact",
+    "duration": 8054714,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/contact?type=quote",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:05:47.747Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/government-subsidy",
+    "duration": 8054975,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3000/government-subsidy",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:06:00.454Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/contact",
+    "duration": 8067682,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/contact?type=quote",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:06:00.825Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/",
+    "duration": 8068053,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:06:46.741Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/",
+    "duration": 8113969,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:06:48.269Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/contact",
+    "duration": 8115497,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/contact?type=quote",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:06:48.483Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/government-subsidy",
+    "duration": 8115711,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3000/government-subsidy",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:07:28.593Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/government-subsidy",
+    "duration": 8155821,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3000/government-subsidy",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:07:28.628Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/",
+    "duration": 8155856,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:07:29.230Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/contact",
+    "duration": 8156458,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/contact?type=quote",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:08:20.616Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/",
+    "duration": 8207844,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:08:21.752Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/contact",
+    "duration": 8208980,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/contact?type=quote",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:08:22.023Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/government-subsidy",
+    "duration": 8209251,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3000/government-subsidy",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:08:35.257Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/",
+    "duration": 8222485,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:08:35.428Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/contact",
+    "duration": 8222656,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/contact?type=quote",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:08:51.824Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/",
+    "duration": 8239052,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:08:52.374Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/contact",
+    "duration": 8239602,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/contact?type=quote",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:09:10.985Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/",
+    "duration": 8258213,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:09:11.143Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/government-subsidy",
+    "duration": 8258371,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3000/government-subsidy",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:09:11.630Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/contact",
+    "duration": 8258858,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/contact?type=quote",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:09:26.483Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/",
+    "duration": 8273711,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:09:27.231Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/contact",
+    "duration": 8274459,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/contact?type=quote",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:09:39.317Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/",
+    "duration": 8286545,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:09:40.030Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/government-subsidy",
+    "duration": 8287258,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3000/government-subsidy",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:09:40.177Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/contact",
+    "duration": 8287405,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/contact?type=quote",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:09:51.928Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/",
+    "duration": 8299156,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:09:52.503Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/government-subsidy",
+    "duration": 8299731,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3000/government-subsidy",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:09:52.784Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/contact",
+    "duration": 8300012,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/contact?type=quote",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:10:10.369Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/government-subsidy",
+    "duration": 8317597,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3000/government-subsidy",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:10:22.566Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/",
+    "duration": 8329794,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:10:38.308Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/",
+    "duration": 8345536,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:10:39.245Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/contact",
+    "duration": 8346473,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/contact?type=quote",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:13:26.524Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/",
+    "duration": 8513752,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:13:28.333Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/contact",
+    "duration": 8515561,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/contact?type=quote",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:13:29.612Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/government-subsidy",
+    "duration": 8516840,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3000/government-subsidy",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:13:38.969Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/",
+    "duration": 8526197,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:13:39.466Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/contact",
+    "duration": 8526694,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/contact?type=quote",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:14:19.277Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/",
+    "duration": 8566505,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:14:20.700Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/contact",
+    "duration": 8567928,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/contact?type=quote",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:17:09.659Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": null,
+    "page": "/",
+    "duration": 8187405,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3000/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:17:20.273Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": null,
+    "page": "/products/spices",
+    "duration": 8198019,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3000/products/spices",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:17:37.213Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/",
+    "duration": 8764441,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:17:39.062Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/contact",
+    "duration": 8766290,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/contact?type=quote",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:19:14.655Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/products/textiles",
+    "duration": 8861883,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3000/products/textiles",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:19:15.351Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": null,
+    "page": "/products/spices",
+    "duration": 8313097,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3000/products/spices",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:19:15.664Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/government-subsidy",
+    "duration": 8862892,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3000/government-subsidy",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:19:39.810Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/contact",
+    "duration": 8887038,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/contact?type=quote",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:21:12.269Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": null,
+    "page": "/",
+    "duration": 8430015,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:21:32.059Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": null,
+    "page": "/products/spices",
+    "duration": 8449805,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/products/spices",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:21:48.196Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": null,
+    "page": "/products/spices",
+    "duration": 8465942,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/products/spices",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:21:50.212Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": null,
+    "page": "/login",
+    "duration": 8467958,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/login",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:22:08.297Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/login",
+    "duration": 8486043,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/login",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:22:11.537Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/dashboard",
+    "duration": 8489283,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/dashboard",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:22:11.539Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/dashboard",
+    "duration": 8489285,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/dashboard",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:22:16.534Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/products/spices",
+    "duration": 8494280,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/products/spices",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:22:16.535Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/products/spices",
+    "duration": 8494281,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/products/spices",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:22:27.709Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/cart",
+    "duration": 8505455,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/cart",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:22:27.710Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/cart",
+    "duration": 8505456,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/cart",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:22:32.241Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/products",
+    "duration": 8509987,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/products",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:22:32.241Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/products",
+    "duration": 8509987,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/products",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:22:39.260Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/products/vegetables",
+    "duration": 8517006,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/products/vegetables",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:22:39.260Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/products/vegetables",
+    "duration": 8517006,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/products/vegetables",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:23:11.019Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/checkout",
+    "duration": 8548765,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/checkout",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:23:13.532Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/checkout",
+    "duration": 8551278,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/checkout",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:23:13.731Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/products",
+    "duration": 8551477,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/products",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:23:13.732Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/products",
+    "duration": 8551478,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/products",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:26:47.809Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/",
+    "duration": 9315037,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:26:48.781Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/products/textiles",
+    "duration": 9316009,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3000/products/textiles",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:26:48.842Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/",
+    "duration": 8766588,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:26:49.705Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/",
+    "duration": 8767451,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:27:00.691Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/",
+    "duration": 9327919,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:27:02.526Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/products/textiles",
+    "duration": 9329754,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3000/products/textiles",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:27:02.652Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/contact",
+    "duration": 9329880,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/contact?type=quote",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:27:06.498Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/products/vegetables",
+    "duration": 8784244,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/products/vegetables",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:27:06.595Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/",
+    "duration": 8784341,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:27:06.716Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/products/vegetables",
+    "duration": 8784462,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/products/vegetables",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:27:06.823Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/",
+    "duration": 8784569,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:27:06.983Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/products",
+    "duration": 8784729,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/products",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:27:07.052Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/products",
+    "duration": 8784798,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/products",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:27:07.220Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/products",
+    "duration": 8784966,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/products",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:27:07.248Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/products",
+    "duration": 8784994,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/products",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:27:15.611Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/",
+    "duration": 9342839,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:27:15.781Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/products/textiles",
+    "duration": 9343009,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3000/products/textiles",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:27:17.040Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/contact",
+    "duration": 9344268,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/contact?type=quote",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:27:25.226Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/products/vegetables",
+    "duration": 8802972,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/products/vegetables",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:27:25.513Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "userId": 2,
+    "page": "/products/vegetables",
+    "duration": 8803259,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3002/products/vegetables",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:27:25.753Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/",
+    "duration": 9352981,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:27:26.364Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/contact",
+    "duration": 9353592,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/contact?type=quote",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:29:06.128Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/",
+    "duration": 9453356,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3003/",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:29:32.806Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/products/spices",
+    "duration": 9480034,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3003/products/spices",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:29:36.224Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/products/spices",
+    "duration": 9483452,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3003/products/spices",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:29:37.525Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/products/spices",
+    "duration": 9484753,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3003/products/spices",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:29:38.701Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/products/spices",
+    "duration": 9485929,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3003/products/spices",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:29:45.813Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/cart",
+    "duration": 9493041,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3003/cart",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:29:49.948Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": null,
+    "page": "/login",
+    "duration": 9497176,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3003/login",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:30:08.676Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": 2,
+    "page": "/login",
+    "duration": 9515904,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3003/login",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:30:11.531Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": 2,
+    "page": "/dashboard",
+    "duration": 9518759,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3003/dashboard",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:30:11.531Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": 2,
+    "page": "/dashboard",
+    "duration": 9518759,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3003/dashboard",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:30:19.090Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": 2,
+    "page": "/cart",
+    "duration": 9526318,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3003/cart",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:30:19.091Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": 2,
+    "page": "/cart",
+    "duration": 9526319,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3003/cart",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:30:24.671Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": 2,
+    "page": "/checkout",
+    "duration": 9531899,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3003/checkout",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:30:24.672Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": 2,
+    "page": "/checkout",
+    "duration": 9531900,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3003/checkout",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:31:15.723Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": 2,
+    "page": "/checkout",
+    "duration": 9582951,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3003/checkout",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:31:18.152Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": 2,
+    "page": "/products",
+    "duration": 9585380,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3003/products",
+    "businessPotential": "medium"
+  },
+  {
+    "timestamp": "2025-08-13T17:31:18.153Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": 2,
+    "page": "/products",
+    "duration": 9585381,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3003/products",
+    "businessPotential": "medium"
   }
 ]

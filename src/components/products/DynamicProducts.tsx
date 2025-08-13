@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { Star, ShoppingBag } from 'lucide-react'
 import { motion } from 'framer-motion'
+import { useCart, cartHelpers, CartItem } from '../../contexts/CartContext'
 
 interface Product {
   id: string
@@ -77,6 +78,7 @@ export default function DynamicProducts({
   subtitle = 'Government Subsidized Export Quality Products',
   limit = 12 
 }: DynamicProductsProps) {
+  const { dispatch } = useCart()
   const [products, setProducts] = useState<Product[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -130,6 +132,26 @@ export default function DynamicProducts({
     setSelectedQuantities(prev => ({
       ...prev,
       [productId]: quantity
+    }))
+  }
+
+  const handleAddToCart = (product: Product) => {
+    const quantity = selectedQuantities[product.id] || product.moq
+    const cartItem: CartItem = {
+      id: `excel-${product.id}`,
+      name: product.name,
+      category: product.category,
+      price: product.finalPrice,
+      unit: product.unit,
+      quantity,
+      minOrderQty: product.moq
+    }
+    cartHelpers.addItem(dispatch, cartItem)
+    
+    // Reset quantity after adding to cart
+    setSelectedQuantities(prev => ({
+      ...prev,
+      [product.id]: product.moq
     }))
   }
 
@@ -282,6 +304,7 @@ export default function DynamicProducts({
 
                 {/* Add to Cart Button */}
                 <button
+                  onClick={() => handleAddToCart(product)}
                   className="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-4 rounded-lg transition-all duration-300 flex items-center justify-center space-x-2 transform hover:scale-105"
                 >
                   <ShoppingBag className="w-4 h-4" />
