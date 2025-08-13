@@ -2,6 +2,28 @@
 
 import React, { createContext, useContext, useReducer, useEffect } from 'react'
 
+// Enhanced tracking function
+const trackCartEvent = (action: string, data: any) => {
+  if (typeof window !== 'undefined') {
+    fetch('/api/analytics/track', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        event: action,
+        page: window.location.pathname,
+        data: {
+          ...data,
+          timestamp: new Date().toISOString(),
+          cartAction: true,
+          devicePixelRatio: window.devicePixelRatio,
+          screenResolution: `${window.screen.width}x${window.screen.height}`,
+          viewportSize: `${window.innerWidth}x${window.innerHeight}`
+        }
+      })
+    }).catch(console.error)
+  }
+}
+
 export interface CartItem {
   id: string
   name: string
@@ -178,21 +200,51 @@ export function useCart() {
 export const cartHelpers = {
   addItem: (dispatch: React.Dispatch<CartAction>, item: CartItem) => {
     dispatch({ type: 'ADD_ITEM', payload: item })
+    trackCartEvent('add_to_cart', {
+      productId: item.id,
+      product: item.name,
+      category: item.category,
+      price: item.price,
+      quantity: item.quantity,
+      productTotal: item.price * item.quantity
+    })
   },
 
   removeItem: (dispatch: React.Dispatch<CartAction>, id: string) => {
     dispatch({ type: 'REMOVE_ITEM', payload: id })
+    trackCartEvent('remove_from_cart', {
+      productId: id
+    })
   },
 
   updateQuantity: (dispatch: React.Dispatch<CartAction>, id: string, quantity: number) => {
     dispatch({ type: 'UPDATE_QUANTITY', payload: { id, quantity } })
+    trackCartEvent('update_quantity', {
+      productId: id,
+      quantity: quantity
+    })
   },
 
   clearCart: (dispatch: React.Dispatch<CartAction>) => {
     dispatch({ type: 'CLEAR_CART' })
+    trackCartEvent('clear_cart', {})
   },
 
   toggleCart: (dispatch: React.Dispatch<CartAction>) => {
     dispatch({ type: 'TOGGLE_CART' })
+  },
+
+  startCheckout: (dispatch: React.Dispatch<CartAction>, cartState: CartState) => {
+    trackCartEvent('checkout_start', {
+      cartTotal: cartState.totalAmount,
+      cartItemCount: cartState.totalItems,
+      items: cartState.items.map(item => ({
+        productId: item.id,
+        product: item.name,
+        category: item.category,
+        quantity: item.quantity,
+        price: item.price
+      }))
+    })
   }
 }

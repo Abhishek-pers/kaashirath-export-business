@@ -1,0 +1,3647 @@
+[
+  {
+    "id": "event_1755096696286_3c54i2bls",
+    "sessionId": "demo_session_48_1755096696277",
+    "event": "add_to_cart",
+    "page": "/",
+    "data": {
+      "product": "Wheat Grains",
+      "price": 3258,
+      "quantity": 3
+    },
+    "timestamp": "2025-07-30T18:21:39.471Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "85.41.5.143",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696307_m3zctpo2z",
+    "sessionId": "demo_session_49_1755096696295",
+    "event": "contact_form",
+    "page": "/products/vegetables",
+    "data": {},
+    "timestamp": "2025-08-04T16:23:13.209Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "242.53.221.214",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696325_mrrost7j3",
+    "sessionId": "demo_session_50_1755096696314",
+    "event": "search",
+    "page": "/about",
+    "data": {
+      "searchQuery": "spices"
+    },
+    "timestamp": "2025-08-01T10:07:06.962Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "199.67.64.188",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696389_wovtrgjya",
+    "sessionId": "demo_session_51_1755096696375",
+    "event": "add_to_cart",
+    "page": "/contact",
+    "data": {
+      "product": "Fresh Vegetables",
+      "price": 42414,
+      "quantity": 2
+    },
+    "timestamp": "2025-07-20T23:56:59.974Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "243.64.97.3",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696425_uclfdifzx",
+    "sessionId": "demo_session_52_1755096696414",
+    "event": "add_to_cart",
+    "page": "/products/spices",
+    "data": {
+      "product": "Fresh Vegetables",
+      "price": 27407,
+      "quantity": 1
+    },
+    "timestamp": "2025-08-03T18:59:49.553Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "74.186.65.35",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696447_z4fre3gv6",
+    "sessionId": "demo_session_53_1755096696437",
+    "event": "page_view",
+    "page": "/products/textiles",
+    "data": {},
+    "timestamp": "2025-08-12T13:02:08.836Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "226.215.223.186",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696462_43gszoqrd",
+    "sessionId": "demo_session_54_1755096696454",
+    "event": "search",
+    "page": "/products/spices",
+    "data": {
+      "searchQuery": "wholesale"
+    },
+    "timestamp": "2025-08-07T08:46:26.029Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "85.132.18.229",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696476_wxvgmkzn3",
+    "sessionId": "demo_session_55_1755096696468",
+    "event": "search",
+    "page": "/",
+    "data": {
+      "searchQuery": "garments"
+    },
+    "timestamp": "2025-07-31T14:39:07.454Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "37.239.37.168",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696491_rjmi6hq53",
+    "sessionId": "demo_session_56_1755096696480",
+    "event": "page_view",
+    "page": "/products/spices",
+    "data": {},
+    "timestamp": "2025-07-29T10:46:28.503Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "205.195.193.117",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696510_nfn9wslgl",
+    "sessionId": "demo_session_57_1755096696500",
+    "event": "add_to_cart",
+    "page": "/products/spices",
+    "data": {
+      "product": "Handicraft Items",
+      "price": 42681,
+      "quantity": 5
+    },
+    "timestamp": "2025-07-18T22:27:17.064Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "166.138.170.206",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696530_erdprnk1e",
+    "sessionId": "demo_session_58_1755096696521",
+    "event": "search",
+    "page": "/contact",
+    "data": {
+      "searchQuery": "spices"
+    },
+    "timestamp": "2025-08-07T19:27:47.729Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "126.193.215.199",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696543_objukoxus",
+    "sessionId": "demo_session_59_1755096696535",
+    "event": "search",
+    "page": "/products/textiles",
+    "data": {
+      "searchQuery": "garments"
+    },
+    "timestamp": "2025-07-31T20:54:44.938Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "219.40.97.33",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696560_na8nqi1ym",
+    "sessionId": "demo_session_60_1755096696551",
+    "event": "page_view",
+    "page": "/about",
+    "data": {},
+    "timestamp": "2025-08-02T22:06:38.238Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "246.57.32.194",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696570_1v0zsst2d",
+    "sessionId": "demo_session_61_1755096696563",
+    "event": "product_view",
+    "page": "/government-subsidy",
+    "data": {
+      "product": "Cotton Textile"
+    },
+    "timestamp": "2025-07-20T08:56:57.174Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "191.110.67.48",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696579_veq7wn47q",
+    "sessionId": "demo_session_62_1755096696574",
+    "event": "add_to_cart",
+    "page": "/about",
+    "data": {
+      "product": "Fresh Vegetables",
+      "price": 13239,
+      "quantity": 3
+    },
+    "timestamp": "2025-07-26T15:05:47.179Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "2.35.84.32",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696587_vodb98xx9",
+    "sessionId": "demo_session_63_1755096696582",
+    "event": "contact_form",
+    "page": "/",
+    "data": {},
+    "timestamp": "2025-08-06T13:45:52.625Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "140.188.86.13",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696594_beyd9vsy1",
+    "sessionId": "demo_session_64_1755096696589",
+    "event": "contact_form",
+    "page": "/products/textiles",
+    "data": {},
+    "timestamp": "2025-07-23T10:31:19.275Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "89.196.16.154",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696601_wh9i0bm9m",
+    "sessionId": "demo_session_65_1755096696596",
+    "event": "page_view",
+    "page": "/government-subsidy",
+    "data": {},
+    "timestamp": "2025-08-02T18:54:34.472Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "99.146.214.97",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696609_n60dmrbju",
+    "sessionId": "demo_session_66_1755096696604",
+    "event": "search",
+    "page": "/",
+    "data": {
+      "searchQuery": "wholesale"
+    },
+    "timestamp": "2025-07-15T10:20:09.380Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "226.140.137.178",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696615_r8tjoefw3",
+    "sessionId": "demo_session_67_1755096696612",
+    "event": "add_to_cart",
+    "page": "/contact",
+    "data": {
+      "product": "Cotton Textile",
+      "price": 24352,
+      "quantity": 2
+    },
+    "timestamp": "2025-08-01T01:54:07.756Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "99.155.154.69",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696622_fpiyxa55l",
+    "sessionId": "demo_session_68_1755096696619",
+    "event": "page_view",
+    "page": "/products/garments",
+    "data": {},
+    "timestamp": "2025-08-08T00:00:36.071Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "131.245.196.200",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696629_rlksouf2i",
+    "sessionId": "demo_session_69_1755096696625",
+    "event": "contact_form",
+    "page": "/contact",
+    "data": {},
+    "timestamp": "2025-07-21T02:37:03.862Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "137.232.26.96",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696641_1j0f83par",
+    "sessionId": "demo_session_70_1755096696637",
+    "event": "search",
+    "page": "/about",
+    "data": {
+      "searchQuery": "textiles"
+    },
+    "timestamp": "2025-08-01T02:41:19.301Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "108.179.107.59",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696647_k7jm024o5",
+    "sessionId": "demo_session_71_1755096696644",
+    "event": "contact_form",
+    "page": "/products/grains",
+    "data": {},
+    "timestamp": "2025-08-13T07:06:48.511Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "64.223.101.78",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696655_sni098tx4",
+    "sessionId": "demo_session_72_1755096696651",
+    "event": "contact_form",
+    "page": "/products/textiles",
+    "data": {},
+    "timestamp": "2025-07-20T02:11:36.100Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "110.8.92.252",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696663_ka6b05dir",
+    "sessionId": "demo_session_73_1755096696658",
+    "event": "contact_form",
+    "page": "/",
+    "data": {},
+    "timestamp": "2025-08-07T14:55:04.631Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "203.94.187.65",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696670_d6wmsmltg",
+    "sessionId": "demo_session_74_1755096696665",
+    "event": "product_view",
+    "page": "/products/garments",
+    "data": {
+      "product": "Fresh Vegetables"
+    },
+    "timestamp": "2025-07-29T23:53:33.522Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "61.39.133.142",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696686_hrk6tfyus",
+    "sessionId": "demo_session_75_1755096696672",
+    "event": "page_view",
+    "page": "/products/garments",
+    "data": {},
+    "timestamp": "2025-07-21T21:46:36.151Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "10.134.198.124",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696704_8f2dn1us8",
+    "sessionId": "demo_session_76_1755096696692",
+    "event": "page_view",
+    "page": "/",
+    "data": {},
+    "timestamp": "2025-08-01T09:23:11.494Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "123.119.150.157",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696722_finhcf02r",
+    "sessionId": "demo_session_77_1755096696710",
+    "event": "page_view",
+    "page": "/products/vegetables",
+    "data": {},
+    "timestamp": "2025-07-23T11:16:12.522Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "164.216.47.252",
+    "location": {
+      "country": "China",
+      "city": "Shanghai",
+      "lat": 31.2304,
+      "lng": 121.4737
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696737_i3f0ujxaw",
+    "sessionId": "demo_session_78_1755096696730",
+    "event": "product_view",
+    "page": "/products/grains",
+    "data": {
+      "product": "Fresh Vegetables"
+    },
+    "timestamp": "2025-08-06T12:43:12.190Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "79.222.246.5",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696749_ywxiwtmd8",
+    "sessionId": "demo_session_79_1755096696742",
+    "event": "search",
+    "page": "/contact",
+    "data": {
+      "searchQuery": "garments"
+    },
+    "timestamp": "2025-08-09T07:27:48.528Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "166.179.109.99",
+    "location": {
+      "country": "China",
+      "city": "Shanghai",
+      "lat": 31.2304,
+      "lng": 121.4737
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696758_0f9gc6f6w",
+    "sessionId": "demo_session_80_1755096696752",
+    "event": "page_view",
+    "page": "/about",
+    "data": {},
+    "timestamp": "2025-08-05T16:51:38.321Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "124.241.177.149",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696769_oiakhnlhk",
+    "sessionId": "demo_session_81_1755096696762",
+    "event": "search",
+    "page": "/products",
+    "data": {
+      "searchQuery": "spices"
+    },
+    "timestamp": "2025-07-26T12:39:18.769Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "130.86.39.202",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696778_qm9moix1r",
+    "sessionId": "demo_session_82_1755096696772",
+    "event": "contact_form",
+    "page": "/products",
+    "data": {},
+    "timestamp": "2025-07-31T14:41:37.919Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "252.177.234.147",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696788_mnska89vp",
+    "sessionId": "demo_session_83_1755096696781",
+    "event": "search",
+    "page": "/about",
+    "data": {
+      "searchQuery": "spices"
+    },
+    "timestamp": "2025-08-07T10:25:17.832Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "107.136.38.34",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696796_4gwcz0183",
+    "sessionId": "demo_session_84_1755096696792",
+    "event": "page_view",
+    "page": "/products/textiles",
+    "data": {},
+    "timestamp": "2025-07-17T23:27:52.603Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "75.81.238.24",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696808_pl9mf5xvt",
+    "sessionId": "demo_session_85_1755096696801",
+    "event": "product_view",
+    "page": "/products/garments",
+    "data": {
+      "product": "Cotton Textile"
+    },
+    "timestamp": "2025-07-29T10:12:38.017Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "214.98.247.102",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696815_onocchh4x",
+    "sessionId": "demo_session_86_1755096696811",
+    "event": "search",
+    "page": "/contact",
+    "data": {
+      "searchQuery": "garments"
+    },
+    "timestamp": "2025-08-04T17:02:59.650Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "64.225.186.153",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696824_j2c5mt6ns",
+    "sessionId": "demo_session_87_1755096696819",
+    "event": "page_view",
+    "page": "/products/spices",
+    "data": {},
+    "timestamp": "2025-07-24T19:59:27.375Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "43.95.232.149",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696833_om6tegpg6",
+    "sessionId": "demo_session_88_1755096696827",
+    "event": "page_view",
+    "page": "/government-subsidy",
+    "data": {},
+    "timestamp": "2025-08-10T00:34:39.171Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "253.149.23.147",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696840_brvefud2h",
+    "sessionId": "demo_session_89_1755096696836",
+    "event": "page_view",
+    "page": "/products",
+    "data": {},
+    "timestamp": "2025-07-25T11:24:25.953Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "210.150.158.136",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696847_7k4usymwj",
+    "sessionId": "demo_session_90_1755096696843",
+    "event": "page_view",
+    "page": "/products/vegetables",
+    "data": {},
+    "timestamp": "2025-07-18T04:57:59.695Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "3.193.172.142",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696855_72gbmituy",
+    "sessionId": "demo_session_91_1755096696851",
+    "event": "search",
+    "page": "/contact",
+    "data": {
+      "searchQuery": "textiles"
+    },
+    "timestamp": "2025-07-23T20:41:34.123Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "110.102.192.123",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696864_8xpkw0e1m",
+    "sessionId": "demo_session_92_1755096696860",
+    "event": "page_view",
+    "page": "/products/spices",
+    "data": {},
+    "timestamp": "2025-07-26T01:23:36.898Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "103.239.149.131",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696872_koi9dbtia",
+    "sessionId": "demo_session_93_1755096696868",
+    "event": "product_view",
+    "page": "/government-subsidy",
+    "data": {
+      "product": "Banarasi Silk Saree"
+    },
+    "timestamp": "2025-08-02T10:18:04.177Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "186.93.20.31",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696880_u2iiaa6lk",
+    "sessionId": "demo_session_94_1755096696875",
+    "event": "search",
+    "page": "/products/garments",
+    "data": {
+      "searchQuery": "wholesale"
+    },
+    "timestamp": "2025-07-20T05:44:05.284Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "51.138.129.143",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696888_v5u8e9frt",
+    "sessionId": "demo_session_95_1755096696883",
+    "event": "add_to_cart",
+    "page": "/government-subsidy",
+    "data": {
+      "product": "Handicraft Items",
+      "price": 38655,
+      "quantity": 4
+    },
+    "timestamp": "2025-07-25T04:03:49.361Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "206.120.30.182",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696899_xf24acj5p",
+    "sessionId": "demo_session_96_1755096696894",
+    "event": "product_view",
+    "page": "/",
+    "data": {
+      "product": "Cotton Textile"
+    },
+    "timestamp": "2025-07-26T17:34:02.804Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "53.69.142.108",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696908_e5ml9pgw6",
+    "sessionId": "demo_session_97_1755096696902",
+    "event": "contact_form",
+    "page": "/products/textiles",
+    "data": {},
+    "timestamp": "2025-07-24T00:22:39.571Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "172.124.151.90",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696920_m6sh0fkxu",
+    "sessionId": "demo_session_98_1755096696912",
+    "event": "product_view",
+    "page": "/government-subsidy",
+    "data": {
+      "product": "Fresh Vegetables"
+    },
+    "timestamp": "2025-07-31T20:18:36.824Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "209.154.204.164",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696934_wqmajf5t3",
+    "sessionId": "demo_session_99_1755096696926",
+    "event": "contact_form",
+    "page": "/products/textiles",
+    "data": {},
+    "timestamp": "2025-07-28T13:25:15.172Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "11.9.9.117",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696952_xnda7ih93",
+    "sessionId": "demo_session_100_1755096696942",
+    "event": "contact_form",
+    "page": "/products/grains",
+    "data": {},
+    "timestamp": "2025-07-16T16:55:13.827Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "153.3.162.215",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696964_vqnzmxg3l",
+    "sessionId": "demo_session_101_1755096696958",
+    "event": "product_view",
+    "page": "/products/textiles",
+    "data": {
+      "product": "Wheat Grains"
+    },
+    "timestamp": "2025-08-05T11:56:41.235Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "249.44.91.130",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696974_q9fhhyow4",
+    "sessionId": "demo_session_102_1755096696968",
+    "event": "product_view",
+    "page": "/products/grains",
+    "data": {
+      "product": "Traditional Garments"
+    },
+    "timestamp": "2025-07-18T18:46:10.218Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "16.176.241.98",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696982_ix0q61j62",
+    "sessionId": "demo_session_103_1755096696977",
+    "event": "page_view",
+    "page": "/contact",
+    "data": {},
+    "timestamp": "2025-08-07T08:43:31.293Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "242.2.69.66",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696988_8248r9lv3",
+    "sessionId": "demo_session_104_1755096696984",
+    "event": "page_view",
+    "page": "/products/grains",
+    "data": {},
+    "timestamp": "2025-07-24T08:02:13.589Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "190.59.132.214",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096696995_71daxzjqj",
+    "sessionId": "demo_session_105_1755096696991",
+    "event": "page_view",
+    "page": "/",
+    "data": {},
+    "timestamp": "2025-07-30T05:13:47.819Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "211.118.111.172",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697002_zsk20dqty",
+    "sessionId": "demo_session_106_1755096696997",
+    "event": "add_to_cart",
+    "page": "/products/grains",
+    "data": {
+      "product": "Organic Spices",
+      "price": 38820,
+      "quantity": 2
+    },
+    "timestamp": "2025-07-28T23:56:17.857Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "120.143.185.150",
+    "location": {
+      "country": "UAE",
+      "city": "Dubai",
+      "lat": 25.2048,
+      "lng": 55.2708
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697016_hwk3un12j",
+    "sessionId": "demo_session_107_1755096697010",
+    "event": "search",
+    "page": "/",
+    "data": {
+      "searchQuery": "textiles"
+    },
+    "timestamp": "2025-07-16T22:21:20.907Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "45.210.134.22",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697026_ti0s5hpx0",
+    "sessionId": "demo_session_108_1755096697020",
+    "event": "page_view",
+    "page": "/products/spices",
+    "data": {},
+    "timestamp": "2025-07-15T13:54:19.353Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "21.164.15.13",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697035_nfeyg9bwd",
+    "sessionId": "demo_session_109_1755096697029",
+    "event": "product_view",
+    "page": "/products/garments",
+    "data": {
+      "product": "Banarasi Silk Saree"
+    },
+    "timestamp": "2025-07-22T05:26:52.445Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "99.209.235.160",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697042_wjs9o0otr",
+    "sessionId": "demo_session_110_1755096697037",
+    "event": "product_view",
+    "page": "/contact",
+    "data": {
+      "product": "Banarasi Silk Saree"
+    },
+    "timestamp": "2025-08-11T12:41:03.536Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "69.31.120.219",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697051_rh73tunhd",
+    "sessionId": "demo_session_111_1755096697045",
+    "event": "search",
+    "page": "/products/grains",
+    "data": {
+      "searchQuery": "spices"
+    },
+    "timestamp": "2025-07-17T19:13:00.586Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "227.173.190.1",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697059_3isl9fz7o",
+    "sessionId": "demo_session_112_1755096697054",
+    "event": "contact_form",
+    "page": "/products/grains",
+    "data": {},
+    "timestamp": "2025-08-03T06:18:42.289Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "143.116.43.171",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697065_c82256gpy",
+    "sessionId": "demo_session_113_1755096697061",
+    "event": "contact_form",
+    "page": "/products/grains",
+    "data": {},
+    "timestamp": "2025-07-31T16:50:51.365Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "117.7.39.14",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697071_o8sn6s8e8",
+    "sessionId": "demo_session_114_1755096697067",
+    "event": "add_to_cart",
+    "page": "/government-subsidy",
+    "data": {
+      "product": "Handloom Products",
+      "price": 35522,
+      "quantity": 5
+    },
+    "timestamp": "2025-08-03T18:00:06.672Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "51.179.53.116",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697079_nofwkhf7r",
+    "sessionId": "demo_session_115_1755096697075",
+    "event": "contact_form",
+    "page": "/contact",
+    "data": {},
+    "timestamp": "2025-08-12T20:30:17.243Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "172.94.201.196",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697086_i6xmpx1rb",
+    "sessionId": "demo_session_116_1755096697081",
+    "event": "page_view",
+    "page": "/products/textiles",
+    "data": {},
+    "timestamp": "2025-07-16T14:28:53.224Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "171.198.74.32",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697094_9380we2zi",
+    "sessionId": "demo_session_117_1755096697089",
+    "event": "page_view",
+    "page": "/about",
+    "data": {},
+    "timestamp": "2025-08-04T19:36:58.742Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "220.58.140.59",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697102_4nw603iut",
+    "sessionId": "demo_session_118_1755096697097",
+    "event": "contact_form",
+    "page": "/products/spices",
+    "data": {},
+    "timestamp": "2025-07-21T21:10:41.412Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "179.57.156.76",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697112_nm67p1sls",
+    "sessionId": "demo_session_119_1755096697107",
+    "event": "page_view",
+    "page": "/products/textiles",
+    "data": {},
+    "timestamp": "2025-08-04T14:45:51.753Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "67.83.247.127",
+    "location": {
+      "country": "UAE",
+      "city": "Dubai",
+      "lat": 25.2048,
+      "lng": 55.2708
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697120_gdo7djblm",
+    "sessionId": "demo_session_120_1755096697115",
+    "event": "search",
+    "page": "/products/garments",
+    "data": {
+      "searchQuery": "wholesale"
+    },
+    "timestamp": "2025-08-02T05:43:43.208Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "128.109.40.181",
+    "location": {
+      "country": "UAE",
+      "city": "Dubai",
+      "lat": 25.2048,
+      "lng": 55.2708
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697129_3p227nne5",
+    "sessionId": "demo_session_121_1755096697122",
+    "event": "page_view",
+    "page": "/products/vegetables",
+    "data": {},
+    "timestamp": "2025-07-18T01:59:42.369Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "73.213.134.5",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697136_tkjv94ae9",
+    "sessionId": "demo_session_122_1755096697132",
+    "event": "product_view",
+    "page": "/government-subsidy",
+    "data": {
+      "product": "Wheat Grains"
+    },
+    "timestamp": "2025-07-25T19:46:51.335Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "64.63.71.167",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697144_ian9805ba",
+    "sessionId": "demo_session_123_1755096697139",
+    "event": "page_view",
+    "page": "/government-subsidy",
+    "data": {},
+    "timestamp": "2025-07-24T04:06:52.909Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "211.80.220.18",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697152_78xy5k112",
+    "sessionId": "demo_session_124_1755096697147",
+    "event": "contact_form",
+    "page": "/contact",
+    "data": {},
+    "timestamp": "2025-08-01T23:26:34.082Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "155.174.22.131",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697159_ba9pduiyl",
+    "sessionId": "demo_session_125_1755096697155",
+    "event": "add_to_cart",
+    "page": "/contact",
+    "data": {
+      "product": "Banarasi Silk Saree",
+      "price": 44036,
+      "quantity": 1
+    },
+    "timestamp": "2025-08-06T12:10:51.896Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "235.148.88.219",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697166_lienfumby",
+    "sessionId": "demo_session_126_1755096697162",
+    "event": "add_to_cart",
+    "page": "/government-subsidy",
+    "data": {
+      "product": "Organic Spices",
+      "price": 18470,
+      "quantity": 3
+    },
+    "timestamp": "2025-07-17T11:54:59.794Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "29.186.192.168",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697173_dc1gpxer0",
+    "sessionId": "demo_session_127_1755096697169",
+    "event": "contact_form",
+    "page": "/products/textiles",
+    "data": {},
+    "timestamp": "2025-07-26T08:58:56.341Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "173.27.173.214",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697179_snr97kd77",
+    "sessionId": "demo_session_128_1755096697176",
+    "event": "add_to_cart",
+    "page": "/products/spices",
+    "data": {
+      "product": "Handicraft Items",
+      "price": 22032,
+      "quantity": 5
+    },
+    "timestamp": "2025-07-24T17:23:50.634Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "99.55.141.186",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697187_01nlszw57",
+    "sessionId": "demo_session_129_1755096697182",
+    "event": "contact_form",
+    "page": "/products/vegetables",
+    "data": {},
+    "timestamp": "2025-07-24T12:58:39.380Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "213.219.37.199",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697193_29jm81n2s",
+    "sessionId": "demo_session_130_1755096697189",
+    "event": "product_view",
+    "page": "/products",
+    "data": {
+      "product": "Traditional Garments"
+    },
+    "timestamp": "2025-07-29T23:48:25.452Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "180.237.124.77",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697201_ovy18t3y0",
+    "sessionId": "demo_session_131_1755096697196",
+    "event": "product_view",
+    "page": "/products/garments",
+    "data": {
+      "product": "Handicraft Items"
+    },
+    "timestamp": "2025-07-19T11:11:33.939Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "80.121.167.249",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697212_mr7l9ffct",
+    "sessionId": "demo_session_132_1755096697207",
+    "event": "page_view",
+    "page": "/contact",
+    "data": {},
+    "timestamp": "2025-07-16T21:23:06.718Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "239.41.188.224",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697219_3km97bgwg",
+    "sessionId": "demo_session_133_1755096697215",
+    "event": "search",
+    "page": "/products/spices",
+    "data": {
+      "searchQuery": "wholesale"
+    },
+    "timestamp": "2025-07-24T13:44:17.816Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "70.29.181.8",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697226_ktwir8xtf",
+    "sessionId": "demo_session_134_1755096697222",
+    "event": "add_to_cart",
+    "page": "/about",
+    "data": {
+      "product": "Organic Spices",
+      "price": 15580,
+      "quantity": 5
+    },
+    "timestamp": "2025-08-01T19:09:33.414Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "210.210.69.84",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697232_343vj9bpo",
+    "sessionId": "demo_session_135_1755096697229",
+    "event": "contact_form",
+    "page": "/products/textiles",
+    "data": {},
+    "timestamp": "2025-07-15T01:44:51.391Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "161.105.187.250",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697238_dddlyzl6x",
+    "sessionId": "demo_session_136_1755096697235",
+    "event": "contact_form",
+    "page": "/products/spices",
+    "data": {},
+    "timestamp": "2025-07-18T09:51:08.063Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "188.224.93.160",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697244_ajgan1k3x",
+    "sessionId": "demo_session_137_1755096697240",
+    "event": "search",
+    "page": "/products/grains",
+    "data": {
+      "searchQuery": "spices"
+    },
+    "timestamp": "2025-07-22T21:01:11.695Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "93.76.24.39",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697250_nn38twdqy",
+    "sessionId": "demo_session_138_1755096697246",
+    "event": "add_to_cart",
+    "page": "/contact",
+    "data": {
+      "product": "Wheat Grains",
+      "price": 8315,
+      "quantity": 2
+    },
+    "timestamp": "2025-08-13T11:55:28.472Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "10.79.220.3",
+    "location": {
+      "country": "China",
+      "city": "Shanghai",
+      "lat": 31.2304,
+      "lng": 121.4737
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697256_8a4dnqgyd",
+    "sessionId": "demo_session_139_1755096697252",
+    "event": "contact_form",
+    "page": "/products/spices",
+    "data": {},
+    "timestamp": "2025-07-20T19:37:00.604Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "79.245.121.45",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697263_0e4yps4j7",
+    "sessionId": "demo_session_140_1755096697259",
+    "event": "contact_form",
+    "page": "/about",
+    "data": {},
+    "timestamp": "2025-08-04T16:54:59.004Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "184.155.208.146",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697269_r85q5qg0p",
+    "sessionId": "demo_session_141_1755096697266",
+    "event": "product_view",
+    "page": "/government-subsidy",
+    "data": {
+      "product": "Cotton Textile"
+    },
+    "timestamp": "2025-07-31T09:56:57.484Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "163.140.222.209",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697276_zp2qeizlc",
+    "sessionId": "demo_session_142_1755096697272",
+    "event": "add_to_cart",
+    "page": "/products/grains",
+    "data": {
+      "product": "Organic Spices",
+      "price": 23433,
+      "quantity": 2
+    },
+    "timestamp": "2025-07-16T00:08:39.596Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "242.118.185.134",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697281_xafs6ap9x",
+    "sessionId": "demo_session_143_1755096697278",
+    "event": "contact_form",
+    "page": "/",
+    "data": {},
+    "timestamp": "2025-07-27T06:22:03.838Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "204.33.185.190",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697287_qfjli5kt6",
+    "sessionId": "demo_session_144_1755096697284",
+    "event": "contact_form",
+    "page": "/products/spices",
+    "data": {},
+    "timestamp": "2025-07-22T14:31:11.033Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "72.81.105.211",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697294_u97p0qxhl",
+    "sessionId": "demo_session_145_1755096697290",
+    "event": "add_to_cart",
+    "page": "/products/vegetables",
+    "data": {
+      "product": "Handloom Products",
+      "price": 36622,
+      "quantity": 1
+    },
+    "timestamp": "2025-07-25T13:59:49.376Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "246.89.155.116",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697301_uxxa1plq0",
+    "sessionId": "demo_session_146_1755096697297",
+    "event": "page_view",
+    "page": "/products/grains",
+    "data": {},
+    "timestamp": "2025-07-28T22:51:45.068Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "218.136.96.75",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697308_b2qiubn2j",
+    "sessionId": "demo_session_147_1755096697303",
+    "event": "product_view",
+    "page": "/products/spices",
+    "data": {
+      "product": "Fresh Vegetables"
+    },
+    "timestamp": "2025-07-26T18:58:09.341Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "236.158.50.102",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697315_7r1myng4t",
+    "sessionId": "demo_session_148_1755096697310",
+    "event": "contact_form",
+    "page": "/products/vegetables",
+    "data": {},
+    "timestamp": "2025-08-02T11:25:54.856Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "41.185.185.210",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697324_iypvy2gfe",
+    "sessionId": "demo_session_149_1755096697319",
+    "event": "contact_form",
+    "page": "/contact",
+    "data": {},
+    "timestamp": "2025-08-06T16:55:32.666Z",
+    "userAgent": "Mozilla/5.0 (Demo User Agent)",
+    "ipAddress": "165.188.86.43",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "referrer": null,
+    "device": {
+      "type": "desktop",
+      "browser": "Unknown",
+      "os": "Unknown"
+    },
+    "metadata": {}
+  },
+  {
+    "id": "event_1755096697387_bb3hsb4d3",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "user_login",
+    "page": "/admin/analytics",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T14:51:35.782Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "referrer": "http://localhost:3000/admin/analytics",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T14:51:37.387Z"
+    }
+  },
+  {
+    "id": "event_1755096856786_idnqxyscb",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "page_view",
+    "page": "/admin/analytics",
+    "data": {},
+    "timestamp": "2025-08-13T14:54:15.428Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "referrer": "http://localhost:3000/admin/analytics",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T14:54:16.786Z"
+    }
+  },
+  {
+    "id": "event_1755096856865_9umii8k6x",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "user_login",
+    "page": "/admin/analytics",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T14:54:16.843Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "referrer": "http://localhost:3000/admin/analytics",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T14:54:16.865Z"
+    }
+  },
+  {
+    "id": "event_1755096858566_iiqjpofee",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "page_view",
+    "page": "/admin/analytics",
+    "data": {},
+    "timestamp": "2025-08-13T14:54:17.203Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": "http://localhost:3001/admin/analytics",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T14:54:18.566Z"
+    }
+  },
+  {
+    "id": "event_1755096858596_nopm28cru",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "user_login",
+    "page": "/admin/analytics",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T14:54:18.544Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "referrer": "http://localhost:3001/admin/analytics",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T14:54:18.596Z"
+    }
+  },
+  {
+    "id": "event_1755097244355_m2e75ndp0",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/",
+    "data": {},
+    "timestamp": "2025-08-13T15:00:42.254Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "referrer": "http://localhost:3002/",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T15:00:44.355Z"
+    }
+  },
+  {
+    "id": "event_1755097244456_i54lk40ff",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T15:00:44.343Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "referrer": "http://localhost:3002/",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T15:00:44.456Z"
+    }
+  },
+  {
+    "id": "event_1755097283408_rre5iszm3",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/admin/analytics",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T15:01:20.728Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "referrer": "http://localhost:3002/admin/analytics",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T15:01:23.408Z"
+    }
+  },
+  {
+    "id": "event_1755097283447_onhq83ngj",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/admin/analytics",
+    "data": {},
+    "timestamp": "2025-08-13T15:01:20.727Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "referrer": "http://localhost:3002/admin/analytics",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T15:01:23.449Z"
+    }
+  },
+  {
+    "id": "event_1755097289834_c6xvzoc39",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/dashboard",
+    "data": {},
+    "timestamp": "2025-08-13T15:01:29.677Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": "http://localhost:3002/dashboard",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T15:01:29.834Z"
+    }
+  },
+  {
+    "id": "event_1755097289945_o6im129rh",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/dashboard",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T15:01:29.677Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "referrer": "http://localhost:3002/dashboard",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T15:01:29.945Z"
+    }
+  },
+  {
+    "id": "event_1755097736185_bbt59vs53",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "page_view",
+    "page": "/admin/analytics",
+    "data": {},
+    "timestamp": "2025-08-13T15:08:54.804Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "referrer": "http://localhost:3000/admin/analytics",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T15:08:56.185Z"
+    }
+  },
+  {
+    "id": "event_1755097736677_jto05iq6k",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "user_login",
+    "page": "/admin/analytics",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T15:08:56.637Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": "http://localhost:3000/admin/analytics",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T15:08:56.677Z"
+    }
+  },
+  {
+    "id": "event_1755097751353_v6mnytpgc",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "page_view",
+    "page": "/admin/analytics",
+    "data": {},
+    "timestamp": "2025-08-13T15:09:11.290Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "referrer": "http://localhost:3000/admin/analytics",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T15:09:11.353Z"
+    }
+  },
+  {
+    "id": "event_1755097751626_56lhqt4ez",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "user_login",
+    "page": "/admin/analytics",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T15:09:11.578Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "referrer": "http://localhost:3000/admin/analytics",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T15:09:11.626Z"
+    }
+  },
+  {
+    "id": "event_1755097840325_54jz3gmn4",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "page_view",
+    "page": "/admin/analytics",
+    "data": {},
+    "timestamp": "2025-08-13T15:10:40.242Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "referrer": "http://localhost:3000/admin/analytics",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T15:10:40.325Z"
+    }
+  },
+  {
+    "id": "event_1755097840580_v6oktbs5m",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "user_login",
+    "page": "/admin/analytics",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T15:10:40.527Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "referrer": "http://localhost:3000/admin/analytics",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T15:10:40.580Z"
+    }
+  },
+  {
+    "id": "event_1755097845581_slc3984e3",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/dashboard",
+    "data": {},
+    "timestamp": "2025-08-13T15:10:44.429Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "referrer": "http://localhost:3002/dashboard",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T15:10:45.581Z"
+    }
+  },
+  {
+    "id": "event_1755097845748_h6kac9jr7",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/dashboard",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T15:10:45.698Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "referrer": "http://localhost:3002/dashboard",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T15:10:45.748Z"
+    }
+  },
+  {
+    "id": "event_1755098192800_xk3yojdmn",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/dashboard",
+    "data": {},
+    "timestamp": "2025-08-13T15:16:31.748Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "referrer": "http://localhost:3002/dashboard",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T15:16:32.800Z"
+    }
+  },
+  {
+    "id": "event_1755098192957_23m1vbl2h",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/dashboard",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T15:16:32.909Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "referrer": "http://localhost:3002/dashboard",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T15:16:32.957Z"
+    }
+  },
+  {
+    "id": "event_1755098248082_1749sf9se",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/dashboard",
+    "data": {},
+    "timestamp": "2025-08-13T15:17:27.859Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "referrer": "http://localhost:3002/dashboard",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T15:17:28.082Z"
+    }
+  },
+  {
+    "id": "event_1755098248358_gpdblfzdw",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/dashboard",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T15:17:28.256Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "referrer": "http://localhost:3002/dashboard",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T15:17:28.358Z"
+    }
+  },
+  {
+    "id": "event_1755098252709_eqbhjwwls",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/products/vegetables",
+    "data": {},
+    "timestamp": "2025-08-13T15:17:32.629Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "referrer": "http://localhost:3002/products/vegetables",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T15:17:32.709Z"
+    }
+  },
+  {
+    "id": "event_1755098252775_3ubmmbbkd",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/products/vegetables",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T15:17:32.630Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "referrer": "http://localhost:3002/products/vegetables",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T15:17:32.775Z"
+    }
+  },
+  {
+    "id": "event_1755098265351_03onhmtyy",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/products/textiles",
+    "data": {},
+    "timestamp": "2025-08-13T15:17:45.141Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "referrer": "http://localhost:3002/products/textiles",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T15:17:45.351Z"
+    }
+  },
+  {
+    "id": "event_1755098271893_zpffp832i",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/products/textiles",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T15:17:45.141Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "referrer": "http://localhost:3002/products/textiles",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T15:17:51.893Z"
+    }
+  },
+  {
+    "id": "event_1755098670557_6rh6ag7uq",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "login_click",
+    "page": "/",
+    "data": {},
+    "timestamp": "2025-08-13T15:24:24.971Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "referrer": "http://localhost:3002/",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T15:24:30.557Z"
+    }
+  },
+  {
+    "id": "event_1755098670595_0hqivmx74",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/",
+    "data": {},
+    "timestamp": "2025-08-13T15:24:23.831Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": "http://localhost:3002/",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T15:24:30.595Z"
+    }
+  },
+  {
+    "id": "event_1755098671141_xpfy4a303",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "login_click",
+    "page": "/",
+    "data": {},
+    "timestamp": "2025-08-13T15:24:30.026Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "referrer": "http://localhost:3002/",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T15:24:31.141Z"
+    }
+  },
+  {
+    "id": "event_1755098672101_d7801vyw3",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T15:24:30.691Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "referrer": "http://localhost:3002/",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T15:24:32.101Z"
+    }
+  },
+  {
+    "id": "event_1755098672878_9lwy8qg6o",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/login",
+    "data": {},
+    "timestamp": "2025-08-13T15:24:32.804Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "referrer": "http://localhost:3002/login",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T15:24:32.878Z"
+    }
+  },
+  {
+    "id": "event_1755098672964_8egmyhpib",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/login",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T15:24:32.805Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "referrer": "http://localhost:3002/login",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T15:24:32.964Z"
+    }
+  },
+  {
+    "id": "event_1755098692549_pxkvr9zmk",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/login",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T15:24:52.144Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": "http://localhost:3002/login",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T15:24:52.549Z"
+    }
+  },
+  {
+    "id": "event_1755098692906_3lskj78wf",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/dashboard",
+    "data": {},
+    "timestamp": "2025-08-13T15:24:52.744Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "referrer": "http://localhost:3002/dashboard",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T15:24:52.906Z"
+    }
+  },
+  {
+    "id": "event_1755098693006_z2axlgr2y",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/dashboard",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T15:24:52.744Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "referrer": "http://localhost:3002/dashboard",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T15:24:53.006Z"
+    }
+  },
+  {
+    "id": "event_1755098739380_ekwfh0lur",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "page_view",
+    "page": "/products/textiles",
+    "data": {},
+    "timestamp": "2025-08-13T15:25:39.259Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "referrer": "http://localhost:3002/products/textiles",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T15:25:39.380Z"
+    }
+  },
+  {
+    "id": "event_1755098742031_d392652ox",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089201037_p2mxaso5g",
+    "event": "user_login",
+    "page": "/products/textiles",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T15:25:39.259Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "referrer": "http://localhost:3002/products/textiles",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T15:25:42.031Z"
+    }
+  },
+  {
+    "id": "event_1755100019503_sbtdoznkl",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "page_view",
+    "page": "/",
+    "data": {},
+    "timestamp": "2025-08-13T15:46:56.495Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "referrer": "http://localhost:3004/",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T15:46:59.503Z"
+    }
+  },
+  {
+    "id": "event_1755100021417_ifqe37mpl",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "page_view",
+    "page": "/",
+    "data": {},
+    "timestamp": "2025-08-13T15:47:01.317Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "referrer": "http://localhost:3004/",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-13T15:47:01.417Z"
+    }
+  },
+  {
+    "id": "event_1755100021601_2cvr21c6a",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "user_login",
+    "page": "/",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-13T15:47:01.543Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36 Edg/138.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "referrer": "http://localhost:3004/",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-13T15:47:01.601Z"
+    }
+  }
+]

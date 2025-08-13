@@ -1,250 +1,127 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useState } from 'react'
 
-interface CustomerProfile {
-  sessionId: string
-  ipAddress: string
-  location?: {
-    country: string
-    city: string
-    lat: number
-    lng: number
-  }
-  pageViews: number
-  cartActions: number
-  timeOnSite: number
-  lastVisit: string
-  interests: string[]
-  score: number
-  contactAttempts: number
+interface Customer {
+  name: string
+  location: string
+  lat: number
+  lng: number
+  value: number
 }
 
 interface CustomerMapProps {
-  customers: CustomerProfile[]
-}
-
-declare global {
-  interface Window {
-    google: any
-    initMap: () => void
-  }
+  customers: Customer[]
 }
 
 export default function CustomerMap({ customers }: CustomerMapProps) {
-  const mapRef = useRef<HTMLDivElement>(null)
-  const mapInstance = useRef<any>(null)
+  const [countryStats, setCountryStats] = useState<{[country: string]: number}>({})
 
   useEffect(() => {
-    // Load Google Maps API
-    if (!window.google) {
-      const script = document.createElement('script')
-      script.src = `https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&callback=initMap`
-      script.async = true
-      script.defer = true
-      
-      window.initMap = initializeMap
-      document.head.appendChild(script)
-    } else {
-      initializeMap()
-    }
+    const stats = customers.reduce((acc, customer) => {
+      const country = customer.location || customer.name
+      acc[country] = (acc[country] || 0) + 1
+      return acc
+    }, {} as {[country: string]: number})
+    setCountryStats(stats)
   }, [customers])
 
-  const initializeMap = () => {
-    if (!mapRef.current || !window.google) return
-
-    // Center map on India (Varanasi-Kashi focus)
-    const center = { lat: 25.3176, lng: 82.9739 } // Varanasi coordinates
-
-    mapInstance.current = new window.google.maps.Map(mapRef.current, {
-      zoom: 2,
-      center: center,
-      styles: [
-        {
-          featureType: 'all',
-          elementType: 'geometry.fill',
-          stylers: [{ color: '#f5f5f5' }]
-        },
-        {
-          featureType: 'water',
-          elementType: 'geometry',
-          stylers: [{ color: '#c9e6f7' }]
-        }
-      ]
-    })
-
-    // Add markers for customers
-    customers.forEach((customer) => {
-      if (customer.location) {
-        addCustomerMarker(customer)
-      }
-    })
-
-    // Add heat map for high-concentration areas
-    if (customers.length > 0) {
-      addHeatMap()
-    }
-  }
-
-  const addCustomerMarker = (customer: CustomerProfile) => {
-    if (!customer.location || !mapInstance.current) return
-
-    const { lat, lng } = customer.location
-    
-    // Color code markers based on customer score
-    let markerColor = '#ff4444' // Low score - red
-    if (customer.score >= 70) markerColor = '#44ff44' // High score - green
-    else if (customer.score >= 50) markerColor = '#ffaa44' // Medium score - orange
-
-    const marker = new window.google.maps.Marker({
-      position: { lat, lng },
-      map: mapInstance.current,
-      title: `${customer.location.city}, ${customer.location.country}`,
-      icon: {
-        path: window.google.maps.SymbolPath.CIRCLE,
-        scale: Math.max(5, customer.pageViews * 2),
-        fillColor: markerColor,
-        fillOpacity: 0.7,
-        strokeColor: '#ffffff',
-        strokeWeight: 2
-      }
-    })
-
-    // Info window with customer details
-    const infoWindow = new window.google.maps.InfoWindow({
-      content: `
-        <div style="padding: 10px; font-family: Arial, sans-serif;">
-          <h4 style="margin: 0 0 10px 0; color: #333;">
-            ${customer.location.city}, ${customer.location.country}
-          </h4>
-          <div style="font-size: 12px; color: #666;">
-            <p><strong>Interest Score:</strong> ${customer.score}%</p>
-            <p><strong>Page Views:</strong> ${customer.pageViews}</p>
-            <p><strong>Cart Actions:</strong> ${customer.cartActions}</p>
-            <p><strong>Time on Site:</strong> ${Math.round(customer.timeOnSite / 60)} minutes</p>
-            ${customer.interests.length > 0 ? 
-              `<p><strong>Interests:</strong> ${customer.interests.slice(0, 3).join(', ')}</p>` : 
-              ''
-            }
-            <p><strong>Contact Attempts:</strong> ${customer.contactAttempts}</p>
-          </div>
-          <div style="margin-top: 10px;">
-            <button onclick="targetCustomer('${customer.sessionId}', 'email')" 
-                    style="background: #007cba; color: white; border: none; padding: 5px 10px; margin-right: 5px; border-radius: 3px; cursor: pointer;">
-              Email
-            </button>
-            <button onclick="targetCustomer('${customer.sessionId}', 'call')" 
-                    style="background: #28a745; color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer;">
-              Call
-            </button>
-          </div>
-        </div>
-      `
-    })
-
-    marker.addListener('click', () => {
-      infoWindow.open(mapInstance.current, marker)
-    })
-  }
-
-  const addHeatMap = () => {
-    if (!window.google?.maps?.visualization || !mapInstance.current) return
-
-    const heatmapData = customers
-      .filter(customer => customer.location)
-      .map(customer => ({
-        location: new window.google.maps.LatLng(
-          customer.location!.lat, 
-          customer.location!.lng
-        ),
-        weight: customer.score
-      }))
-
-    const heatmap = new window.google.maps.visualization.HeatmapLayer({
-      data: heatmapData,
-      map: mapInstance.current,
-      radius: 50,
-      opacity: 0.6
-    })
-  }
-
-  // Fallback map when Google Maps is not available
-  const renderFallbackMap = () => {
-    const locationGroups = customers.reduce((acc, customer) => {
-      if (!customer.location) return acc
-      
-      const key = `${customer.location.city}, ${customer.location.country}`
-      if (!acc[key]) {
-        acc[key] = {
-          location: customer.location,
-          customers: [],
-          totalScore: 0
-        }
-      }
-      acc[key].customers.push(customer)
-      acc[key].totalScore += customer.score
-      return acc
-    }, {} as any)
-
-    return (
-      <div className="h-96 bg-gray-100 rounded-lg p-4">
-        <h4 className="font-semibold mb-4">Customer Distribution</h4>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-h-80 overflow-y-auto">
-          {Object.entries(locationGroups).map(([location, data]: [string, any]) => (
-            <div key={location} className="bg-white p-3 rounded border">
-              <div className="flex justify-between items-start mb-2">
-                <h5 className="font-medium text-sm">{location}</h5>
-                <span className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">
-                  {data.customers.length} visitors
-                </span>
-              </div>
-              <div className="text-xs text-gray-600 space-y-1">
-                <p>Avg Score: {Math.round(data.totalScore / data.customers.length)}%</p>
-                <p>Total Page Views: {data.customers.reduce((sum: number, c: any) => sum + c.pageViews, 0)}</p>
-                <p>Cart Actions: {data.customers.reduce((sum: number, c: any) => sum + c.cartActions, 0)}</p>
-              </div>
-              <div className="mt-2 flex gap-1">
-                <button className="text-xs bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700">
-                  Target All
-                </button>
-                <button className="text-xs bg-green-600 text-white px-2 py-1 rounded hover:bg-green-700">
-                  Call Campaign
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    )
-  }
-
-  // Add global function for targeting customers from map
-  useEffect(() => {
-    (window as any).targetCustomer = async (sessionId: string, method: string) => {
-      try {
-        const response = await fetch('/api/admin/target-customer', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ customerId: sessionId, method })
-        })
-        
-        if (response.ok) {
-          alert(`Customer targeted successfully via ${method}`)
-        }
-      } catch (error) {
-        alert('Failed to target customer')
-      }
-    }
-
-    return () => {
-      delete (window as any).targetCustomer
-    }
-  }, [])
+  const maxCount = Math.max(...Object.values(countryStats), 1) // Prevent division by zero
 
   return (
-    <div>
-      <div ref={mapRef} className="h-96 w-full rounded-lg" />
-      {!window.google && renderFallbackMap()}
+    <div className="w-full h-96 bg-gradient-to-br from-heritage-cream to-white rounded-lg border border-heritage-burgundy/10 p-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 h-full">
+        {/* World Map Representation */}
+        <div className="lg:col-span-2 bg-blue-50 rounded-lg p-4 relative overflow-hidden">
+          <div className="text-sm font-medium text-heritage-burgundy mb-4">Global Traffic Distribution</div>
+          
+          {/* Simple world map visualization */}
+          <div className="relative w-full h-full flex items-center justify-center">
+            {Object.keys(countryStats).length > 0 ? (
+              <div className="grid grid-cols-4 gap-2 w-full max-w-md">
+                {Object.entries(countryStats).map(([country, count], index) => {
+                  const intensity = count / maxCount
+                  const size = Math.max(20 + intensity * 40, 20)
+                  const opacity = 0.3 + intensity * 0.7
+                  
+                  return (
+                    <div
+                      key={country}
+                      className="relative group cursor-pointer"
+                      style={{
+                        gridColumn: (index % 4) + 1,
+                        gridRow: Math.floor(index / 4) + 1
+                      }}
+                    >
+                      <div
+                        className="rounded-full bg-heritage-burgundy transition-all duration-300 hover:scale-110"
+                        style={{
+                          width: `${size}px`,
+                          height: `${size}px`,
+                          opacity
+                        }}
+                      />
+                      <div className="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-black text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">
+                        {country}: {count} visitors
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            ) : (
+              <div className="text-center text-heritage-brown/50">
+                <div className="text-lg mb-2">🌍</div>
+                <div>Loading global traffic data...</div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Country Statistics */}
+        <div className="space-y-3">
+          <div className="text-sm font-medium text-heritage-burgundy mb-4">Top Countries</div>
+          <div className="space-y-2 max-h-80 overflow-y-auto">
+            {Object.keys(countryStats).length > 0 ? (
+              Object.entries(countryStats)
+                .sort(([,a], [,b]) => b - a)
+                .slice(0, 10)
+                .map(([country, count]) => (
+                  <div key={country} className="flex items-center justify-between p-2 bg-heritage-cream/30 rounded">
+                    <div className="flex items-center space-x-2">
+                      <div className="w-3 h-3 bg-heritage-burgundy rounded-full" />
+                      <span className="text-sm font-medium text-heritage-brown">{country}</span>
+                    </div>
+                    <span className="text-sm font-bold text-heritage-burgundy">{count}</span>
+                  </div>
+                ))
+            ) : (
+              <div className="text-center text-heritage-brown/50 py-8">
+                <div className="text-sm">No visitor data available</div>
+                <div className="text-xs mt-1">Data will appear as users visit the site</div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Legend */}
+      <div className="mt-4 flex items-center justify-between text-xs text-heritage-brown/70">
+        <div>Real-time visitor tracking across {Object.keys(countryStats).length} countries</div>
+        <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-1">
+            <div className="w-2 h-2 bg-heritage-burgundy rounded-full opacity-30" />
+            <span>Low Traffic</span>
+          </div>
+          <div className="flex items-center space-x-1">
+            <div className="w-3 h-3 bg-heritage-burgundy rounded-full opacity-70" />
+            <span>Medium Traffic</span>
+          </div>
+          <div className="flex items-center space-x-1">
+            <div className="w-4 h-4 bg-heritage-burgundy rounded-full" />
+            <span>High Traffic</span>
+          </div>
+        </div>
+      </div>
     </div>
   )
 }

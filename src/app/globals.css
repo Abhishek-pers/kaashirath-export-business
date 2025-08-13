@@ -64,4 +64,36 @@ body {
   .text-gradient {
     @apply bg-gradient-to-r from-heritage-burgundy to-heritage-maroon bg-clip-text text-transparent;
   }
+
+  /* Heritage Colors */
+  .heritage-brown {
+    color: #8B4513;
+  }
+  
+  /* Luxury Shadows */
+  .shadow-luxury {
+    box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+  
+  .shadow-luxury-lg {
+    box-shadow: 0 20px 40px -6px rgba(0, 0, 0, 0.15), 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  }
+  
+  .shadow-gold {
+    box-shadow: 0 10px 25px -3px rgba(255, 215, 0, 0.3), 0 4px 6px -2px rgba(255, 215, 0, 0.1);
+  }
+  
+  .shadow-gold-lg {
+    box-shadow: 0 20px 40px -6px rgba(255, 215, 0, 0.4), 0 10px 15px -3px rgba(255, 215, 0, 0.2);
+  }
+  
+  /* Sharp shadows for dropdowns and navigation */
+  .shadow-sharp {
+    box-shadow: 0 4px 8px -2px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+  
+  .shadow-sharp-lg {
+    box-shadow: 0 10px 20px -3px rgba(0, 0, 0, 0.15), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+}
 }

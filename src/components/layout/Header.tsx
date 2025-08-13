@@ -160,8 +160,8 @@ const Header = () => {
             </button>
 
             {/* Cart Icon */}
-            <button
-              onClick={() => cartHelpers.toggleCart(dispatch)}
+            <Link
+              href="/cart"
               className="relative p-2 text-gray-700 hover:text-heritage-burgundy transition-colors"
             >
               <ShoppingBag className="w-6 h-6" />
@@ -170,7 +170,7 @@ const Header = () => {
                   {state.totalItems}
                 </span>
               )}
-            </button>
+            </Link>
 
             {/* User Menu */}
             {user ? (

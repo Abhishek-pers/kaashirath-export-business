@@ -1,26 +1,63 @@
 import { NextRequest, NextResponse } from 'next/server'
 import jwt from 'jsonwebtoken'
-
-// Mock analytics storage - in production, use a real database
-const analyticsData: any[] = []
+import { insertTrackingEvent, insertCartAnalytics } from '@/lib/enhanced_database'
 
 // Function to get geolocation from IP address
 async function getLocationFromIP(ipAddress: string) {
   try {
-    // In production, use a real IP geolocation service like MaxMind, IPInfo, or ipapi
-    // For demo purposes, we'll return mock data based on IP patterns
+    // For localhost/development, provide diverse sample locations
+    if (ipAddress === '127.0.0.1' || ipAddress === '::1' || ipAddress.startsWith('192.168') || ipAddress.startsWith('10.0')) {
+      const sampleLocations = [
+        { country: 'United States', city: 'New York', lat: 40.7128, lng: -74.0060 },
+        { country: 'India', city: 'Mumbai', lat: 19.0760, lng: 72.8777 },
+        { country: 'United Kingdom', city: 'London', lat: 51.5074, lng: -0.1278 },
+        { country: 'Germany', city: 'Berlin', lat: 52.5200, lng: 13.4050 },
+        { country: 'Canada', city: 'Toronto', lat: 43.6532, lng: -79.3832 },
+        { country: 'Australia', city: 'Sydney', lat: -33.8688, lng: 151.2093 },
+        { country: 'Japan', city: 'Tokyo', lat: 35.6762, lng: 139.6503 },
+        { country: 'Brazil', city: 'São Paulo', lat: -23.5505, lng: -46.6333 },
+        { country: 'France', city: 'Paris', lat: 48.8566, lng: 2.3522 },
+        { country: 'Singapore', city: 'Singapore', lat: 1.3521, lng: 103.8198 }
+      ]
+      // Randomly select a location to simulate diverse traffic
+      return sampleLocations[Math.floor(Math.random() * sampleLocations.length)]
+    }
+
+    // For production, use a real IP geolocation service
+    try {
+      // Using free ipapi.co service (you can replace with paid service for better accuracy)
+      const response = await fetch(`https://ipapi.co/${ipAddress}/json/`, {
+        headers: {
+          'User-Agent': 'Kaashirath-Analytics/1.0'
+        }
+      })
+      
+      if (response.ok) {
+        const data = await response.json()
+        return {
+          country: data.country_name || 'Unknown',
+          city: data.city || 'Unknown',
+          lat: parseFloat(data.latitude) || 0,
+          lng: parseFloat(data.longitude) || 0
+        }
+      }
+    } catch (apiError) {
+      console.warn('IP geolocation API failed:', apiError)
+    }
+
+    // Fallback mock data based on IP patterns
     const mockLocations: { [key: string]: any } = {
       '203.192': { country: 'United States', city: 'New York', lat: 40.7128, lng: -74.0060 },
       '87.120': { country: 'Germany', city: 'Berlin', lat: 52.5200, lng: 13.4050 },
       '202.54': { country: 'India', city: 'Mumbai', lat: 19.0760, lng: 72.8777 },
       '195.45': { country: 'United Kingdom', city: 'London', lat: 51.5074, lng: -0.1278 },
-      '104.28': { country: 'Canada', city: 'Toronto', lat: 43.6532, lng: -79.3832 },
-      '127.0': { country: 'India', city: 'Varanasi', lat: 25.3176, lng: 82.9739 } // localhost
+      '104.28': { country: 'Canada', city: 'Toronto', lat: 43.6532, lng: -79.3832 }
     }
 
     const ipPrefix = ipAddress.split('.').slice(0, 2).join('.')
     return mockLocations[ipPrefix] || { country: 'Unknown', city: 'Unknown', lat: 0, lng: 0 }
   } catch (error) {
+    console.warn('Geolocation error:', error)
     return { country: 'Unknown', city: 'Unknown', lat: 0, lng: 0 }
   }
 }
@@ -104,7 +141,10 @@ export async function POST(request: NextRequest) {
     }
 
     // Store in analytics data
-    analyticsData.push(trackingData)
+    await insertTrackingEvent({
+      ...trackingData,
+      referrer: trackingData.referrer || undefined
+    })
 
     // Log important events for immediate attention
     if (['product_view', 'add_to_cart', 'checkout_start', 'order_placed', 'search'].includes(event)) {
@@ -133,7 +173,6 @@ export async function POST(request: NextRequest) {
     console.error('Tracking error:', error)
     return NextResponse.json({ success: false, error: 'Tracking failed' }, { status: 500 })
   }
-}
 }
 
 export async function GET(request: NextRequest) {

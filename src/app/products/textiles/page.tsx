@@ -1,335 +1,251 @@
-import { Eye, ShoppingCart, Package } from 'lucide-react'
+'use client'
+
+import { useState, useEffect } from 'react'
+import DynamicProducts from '../../../components/products/DynamicProducts'
+import { Scissors, Award, Palette, Globe } from 'lucide-react'
 
 export default function TextilesPage() {
-  const textileProducts = [
+  const [isLoading, setIsLoading] = useState(true)
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsLoading(false), 500)
+    return () => clearTimeout(timer)
+  }, [])
+
+  const features = [
     {
-      id: 1,
-      name: 'Cotton Plain Fabric',
-      description: 'Premium quality cotton fabric, suitable for garments and home textiles',
-      price: '$6/meter',
-      moq: '100 meters',
-      colors: ['White', 'Cream', 'Light Blue', 'Pink'],
-      weight: '150 GSM',
-      width: '58 inches',
-      composition: '100% Cotton'
+      icon: <Scissors className="w-6 h-6 text-blue-600" />,
+      title: "Expert Craftsmanship",
+      description: "Skilled artisans with generations of textile expertise"
     },
     {
-      id: 2,
-      name: 'Cotton Printed Fabric',
-      description: 'Hand-block printed cotton fabric with traditional Indian motifs',
-      price: '$8/meter',
-      moq: '100 meters',
-      colors: ['Multi-color prints', 'Blue & White', 'Red & Gold'],
-      weight: '140 GSM',
-      width: '44 inches',
-      composition: '100% Cotton'
+      icon: <Award className="w-6 h-6 text-indigo-600" />,
+      title: "Premium Quality",
+      description: "Finest cotton, silk, and handloom materials"
     },
     {
-      id: 3,
-      name: 'Cotton Dyed Fabric',
-      description: 'Vibrant dyed cotton fabric with colorfast properties',
-      price: '$7/meter',
-      moq: '150 meters',
-      colors: ['Red', 'Blue', 'Green', 'Yellow', 'Purple'],
-      weight: '160 GSM',
-      width: '58 inches',
-      composition: '100% Cotton'
+      icon: <Palette className="w-6 h-6 text-purple-600" />,
+      title: "Traditional Designs",
+      description: "Authentic Indian patterns with modern appeal"
     },
     {
-      id: 4,
-      name: 'Pure Silk Fabric',
-      description: 'Luxurious pure silk fabric with natural sheen and drape',
-      price: '$25/meter',
-      moq: '50 meters',
-      colors: ['Ivory', 'Gold', 'Deep Red', 'Royal Blue'],
-      weight: '80 GSM',
-      width: '44 inches',
-      composition: '100% Pure Silk'
-    },
-    {
-      id: 5,
-      name: 'Silk Blend Fabric',
-      description: 'Premium silk blend fabric combining silk elegance with durability',
-      price: '$18/meter',
-      moq: '75 meters',
-      colors: ['Champagne', 'Rose Gold', 'Emerald', 'Navy'],
-      weight: '120 GSM',
-      width: '58 inches',
-      composition: '70% Silk, 30% Cotton'
-    },
-    {
-      id: 6,
-      name: 'Chiffon Fabric',
-      description: 'Lightweight, sheer chiffon fabric perfect for elegant draping',
-      price: '$12/meter',
-      moq: '100 meters',
-      colors: ['Pastel Pink', 'Mint Green', 'Lavender', 'Coral'],
-      weight: '60 GSM',
-      width: '44 inches',
-      composition: '100% Polyester'
-    },
-    {
-      id: 7,
-      name: 'Georgette Fabric',
-      description: 'Flowing georgette fabric with beautiful texture and fall',
-      price: '$14/meter',
-      moq: '80 meters',
-      colors: ['Peach', 'Sky Blue', 'Cream', 'Black'],
-      weight: '80 GSM',
-      width: '44 inches',
-      composition: '100% Polyester'
-    },
-    {
-      id: 8,
-      name: 'Polyester Blend Fabric',
-      description: 'Durable polyester blend fabric suitable for various applications',
-      price: '$5/meter',
-      moq: '200 meters',
-      colors: ['White', 'Black', 'Gray', 'Beige'],
-      weight: '180 GSM',
-      width: '60 inches',
-      composition: '65% Polyester, 35% Cotton'
+      icon: <Globe className="w-6 h-6 text-blue-700" />,
+      title: "Export Ready",
+      description: "International standards with competitive pricing"
     }
   ]
 
-  const ProductCard = ({ product }: { product: typeof textileProducts[0] }) => (
-    <div className="bg-white rounded-lg shadow-lg overflow-hidden group hover:shadow-xl transition-all duration-300">
-      <div className="relative overflow-hidden">
-        <div className="aspect-[4/3] bg-gradient-to-br from-primary-100 to-primary-200 flex items-center justify-center">
-          <div className="text-center p-6">
-            <div className="w-16 h-16 heritage-gradient rounded-full flex items-center justify-center mx-auto mb-3">
-              <Package className="w-8 h-8 text-white" />
-            </div>
-            <p className="text-sm text-gray-600">Textile Fabric</p>
-          </div>
-        </div>
-        
-        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
-          <div className="flex space-x-3">
-            <button className="bg-white/90 hover:bg-white text-gray-800 p-2 rounded-full transition-colors">
-              <Eye className="w-5 h-5" />
-            </button>
-            <button className="bg-white/90 hover:bg-white text-gray-800 p-2 rounded-full transition-colors">
-              <ShoppingCart className="w-5 h-5" />
-            </button>
-          </div>
-        </div>
-
-        <div className="absolute top-4 left-4">
-          <span className="bg-heritage-gold text-white text-xs font-semibold px-2 py-1 rounded-full">
-            Textiles
-          </span>
-        </div>
-      </div>
-
-      <div className="p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-2">{product.name}</h3>
-        <p className="text-gray-600 text-sm mb-4 line-clamp-2">{product.description}</p>
-        
-        <div className="space-y-3 mb-4">
-          <div className="flex justify-between items-center">
-            <span className="text-lg font-bold text-primary-600">{product.price}</span>
-            <span className="text-sm text-gray-500">MOQ: {product.moq}</span>
-          </div>
-          
-          <div className="text-sm space-y-1">
-            <div className="flex justify-between">
-              <span className="text-gray-600">Width:</span>
-              <span className="font-medium">{product.width}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-gray-600">Weight:</span>
-              <span className="font-medium">{product.weight}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-gray-600">Composition:</span>
-              <span className="font-medium text-xs">{product.composition}</span>
-            </div>
-          </div>
-          
-          <div>
-            <span className="text-xs text-gray-600 block mb-1">Available Colors:</span>
-            <div className="flex flex-wrap gap-1">
-              {product.colors.slice(0, 3).map((color, idx) => (
-                <span key={idx} className="text-xs bg-gray-100 px-2 py-1 rounded">
-                  {color}
-                </span>
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50">
+        <div className="container mx-auto px-4 py-12">
+          <div className="animate-pulse">
+            <div className="h-12 bg-gray-200 rounded-lg mb-8 w-1/2 mx-auto"></div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[...Array(6)].map((_, i) => (
+                <div key={i} className="bg-white rounded-lg shadow-md p-6">
+                  <div className="h-48 bg-gray-200 rounded-lg mb-4"></div>
+                  <div className="h-4 bg-gray-200 rounded mb-2"></div>
+                  <div className="h-4 bg-gray-200 rounded w-3/4"></div>
+                </div>
               ))}
-              {product.colors.length > 3 && (
-                <span className="text-xs text-gray-500">+{product.colors.length - 3} more</span>
-              )}
             </div>
           </div>
         </div>
-        
-        <button className="w-full btn-primary text-sm py-2">
-          Get Quote
-        </button>
       </div>
-    </div>
-  )
+    )
+  }
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-r from-primary-600 to-primary-700 text-white section-padding">
-        <div className="container-max">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 font-serif">
-              Textiles
-            </h1>
-            <div className="w-20 h-1 bg-heritage-gold rounded-full mx-auto mb-6"></div>
-            <p className="text-xl text-primary-100 leading-relaxed">
-              Premium cotton, silk, chiffon, georgette, and blended fabrics for all your textile needs
-            </p>
+      <section className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white py-16">
+        <div className="container mx-auto px-4 text-center">
+          <h1 className="text-4xl md:text-6xl font-bold mb-6">
+            Premium <span className="text-blue-200">Textiles & Fabrics</span>
+          </h1>
+          <p className="text-xl md:text-2xl mb-8 opacity-90">
+            Traditional Indian craftsmanship meets international quality standards
+          </p>
+          <div className="bg-blue-400 text-blue-900 px-6 py-3 rounded-full inline-block font-semibold">
+            🧵 Government Subsidized Exports • Handloom Excellence
           </div>
         </div>
       </section>
 
-      {/* Category Overview */}
-      <section className="section-padding bg-white">
-        <div className="container-max">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
-            <div className="space-y-6">
-              <h2 className="text-3xl font-bold text-gray-900 font-serif">Premium Textile Fabrics</h2>
-              
-              <p className="text-lg text-gray-700 leading-relaxed">
-                Our textile collection features premium fabrics sourced and manufactured in Uttar Pradesh, 
-                known for its rich textile heritage. From pure cotton to luxurious silk blends, 
-                we offer a comprehensive range of fabrics suitable for garment manufacturing, 
-                home textiles, and various other applications.
-              </p>
-
-              <div className="grid grid-cols-2 gap-6">
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-primary-600 mb-1">150+</div>
-                  <div className="text-gray-600 text-sm">Fabric Varieties</div>
+      {/* Features Section */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-12 text-gray-800">
+            Why Choose Our Textiles?
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {features.map((feature, index) => (
+              <div key={index} className="text-center group hover:transform hover:scale-105 transition-all duration-300">
+                <div className="bg-gray-50 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4 group-hover:bg-gradient-to-r group-hover:from-blue-500 group-hover:to-indigo-500 group-hover:text-white transition-all duration-300">
+                  {feature.icon}
                 </div>
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-primary-600 mb-1">25+</div>
-                  <div className="text-gray-600 text-sm">Color Options</div>
-                </div>
+                <h3 className="text-xl font-semibold mb-2 text-gray-800">{feature.title}</h3>
+                <p className="text-gray-600">{feature.description}</p>
               </div>
-            </div>
-
-            <div className="aspect-square bg-gradient-to-br from-primary-100 to-primary-200 rounded-2xl flex items-center justify-center">
-              <div className="text-center p-8">
-                <div className="w-24 h-24 heritage-gradient rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Package className="w-12 h-12 text-white" />
-                </div>
-                <h3 className="text-xl font-semibold text-gray-800 mb-2">Quality Textiles</h3>
-                <p className="text-gray-600">Government certified fabrics</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Categories */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
-            <div className="bg-gradient-to-br from-gray-50 to-gray-100 p-6 rounded-lg text-center">
-              <h3 className="font-semibold text-gray-900 mb-2">Cotton Fabrics</h3>
-              <p className="text-sm text-gray-600">Plain, Printed, Dyed varieties</p>
-            </div>
-            <div className="bg-gradient-to-br from-gray-50 to-gray-100 p-6 rounded-lg text-center">
-              <h3 className="font-semibold text-gray-900 mb-2">Silk Fabrics</h3>
-              <p className="text-sm text-gray-600">Pure & Blended silk options</p>
-            </div>
-            <div className="bg-gradient-to-br from-gray-50 to-gray-100 p-6 rounded-lg text-center">
-              <h3 className="font-semibold text-gray-900 mb-2">Chiffon & Georgette</h3>
-              <p className="text-sm text-gray-600">Lightweight flowing fabrics</p>
-            </div>
-            <div className="bg-gradient-to-br from-gray-50 to-gray-100 p-6 rounded-lg text-center">
-              <h3 className="font-semibold text-gray-900 mb-2">Blended Fabrics</h3>
-              <p className="text-sm text-gray-600">Polyester & cotton blends</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Products Grid */}
-      <section className="section-padding bg-gray-50">
-        <div className="container-max">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 font-serif">
-              Our Textile Collection
-            </h2>
-            <div className="w-20 h-1 heritage-gradient rounded-full mx-auto mb-4"></div>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Browse our extensive collection of premium fabrics
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {textileProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* Specifications & Features */}
-      <section className="section-padding bg-white">
-        <div className="container-max">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4 font-serif">
-              Why Choose Our Textiles?
-            </h2>
-            <div className="w-20 h-1 heritage-gradient rounded-full mx-auto"></div>
-          </div>
+      {/* Dynamic Products Section */}
+      <section className="py-16">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-12 text-gray-800">
+            Our Textile Collection
+          </h2>
+          <DynamicProducts category="textiles" />
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="w-16 h-16 heritage-gradient rounded-xl flex items-center justify-center mx-auto mb-4">
-                <Package className="w-8 h-8 text-white" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">Premium Quality</h3>
-              <p className="text-gray-600">
-                All fabrics undergo strict quality control and are certified for international standards
-              </p>
+      {/* Quality Assurance */}
+      <section className="py-16 bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-3xl font-bold mb-8">Quality & Heritage</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+            <div className="bg-white/10 rounded-lg p-6 backdrop-blur-sm">
+              <h3 className="text-xl font-semibold mb-4">Handloom Heritage</h3>
+              <p className="opacity-90">Traditional techniques preserved through generations</p>
             </div>
-
-            <div className="text-center">
-              <div className="w-16 h-16 heritage-gradient rounded-xl flex items-center justify-center mx-auto mb-4">
-                <Package className="w-8 h-8 text-white" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">Competitive Pricing</h3>
-              <p className="text-gray-600">
-                Government subsidy benefits enable us to offer premium fabrics at competitive prices
-              </p>
+            <div className="bg-white/10 rounded-lg p-6 backdrop-blur-sm">
+              <h3 className="text-xl font-semibold mb-4">Export Quality</h3>
+              <p className="opacity-90">International standards with authentic Indian touch</p>
             </div>
-
-            <div className="text-center">
-              <div className="w-16 h-16 heritage-gradient rounded-xl flex items-center justify-center mx-auto mb-4">
-                <Package className="w-8 h-8 text-white" />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-3">Custom Orders</h3>
-              <p className="text-gray-600">
-                We can customize colors, prints, and specifications according to your requirements
-              </p>
+            <div className="bg-white/10 rounded-lg p-6 backdrop-blur-sm">
+              <h3 className="text-xl font-semibold mb-4">Sustainable Production</h3>
+              <p className="opacity-90">Eco-friendly processes with fair trade practices</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="section-padding bg-gradient-to-r from-primary-600 to-primary-700 text-white">
-        <div className="container-max text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6 font-serif">
-            Ready to Order Textiles?
-          </h2>
-          <p className="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
-            Contact us for custom quotes, fabric samples, or bulk orders. 
-            Our textile experts are ready to help you find the perfect fabrics.
-          </p>
+      {/* Contact CTA */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-3xl font-bold mb-6 text-gray-800">Ready to Import Premium Textiles?</h2>
+          <p className="text-xl text-gray-600 mb-8">Get wholesale pricing and custom manufacturing quotes</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/contact" className="bg-white text-primary-600 hover:bg-primary-50 font-semibold py-3 px-8 rounded-lg transition-colors">
+            <a
+              href="/contact"
+              className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-8 py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 transform hover:scale-105"
+            >
               Request Quote
             </a>
-            <a href="/products" className="border-2 border-white text-white hover:bg-white hover:text-primary-600 font-semibold py-3 px-8 rounded-lg transition-colors">
-              Browse All Products
+            <a
+              href="/products"
+              className="border-2 border-blue-600 text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-600 hover:text-white transition-all duration-300"
+            >
+              View All Products
             </a>
           </div>
         </div>
       </section>
+    </div>
+  )
+}
+              </div>
+              <h3 className="text-xl font-semibold mb-2">Quality Assured</h3>
+              <p className="text-gray-600">All textiles undergo rigorous quality checks and meet international export standards.</p>
+            </div>
+            
+            <div className="text-center">
+              <div className="bg-green-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
+                </svg>
+              </div>
+              <h3 className="text-xl font-semibold mb-2">Government Subsidized</h3>
+              <p className="text-gray-600">Benefit from up to 5% government export subsidies on all textile products.</p>
+            </div>
+            
+            <div className="text-center">
+              <div className="bg-purple-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                <svg className="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h3 className="text-xl font-semibold mb-2">Global Reach</h3>
+              <p className="text-gray-600">Exported to 50+ countries with proven track record in international markets.</p>
+            </div>
+          </div>
+        </div>
+        
+        {/* Textile Categories */}
+        <div className="mt-12 bg-white rounded-lg shadow-lg p-8">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Our Textile Categories</h2>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg border border-blue-200">
+              <h3 className="text-lg font-semibold text-blue-900 mb-2">Cotton Products</h3>
+              <ul className="text-blue-700 text-sm space-y-1">
+                <li>• Cotton Sarees</li>
+                <li>• Plain Cotton Fabric</li>
+                <li>• Printed Cotton Fabric</li>
+                <li>• Cotton Garments</li>
+              </ul>
+            </div>
+            
+            <div className="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-lg border border-purple-200">
+              <h3 className="text-lg font-semibold text-purple-900 mb-2">Silk Products</h3>
+              <ul className="text-purple-700 text-sm space-y-1">
+                <li>• Pure Silk Fabric</li>
+                <li>• Silk Sarees</li>
+                <li>• Silk Scarves</li>
+                <li>• Silk Garments</li>
+              </ul>
+            </div>
+            
+            <div className="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-lg border border-green-200">
+              <h3 className="text-lg font-semibold text-green-900 mb-2">Traditional Wear</h3>
+              <ul className="text-green-700 text-sm space-y-1">
+                <li>• Handloom Sarees</li>
+                <li>• Kurtas & Kurtis</li>
+                <li>• Traditional Dresses</li>
+                <li>• Ethnic Accessories</li>
+              </ul>
+            </div>
+            
+            <div className="bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-lg border border-orange-200">
+              <h3 className="text-lg font-semibold text-orange-900 mb-2">Home Textiles</h3>
+              <ul className="text-orange-700 text-sm space-y-1">
+                <li>• Bed Sheets</li>
+                <li>• Curtains</li>
+                <li>• Table Linens</li>
+                <li>• Cushion Covers</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+        {/* Certifications */}
+        <div className="mt-12 bg-white rounded-lg shadow-lg p-8">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Quality Certifications</h2>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="text-center p-4 border border-gray-200 rounded-lg">
+              <div className="text-2xl font-bold text-green-600 mb-2">ISO 9001</div>
+              <p className="text-sm text-gray-600">Quality Management</p>
+            </div>
+            <div className="text-center p-4 border border-gray-200 rounded-lg">
+              <div className="text-2xl font-bold text-blue-600 mb-2">OEKO-TEX</div>
+              <p className="text-sm text-gray-600">Textile Safety</p>
+            </div>
+            <div className="text-center p-4 border border-gray-200 rounded-lg">
+              <div className="text-2xl font-bold text-purple-600 mb-2">GOTS</div>
+              <p className="text-sm text-gray-600">Organic Textile</p>
+            </div>
+            <div className="text-center p-4 border border-gray-200 rounded-lg">
+              <div className="text-2xl font-bold text-orange-600 mb-2">BCI</div>
+              <p className="text-sm text-gray-600">Better Cotton</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   )
 }

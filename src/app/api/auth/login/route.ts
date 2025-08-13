@@ -7,14 +7,14 @@ const users = [
   {
     id: 1,
     email: 'admin@kaashirath.com',
-    password: '$2a$12$LQv3c1yqBwEHxv03/tH5KOXqDpvV6UKgkJeOJcGcUNwjJQqQ4s.', // admin123
+    password: '$2b$10$PRMoTF8a5wNf.lPz49axVednm1LQlJRPi7wy6eqeGeNZ9M1t0bD2y', // admin123
     role: 'admin',
     name: 'Admin User'
   },
   {
     id: 2,
     email: 'client@example.com',
-    password: '$2a$12$LQv3c1yqBwEHxv03/tH5KOXqDpvV6UKgkJeOJcGcUNwjJQqQ4s.', // client123
+    password: '$2b$10$MgPJ0jo3A390WqiB0ZaiXePHauLQgGdnR1kOXskSYsdiS8RUHJgpm', // client123
     role: 'client',
     name: 'Client User'
   }
@@ -23,6 +23,8 @@ const users = [
 export async function POST(request: NextRequest) {
   try {
     const { email, password } = await request.json()
+
+    console.log('Login attempt:', { email, passwordLength: password?.length })
 
     if (!email || !password) {
       return NextResponse.json(
@@ -34,6 +36,7 @@ export async function POST(request: NextRequest) {
     // Find user
     const user = users.find(u => u.email === email)
     if (!user) {
+      console.log('User not found:', email)
       return NextResponse.json(
         { error: 'Invalid credentials' },
         { status: 401 }
@@ -42,6 +45,8 @@ export async function POST(request: NextRequest) {
 
     // Verify password
     const isValid = await bcrypt.compare(password, user.password)
+    console.log('Password validation:', { email, isValid })
+    
     if (!isValid) {
       return NextResponse.json(
         { error: 'Invalid credentials' },
