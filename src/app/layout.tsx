@@ -6,6 +6,7 @@ import Footer from '@/components/layout/Footer'
 import { CartProvider } from '@/contexts/CartContext'
 import { AuthProvider } from '@/contexts/AuthContext'
 import Cart from '@/components/ui/Cart'
+import ChatAgent from '@/components/chat/SmartChatAgent'
 
 const inter = Inter({ subsets: ['latin'] })
 const playfair = Playfair_Display({ subsets: ['latin'] })
@@ -183,6 +184,7 @@ export default function RootLayout({
             </main>
             <Footer />
             <Cart />
+            <ChatAgent />
           </CartProvider>
         </AuthProvider>
       </body>
