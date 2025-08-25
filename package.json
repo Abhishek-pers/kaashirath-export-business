@@ -4,9 +4,16 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:client": "next dev -p 3001",
+    "dev:admin": "next dev -p 3002",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "start:client": "next start -p 3001",
+    "start:admin": "next start -p 3002",
+    "lint": "next lint",
+    "test:workflow": "echo 'Starting quote workflow test...' && npm run dev",
+    "test:client": "echo 'Client instance - Port 3001' && next dev -p 3001",
+    "test:admin": "echo 'Admin instance - Port 3002' && next dev -p 3002"
   },
   "dependencies": {
     "@paypal/react-paypal-js": "^8.8.3",
@@ -28,6 +35,7 @@
     "form-data": "^4.0.4",
     "framer-motion": "^10.12.18",
     "helmet": "^8.1.0",
+    "isomorphic-dompurify": "^2.26.0",
     "jsonwebtoken": "^9.0.2",
     "lucide-react": "^0.263.1",
     "multer": "^2.0.2",
@@ -43,6 +51,7 @@
     "stripe": "^18.4.0",
     "tailwindcss": "^3.3.2",
     "typescript": "^5.1.6",
+    "validator": "^13.15.15",
     "xlsx": "^0.18.5"
   },
   "devDependencies": {

@@ -1,6 +1,12 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { 
+  Users, Package, FileText, Calculator, 
+  TrendingUp, Globe, BarChart3, PieChart,
+  ArrowRight, Plus, Settings
+} from 'lucide-react'
 import CustomerMap from '@/components/admin/CustomerMap'
 
 interface AnalyticsData {
@@ -137,11 +143,80 @@ export default function AnalyticsPage() {
             </p>
           </div>
           
-          <div className="mt-4 sm:mt-0">
+          <div className="mt-4 sm:mt-0 flex items-center space-x-4">
+            <Link href="/" className="text-blue-600 hover:text-blue-800 text-sm">
+              ← Back to Website
+            </Link>
             <select
               value={timeRange}
               onChange={(e) => setTimeRange(e.target.value)}
               className="border border-heritage-burgundy/20 rounded-lg px-4 py-2 bg-white focus:ring-2 focus:ring-heritage-burgundy focus:border-transparent"
+            >
+              <option value="1d">Last 24 hours</option>
+              <option value="7d">Last 7 days</option>
+              <option value="30d">Last 30 days</option>
+              <option value="90d">Last 90 days</option>
+            </select>
+          </div>
+        </div>
+
+        {/* Quick Access Menu */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <Link href="/suppliers/auth" className="bg-white rounded-lg shadow hover:shadow-lg transition-shadow p-6 group border border-gray-100">
+            <div className="flex items-center justify-between">
+              <div>
+                <Users className="w-8 h-8 text-blue-600 mb-3" />
+                <h3 className="text-lg font-semibold text-gray-900">Supplier Network</h3>
+                <p className="text-sm text-gray-600">Manage supplier partnerships</p>
+              </div>
+              <ArrowRight className="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition-colors" />
+            </div>
+          </Link>
+
+          <Link href="/admin/procurement" className="bg-white rounded-lg shadow hover:shadow-lg transition-shadow p-6 group border border-gray-100">
+            <div className="flex items-center justify-between">
+              <div>
+                <Calculator className="w-8 h-8 text-green-600 mb-3" />
+                <h3 className="text-lg font-semibold text-gray-900">Procurement Planning</h3>
+                <p className="text-sm text-gray-600">Optimize supplier selection</p>
+              </div>
+              <ArrowRight className="w-5 h-5 text-gray-400 group-hover:text-green-600 transition-colors" />
+            </div>
+          </Link>
+
+          <Link href="/admin/proforma-invoice" className="bg-white rounded-lg shadow hover:shadow-lg transition-shadow p-6 group border border-gray-100">
+            <div className="flex items-center justify-between">
+              <div>
+                <FileText className="w-8 h-8 text-purple-600 mb-3" />
+                <h3 className="text-lg font-semibold text-gray-900">Proforma Invoices</h3>
+                <p className="text-sm text-gray-600">Generate export quotations</p>
+              </div>
+              <ArrowRight className="w-5 h-5 text-gray-400 group-hover:text-purple-600 transition-colors" />
+            </div>
+          </Link>
+
+          <Link href="/suppliers/dashboard" className="bg-white rounded-lg shadow hover:shadow-lg transition-shadow p-6 group border border-gray-100">
+            <div className="flex items-center justify-between">
+              <div>
+                <Package className="w-8 h-8 text-orange-600 mb-3" />
+                <h3 className="text-lg font-semibold text-gray-900">Product Management</h3>
+                <p className="text-sm text-gray-600">Supplier dashboard</p>
+              </div>
+              <ArrowRight className="w-5 h-5 text-gray-400 group-hover:text-orange-600 transition-colors" />
+            </div>
+          </Link>
+        </div>
+
+        {/* Time Range Filter */}
+        <div className="mb-8">
+          <div className="flex items-center gap-4">
+            <label className="text-sm font-medium text-gray-700">
+              Time Range:
+            </label>
+            <select 
+              value={timeRange} 
+              onChange={(e) => setTimeRange(e.target.value)}
+              className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="1d">Last 24 Hours</option>
               <option value="7d">Last 7 Days</option>

@@ -5,7 +5,7 @@
     "registrationDate": "2025-08-13T14:51:32.772Z",
     "lastLogin": "2025-08-13T14:51:32.772Z",
     "totalSessions": 0,
-    "totalPageViews": 100,
+    "totalPageViews": 174,
     "totalTimeOnSite": 0,
     "averageSessionDuration": 0,
     "totalCartValue": 0,
@@ -22,7 +22,7 @@
     "isActive": true,
     "tags": [],
     "notes": [],
-    "lastActivity": "2025-08-13T16:25:30.593Z"
+    "lastActivity": "2025-08-25T12:10:04.144Z"
   },
   "2": {
     "id": 2,
@@ -30,23 +30,30 @@
     "registrationDate": "2025-08-13T17:22:08.297Z",
     "lastLogin": "2025-08-13T17:22:08.297Z",
     "totalSessions": 0,
-    "totalPageViews": 37,
+    "totalPageViews": 162,
     "totalTimeOnSite": 0,
     "averageSessionDuration": 0,
-    "totalCartValue": 0,
+    "totalCartValue": 901300,
     "totalOrders": 0,
     "totalOrderValue": 0,
-    "preferredProducts": [],
+    "preferredProducts": [
+      "Red Chili Powder",
+      "Premium Turmeric Powder",
+      "Handloom Bed Sheets",
+      "Handloom Khadi Fabric",
+      "Premium Cotton Saree",
+      "Khadi Cotton Fabric"
+    ],
     "location": {
       "country": "United Kingdom",
       "city": "London",
       "lat": 51.5074,
       "lng": -0.1278
     },
-    "engagementLevel": "low",
+    "engagementLevel": "medium",
     "isActive": true,
     "tags": [],
     "notes": [],
-    "lastActivity": "2025-08-13T17:31:18.153Z"
+    "lastActivity": "2025-08-25T12:12:13.842Z"
   }
 }

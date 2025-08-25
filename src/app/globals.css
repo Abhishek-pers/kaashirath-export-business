@@ -37,16 +37,17 @@ body {
     @apply bg-gradient-to-r from-heritage-burgundy to-heritage-maroon;
   }
   
+  /* Responsive Button Styles */
   .btn-primary {
-    @apply bg-heritage-burgundy hover:bg-heritage-maroon text-white font-semibold py-3 px-6 transition-all duration-200 shadow-luxury hover:shadow-luxury-lg;
+    @apply bg-heritage-burgundy hover:bg-heritage-maroon text-white font-semibold py-2 px-4 sm:py-3 sm:px-6 text-sm sm:text-base transition-all duration-200 shadow-luxury hover:shadow-luxury-lg;
   }
   
   .btn-secondary {
-    @apply border-2 border-heritage-burgundy text-heritage-burgundy hover:bg-heritage-burgundy hover:text-white font-semibold py-3 px-6 transition-all duration-200 shadow-luxury hover:shadow-luxury-lg;
+    @apply border-2 border-heritage-burgundy text-heritage-burgundy hover:bg-heritage-burgundy hover:text-white font-semibold py-2 px-4 sm:py-3 sm:px-6 text-sm sm:text-base transition-all duration-200 shadow-luxury hover:shadow-luxury-lg;
   }
   
   .btn-accent {
-    @apply bg-accent-gold hover:bg-accent-gold-dark text-heritage-brown font-semibold py-3 px-6 transition-all duration-200 shadow-gold hover:shadow-gold-lg;
+    @apply bg-accent-gold hover:bg-accent-gold-dark text-heritage-brown font-semibold py-2 px-4 sm:py-3 sm:px-6 text-sm sm:text-base transition-all duration-200 shadow-gold hover:shadow-gold-lg;
   }
   
   .card-luxury {
@@ -54,11 +55,42 @@ body {
   }
   
   .section-padding {
-    @apply py-16 px-4 sm:px-6 lg:px-8;
+    @apply py-8 px-4 sm:py-12 sm:px-6 lg:py-16 lg:px-8;
   }
   
   .container-max {
-    @apply max-w-7xl mx-auto;
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* Responsive Text Sizes */
+  .text-responsive-xl {
+    @apply text-2xl sm:text-3xl lg:text-4xl xl:text-5xl;
+  }
+  
+  .text-responsive-lg {
+    @apply text-xl sm:text-2xl lg:text-3xl;
+  }
+  
+  .text-responsive-md {
+    @apply text-lg sm:text-xl lg:text-2xl;
+  }
+  
+  /* Grid Responsive Classes */
+  .grid-responsive {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8;
+  }
+  
+  .grid-responsive-2 {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 lg:gap-8;
+  }
+  
+  .grid-responsive-4 {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6;
+  }
+  
+  /* Responsive Spacing */
+  .space-responsive {
+    @apply space-y-4 sm:space-y-6 lg:space-y-8;
   }
   
   .text-gradient {

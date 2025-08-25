@@ -17,6 +17,75 @@ export const sanitizeInput = (input: string): string => {
     .trim()
 }
 
+// Validation patterns
+export const VALIDATION_PATTERNS = {
+  email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+  phone: /^[+]?[\d\s\-\(\)]{10,15}$/,
+  name: /^[a-zA-Z\s]{2,50}$/,
+  price: /^\d+(\.\d{1,2})?$/,
+  quantity: /^\d+$/,
+  searchTerm: /^[a-zA-Z0-9\s\-.,]{1,100}$/,
+}
+
+// Enhanced search term sanitization
+export const sanitizeSearchTerm = (term: string): string => {
+  if (!term || typeof term !== 'string') return ''
+  
+  return term
+    .replace(/[^a-zA-Z0-9\s\-.,]/g, '') // Allow only safe characters
+    .substring(0, 100) // Limit length
+    .trim()
+}
+
+// Email validation and sanitization
+export const sanitizeEmail = (email: string): string => {
+  const cleaned = sanitizeInput(email).toLowerCase()
+  return VALIDATION_PATTERNS.email.test(cleaned) ? cleaned : ''
+}
+
+// Number sanitization
+export const sanitizeNumber = (input: string | number): number => {
+  if (typeof input === 'number') return Math.max(0, input)
+  const num = parseFloat(sanitizeInput(input.toString()))
+  return isNaN(num) ? 0 : Math.max(0, num)
+}
+
+// Detect potential security threats
+export const detectThreats = (input: string): { isSecure: boolean; threats: string[] } => {
+  const threats: string[] = []
+  
+  // SQL injection patterns
+  const sqlPatterns = [
+    /(\bunion\b.*\bselect\b)/i,
+    /(\bdrop\b.*\btable\b)/i,
+    /(\bexec\b.*\()/i,
+    /(;.*--)/,
+    /('.*or.*'.*=.*')/i
+  ]
+  
+  // XSS patterns
+  const xssPatterns = [
+    /<script[^>]*>/i,
+    /javascript:/i,
+    /vbscript:/i,
+    /onload\s*=/i,
+    /onerror\s*=/i
+  ]
+  
+  if (sqlPatterns.some(pattern => pattern.test(input))) {
+    threats.push('SQL Injection')
+  }
+  
+  if (xssPatterns.some(pattern => pattern.test(input))) {
+    threats.push('XSS')
+  }
+  
+  return {
+    isSecure: threats.length === 0,
+    threats
+  }
+}
+
 // Generate secure random tokens
 export const generateSecureToken = (length: number = 32): string => {
   return crypto.randomBytes(length).toString('hex')

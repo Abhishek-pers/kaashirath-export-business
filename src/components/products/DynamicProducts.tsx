@@ -69,6 +69,14 @@ const categoryThemes = {
     primaryColor: 'purple-600',
     accentColor: 'pink-600',
     emoji: '👗'
+  },
+  handloom: {
+    gradient: 'from-amber-700 via-orange-600 to-red-600',
+    bgGradient: 'from-amber-50 to-orange-50',
+    cardGradient: 'from-amber-100 to-orange-100',
+    primaryColor: 'amber-700',
+    accentColor: 'orange-600',
+    emoji: '🧶'
   }
 }
 

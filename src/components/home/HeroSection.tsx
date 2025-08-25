@@ -12,59 +12,59 @@ const HeroSection = () => {
       </div>
 
       {/* Main Content */}
-      <div className="relative z-20 container-max px-4 sm:px-6 lg:px-8 text-center">
+      <div className="relative z-20 container-max text-center">
         <div className="max-w-5xl mx-auto">
           {/* Badge */}
-          <div className="inline-flex items-center px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 text-white text-sm font-medium mb-8">
+          <div className="inline-flex items-center px-3 sm:px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 text-white text-xs sm:text-sm font-medium mb-6 sm:mb-8">
             <span className="w-2 h-2 bg-accent-orange mr-2"></span>
             Government Certified Exporter
           </div>
 
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-8 leading-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white mb-6 sm:mb-8 leading-tight">
             Premium Indian
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-accent-orange to-yellow-400">
               Textiles & Exports
             </span>
           </h1>
           
-          <p className="text-xl md:text-2xl text-blue-100 mb-12 max-w-3xl mx-auto leading-relaxed font-light">
+          <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-blue-100 mb-8 sm:mb-12 max-w-3xl mx-auto leading-relaxed font-light px-4">
             Bringing the finest handloom products and textiles from Uttar Pradesh to global markets, 
             backed by government subsidies and international quality standards.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16">
+          <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center mb-12 sm:mb-16 px-4">
             <Link 
               href="/products" 
-              className="btn-accent inline-flex items-center space-x-3 text-lg px-10 py-4 text-white font-semibold shadow-sharp-lg hover:shadow-sharp-xl transform hover:-translate-y-1 transition-all duration-300"
+              className="w-full sm:w-auto btn-accent inline-flex items-center justify-center space-x-3 text-base sm:text-lg px-8 sm:px-10 py-3 sm:py-4 text-white font-semibold shadow-sharp-lg hover:shadow-sharp-xl transform hover:-translate-y-1 transition-all duration-300"
             >
               <span>Explore Products</span>
-              <ArrowRight className="w-5 h-5" />
+              <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
             </Link>
             
             <Link 
               href="/contact" 
-              className="bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white hover:bg-white hover:text-primary-800 font-semibold py-4 px-10 transition-all duration-300 inline-flex items-center space-x-3 text-lg shadow-sharp"
+              className="w-full sm:w-auto bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white hover:bg-white hover:text-primary-800 font-semibold py-3 sm:py-4 px-8 sm:px-10 transition-all duration-300 inline-flex items-center justify-center space-x-3 text-base sm:text-lg shadow-sharp"
             >
               <span>Get Quote</span>
             </Link>
           </div>
 
           {/* Stats Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-            <div className="bg-white/10 backdrop-blur-sm border border-white/20 p-8 text-center">
-              <div className="text-4xl md:text-5xl font-bold text-accent-orange mb-2">500+</div>
-              <div className="text-blue-100 font-medium">Products Exported</div>
-              <div className="text-blue-200 text-sm mt-1">Across 50+ Countries</div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-4xl mx-auto px-4">
+            <div className="bg-white/10 backdrop-blur-sm border border-white/20 p-4 sm:p-6 lg:p-8 text-center">
+              <div className="text-3xl sm:text-4xl lg:text-5xl font-bold text-accent-orange mb-2">500+</div>
+              <div className="text-blue-100 font-medium text-sm sm:text-base">Products Exported</div>
+              <div className="text-blue-200 text-xs sm:text-sm mt-1">Across 50+ Countries</div>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm border border-white/20 p-8 text-center">
-              <div className="text-4xl md:text-5xl font-bold text-yellow-400 mb-2">30%</div>
-              <div className="text-blue-100 font-medium">Cost Savings</div>
-              <div className="text-blue-200 text-sm mt-1">Through Gov. Subsidies</div>
+            <div className="bg-white/10 backdrop-blur-sm border border-white/20 p-4 sm:p-6 lg:p-8 text-center">
+              <div className="text-3xl sm:text-4xl lg:text-5xl font-bold text-yellow-400 mb-2">30%</div>
+              <div className="text-blue-100 font-medium text-sm sm:text-base">Cost Savings</div>
+              <div className="text-blue-200 text-xs sm:text-sm mt-1">Through Gov. Subsidies</div>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm border border-white/20 p-8 text-center">
-              <div className="text-4xl md:text-5xl font-bold text-green-400 mb-2">ISO</div>
-              <div className="text-blue-100 font-medium">Certified Quality</div>
-              <div className="text-blue-200 text-sm mt-1">International Standards</div>
+            <div className="bg-white/10 backdrop-blur-sm border border-white/20 p-4 sm:p-6 lg:p-8 text-center sm:col-span-1">
+              <div className="text-3xl sm:text-4xl lg:text-5xl font-bold text-green-400 mb-2">ISO</div>
+              <div className="text-blue-100 font-medium text-sm sm:text-base">Certified Quality</div>
+              <div className="text-blue-200 text-xs sm:text-sm mt-1">International Standards</div>
             </div>
           </div>
         </div>

@@ -87,13 +87,14 @@ const Header = () => {
     },
     { name: 'Government Subsidy', href: '/government-subsidy' },
     { name: 'Contact Us', href: '/contact' },
-    { name: 'FAQ', href: '/faq' }
+    { name: 'FAQ', href: '/faq' },
+    { name: 'Test Login', href: '/test-credentials', className: 'text-blue-600 font-semibold' }
   ]
 
   return (
     <header className="bg-white shadow-sharp-lg sticky top-0 z-50 border-b border-gray-200">
       <div className="container-max">
-        <div className="flex items-center justify-between h-20 px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 sm:h-20 px-4 sm:px-6 lg:px-8">
           {/* Logo */}
           <div className="flex items-center">
             <Link href="/">
@@ -139,7 +140,7 @@ const Header = () => {
                 ) : (
                   <Link
                     href={item.href}
-                    className="text-gray-700 hover:text-primary-600 font-medium transition-colors"
+                    className={item.className || "text-gray-700 hover:text-primary-600 font-medium transition-colors"}
                   >
                     {item.name}
                   </Link>
@@ -149,14 +150,14 @@ const Header = () => {
           </nav>
 
           {/* Search, Cart, User, and Mobile menu button */}
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-2 sm:space-x-4">
             {/* Search Icon */}
             <button
               onClick={() => setIsSearchOpen(true)}
               className="p-2 text-gray-700 hover:text-heritage-burgundy transition-colors"
               title="Search"
             >
-              <Search className="w-6 h-6" />
+              <Search className="w-5 h-5 sm:w-6 sm:h-6" />
             </button>
 
             {/* Cart Icon */}
@@ -164,9 +165,9 @@ const Header = () => {
               href="/cart"
               className="relative p-2 text-gray-700 hover:text-heritage-burgundy transition-colors"
             >
-              <ShoppingBag className="w-6 h-6" />
+              <ShoppingBag className="w-5 h-5 sm:w-6 sm:h-6" />
               {state.totalItems > 0 && (
-                <span className="absolute -top-1 -right-1 bg-heritage-burgundy text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">
+                <span className="absolute -top-1 -right-1 bg-heritage-burgundy text-white text-xs rounded-full w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center font-bold text-xs">
                   {state.totalItems}
                 </span>
               )}
@@ -177,11 +178,11 @@ const Header = () => {
               <div className="relative" ref={userMenuRef}>
                 <button
                   onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-                  className="flex items-center space-x-2 p-2 text-gray-700 hover:text-heritage-burgundy transition-colors"
+                  className="flex items-center space-x-1 sm:space-x-2 p-2 text-gray-700 hover:text-heritage-burgundy transition-colors"
                 >
-                  <User className="w-6 h-6" />
+                  <User className="w-5 h-5 sm:w-6 sm:h-6" />
                   <span className="hidden sm:block text-sm font-medium">{user.name}</span>
-                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isUserMenuOpen ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-3 h-3 sm:w-4 sm:h-4 transition-transform duration-200 ${isUserMenuOpen ? 'rotate-180' : ''}`} />
                 </button>
                 
                 {isUserMenuOpen && (
@@ -206,14 +207,24 @@ const Header = () => {
                     </Link>
                     
                     {user.role === 'admin' && (
-                      <Link
-                        href="/admin/analytics"
-                        onClick={() => setIsUserMenuOpen(false)}
-                        className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
-                      >
-                        <BarChart3 className="w-4 h-4 mr-2" />
-                        Customer Analytics
-                      </Link>
+                      <>
+                        <Link
+                          href="/admin"
+                          onClick={() => setIsUserMenuOpen(false)}
+                          className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                        >
+                          <BarChart3 className="w-4 h-4 mr-2" />
+                          Admin Dashboard
+                        </Link>
+                        <Link
+                          href="/admin/analytics"
+                          onClick={() => setIsUserMenuOpen(false)}
+                          className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                        >
+                          <BarChart3 className="w-4 h-4 mr-2" />
+                          Customer Analytics
+                        </Link>
+                      </>
                     )}
                     
                     <button
@@ -229,7 +240,7 @@ const Header = () => {
             ) : (
               <Link
                 href="/login"
-                className="flex items-center space-x-2 px-4 py-2 bg-heritage-burgundy text-white rounded-lg hover:bg-heritage-maroon transition-colors"
+                className="flex items-center space-x-1 sm:space-x-2 px-3 sm:px-4 py-2 bg-heritage-burgundy text-white rounded-lg hover:bg-heritage-maroon transition-colors text-sm sm:text-base"
                 onClick={() => trackEvent('login_click')}
               >
                 <User className="w-4 h-4" />
@@ -241,9 +252,9 @@ const Header = () => {
             <div className="lg:hidden">
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="text-gray-700 hover:text-primary-600 focus:outline-none"
+                className="text-gray-700 hover:text-primary-600 focus:outline-none p-2"
               >
-                {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                {isMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
               </button>
             </div>
           </div>
@@ -252,20 +263,20 @@ const Header = () => {
         {/* Mobile Navigation */}
         {isMenuOpen && (
           <div className="lg:hidden bg-white border-t border-gray-200 shadow-lg">
-            <nav className="px-4 py-4 space-y-2">
+            <nav className="px-4 py-4 space-y-2 max-h-96 overflow-y-auto">
               {navItems.map((item) => (
                 <div key={item.name}>
                   {item.submenu ? (
                     <div>
                       <button
                         onClick={() => setIsProductsOpen(!isProductsOpen)}
-                        className="flex items-center justify-between w-full py-2 text-gray-700 hover:text-primary-600 font-medium transition-colors"
+                        className="flex items-center justify-between w-full py-2 text-gray-700 hover:text-primary-600 font-medium transition-colors text-base"
                       >
                         <span>{item.name}</span>
                         <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isProductsOpen ? 'rotate-180' : ''}`} />
                       </button>
                       {isProductsOpen && (
-                        <div className="ml-4 mt-2 space-y-1 bg-gray-50 rounded-lg p-2">
+                        <div className="ml-4 mt-2 space-y-1 bg-gray-50 rounded-lg p-3">
                           {item.submenu.map((subitem) => (
                             <Link
                               key={subitem.name}
@@ -285,7 +296,9 @@ const Header = () => {
                   ) : (
                     <Link
                       href={item.href}
-                      className="block py-2 text-gray-700 hover:text-primary-600 font-medium transition-colors"
+                      className={`block py-2 font-medium transition-colors text-base ${
+                        item.className || "text-gray-700 hover:text-primary-600"
+                      }`}
                       onClick={() => setIsMenuOpen(false)}
                     >
                       {item.name}

@@ -46,8 +46,22 @@ export default function DashboardPage() {
       const formData = new FormData()
       formData.append('file', file)
 
-      const response = await fetch('/api/admin/products/upload', {
+      // Check if user is a supplier and use appropriate endpoint
+      const isSupplier = user?.role === 'supplier'
+      const uploadEndpoint = isSupplier ? '/api/suppliers/products/upload' : '/api/admin/products/upload'
+      
+      // Get authentication token for suppliers
+      const headers: any = {}
+      if (isSupplier) {
+        const token = localStorage.getItem('supplierToken')
+        if (token) {
+          headers['Authorization'] = `Bearer ${token}`
+        }
+      }
+
+      const response = await fetch(uploadEndpoint, {
         method: 'POST',
+        headers,
         body: formData
       })
 
@@ -56,7 +70,7 @@ export default function DashboardPage() {
       if (response.ok) {
         setUploadStatus(`✅ Success: ${result.message}`)
       } else {
-        setUploadStatus(`❌ Error: ${result.error}`)
+        setUploadStatus(`❌ Error: ${result.message || result.error}`)
       }
     } catch (error) {
       setUploadStatus('❌ Error: Failed to upload file')
@@ -117,7 +131,7 @@ export default function DashboardPage() {
           <div className="flex justify-between items-center py-6">
             <div>
               <h1 className="text-3xl font-serif font-bold text-heritage-brown">
-                {user.role === 'admin' ? 'Admin Dashboard' : 'Client Dashboard'}
+                {user.role === 'admin' ? 'Admin Dashboard' : user.role === 'supplier' ? 'Supplier Dashboard' : 'Client Dashboard'}
               </h1>
               <p className="text-heritage-brown opacity-70">Welcome back, {user.name}</p>
             </div>
@@ -286,6 +300,114 @@ export default function DashboardPage() {
               </div>
             )}
           </>
+        ) : user.role === 'supplier' ? (
+          /* Supplier Dashboard */
+          <div className="space-y-8">
+            <div className="bg-white shadow-luxury rounded-lg p-6">
+              <h2 className="text-2xl font-serif font-bold text-heritage-brown mb-4">Welcome to Your Supplier Portal</h2>
+              <p className="text-heritage-brown opacity-80 mb-6">
+                Upload your product catalog and manage your inventory with our platform.
+              </p>
+              
+              {user.companyName && (
+                <div className="mb-6 p-4 bg-accent-cream-light rounded-lg">
+                  <p className="text-heritage-brown"><strong>Company:</strong> {user.companyName}</p>
+                  <p className="text-heritage-brown"><strong>Supplier ID:</strong> {user.supplierId}</p>
+                </div>
+              )}
+            </div>
+
+            {/* Product Upload Section */}
+            <div className="bg-white shadow-luxury rounded-lg p-6">
+              <h2 className="text-2xl font-serif font-bold text-heritage-brown mb-6">Product Management</h2>
+              
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                  <FileSpreadsheet className="mx-auto h-12 w-12 text-gray-400 mb-4" />
+                  <h3 className="text-lg font-medium text-gray-900 mb-2">Upload Products via Excel</h3>
+                  <p className="text-sm text-gray-500 mb-4">Upload your product catalog using our Excel template</p>
+                  
+                  <div className="space-y-4">
+                    <input
+                      type="file"
+                      accept=".xlsx,.xls,.csv"
+                      onChange={handleFileUpload}
+                      className="hidden"
+                      id="file-upload"
+                      disabled={isUploading}
+                    />
+                    <label
+                      htmlFor="file-upload"
+                      className={`inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white ${
+                        isUploading ? 'bg-gray-400 cursor-not-allowed' : 'bg-heritage-burgundy hover:bg-heritage-maroon cursor-pointer'
+                      } transition-all`}
+                    >
+                      <Upload className="w-4 h-4 mr-2" />
+                      {isUploading ? 'Uploading...' : 'Upload Excel File'}
+                    </label>
+                    
+                    {uploadStatus && (
+                      <p className={`text-sm ${uploadStatus.includes('Success') ? 'text-green-600' : 'text-red-600'}`}>
+                        {uploadStatus}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="border border-gray-200 rounded-lg p-6">
+                  <h3 className="text-lg font-medium text-gray-900 mb-2">Download Template</h3>
+                  <p className="text-sm text-gray-500 mb-4">Get the Excel template with required columns and sample data</p>
+                  
+                  <button
+                    onClick={downloadTemplate}
+                    className="inline-flex items-center px-4 py-2 border border-heritage-burgundy text-heritage-burgundy hover:bg-heritage-burgundy hover:text-white rounded-md transition-all"
+                  >
+                    <Download className="w-4 h-4 mr-2" />
+                    Download Template
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Supplier Statistics */}
+            <div className="grid md:grid-cols-3 gap-6">
+              <div className="bg-white p-6 rounded-lg shadow-luxury">
+                <div className="flex items-center">
+                  <div className="flex-shrink-0">
+                    <FileSpreadsheet className="h-8 w-8 text-heritage-burgundy" />
+                  </div>
+                  <div className="ml-4">
+                    <p className="text-sm font-medium text-gray-500">Products Uploaded</p>
+                    <p className="text-2xl font-bold text-heritage-brown">0</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-white p-6 rounded-lg shadow-luxury">
+                <div className="flex items-center">
+                  <div className="flex-shrink-0">
+                    <TrendingUp className="h-8 w-8 text-heritage-burgundy" />
+                  </div>
+                  <div className="ml-4">
+                    <p className="text-sm font-medium text-gray-500">Approved Products</p>
+                    <p className="text-2xl font-bold text-heritage-brown">0</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-white p-6 rounded-lg shadow-luxury">
+                <div className="flex items-center">
+                  <div className="flex-shrink-0">
+                    <ShoppingCart className="h-8 w-8 text-heritage-burgundy" />
+                  </div>
+                  <div className="ml-4">
+                    <p className="text-sm font-medium text-gray-500">Orders Received</p>
+                    <p className="text-2xl font-bold text-heritage-brown">0</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         ) : (
           /* Client Dashboard */
           <div className="space-y-8">

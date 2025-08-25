@@ -7,6 +7,10 @@ module.exports = {
   ],
   theme: {
     extend: {
+      screens: {
+        'xs': '475px',
+        '3xl': '1600px',
+      },
       colors: {
         primary: {
           50: '#FDF2F4',
@@ -38,6 +42,7 @@ module.exports = {
           'gold-dark': '#B8941F',
           cream: '#F5F5DC',
           'cream-light': '#FDF5E6',
+          orange: '#FF8C00',
         },
         heritage: {
           maroon: '#8B1538',

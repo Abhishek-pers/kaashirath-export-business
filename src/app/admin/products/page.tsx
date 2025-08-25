@@ -1,7 +1,8 @@
 'use client'
 
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { Check, X, Clock, Eye, Package, AlertCircle, Filter, Search } from 'lucide-react'
 
 interface Product {
   id: string
@@ -15,6 +16,11 @@ interface Product {
   hsnCode?: string
   exportGrade?: string
   subsidy?: number
+  supplier: string
+  supplierEmail: string
+  status: 'pending' | 'approved' | 'rejected'
+  uploadedAt: string
+  approvedAt?: string
 }
 
 interface UploadResponse {
@@ -32,7 +38,139 @@ export default function ProductManagement() {
   const [isUploading, setIsUploading] = useState(false)
   const [uploadResult, setUploadResult] = useState<UploadResponse | null>(null)
   const [dragActive, setDragActive] = useState(false)
+  const [pendingProducts, setPendingProducts] = useState<Product[]>([])
+  const [approvedProducts, setApprovedProducts] = useState<Product[]>([])
+  const [filterStatus, setFilterStatus] = useState<'all' | 'pending' | 'approved' | 'rejected'>('pending')
+  const [searchTerm, setSearchTerm] = useState('')
   const fileInputRef = useRef<HTMLInputElement>(null)
+
+  // Load products on component mount
+  useEffect(() => {
+    loadProducts()
+  }, [])
+
+  const loadProducts = async () => {
+    // Mock data - replace with actual API call
+    const mockPendingProducts: Product[] = [
+      {
+        id: 'p1',
+        name: 'Cotton Fabric Premium',
+        category: 'Textiles',
+        basePrice: 450,
+        finalPrice: 450,
+        unit: 'meter',
+        moq: 100,
+        description: 'Premium export quality cotton fabric',
+        supplier: 'Gujarat Textiles',
+        supplierEmail: 'contact@gujarattextiles.com',
+        status: 'pending',
+        uploadedAt: '2025-01-15T10:30:00Z',
+        hsnCode: '5208',
+        exportGrade: 'A+'
+      },
+      {
+        id: 'p2',
+        name: 'Organic Turmeric Powder',
+        category: 'Spices',
+        basePrice: 280,
+        finalPrice: 280,
+        unit: 'kg',
+        moq: 50,
+        description: 'Certified organic turmeric powder for export',
+        supplier: 'Kerala Spices Co.',
+        supplierEmail: 'orders@keralaspices.com',
+        status: 'pending',
+        uploadedAt: '2025-01-15T09:15:00Z',
+        hsnCode: '0910'
+      }
+    ]
+
+    const mockApprovedProducts: Product[] = [
+      {
+        id: 'p3',
+        name: 'Silk Saree Traditional',
+        category: 'Textiles',
+        basePrice: 2500,
+        finalPrice: 2500,
+        unit: 'piece',
+        moq: 10,
+        description: 'Traditional silk sarees for export',
+        supplier: 'Silk Weavers Ltd',
+        supplierEmail: 'export@silkweavers.com',
+        status: 'approved',
+        uploadedAt: '2025-01-14T15:20:00Z',
+        approvedAt: '2025-01-15T08:00:00Z',
+        hsnCode: '6201'
+      }
+    ]
+
+    setPendingProducts(mockPendingProducts)
+    setApprovedProducts(mockApprovedProducts)
+  }
+
+  const handleProductAction = async (productId: string, action: 'approve' | 'reject', approvalData?: any) => {
+    try {
+      // Make API call to approve/reject product
+      const response = await fetch(`/api/admin/products/${productId}/${action}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(approvalData)
+      })
+
+      if (response.ok) {
+        // Update local state
+        const product = pendingProducts.find(p => p.id === productId)
+        if (product) {
+          const updatedProduct = {
+            ...product,
+            status: action === 'approve' ? 'approved' as const : 'rejected' as const,
+            approvedAt: action === 'approve' ? new Date().toISOString() : undefined,
+            finalPrice: approvalData?.finalPrice || product.basePrice,
+            approvedLocation: approvalData?.location
+          }
+
+          setPendingProducts(prev => prev.filter(p => p.id !== productId))
+          if (action === 'approve') {
+            setApprovedProducts(prev => [...prev, updatedProduct])
+          }
+
+          // Send email notification to supplier
+          await notifySupplier(updatedProduct, action)
+          
+          // Show success message
+          alert(`Product ${action === 'approve' ? 'approved' : 'rejected'} successfully!`)
+        }
+      }
+    } catch (error) {
+      console.error(`Failed to ${action} product:`, error)
+      alert(`Failed to ${action} product. Please try again.`)
+    }
+  }
+
+  const notifySupplier = async (product: Product, action: 'approve' | 'reject') => {
+    try {
+      await fetch('/api/admin/notify-supplier', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          supplierEmail: product.supplierEmail,
+          productName: product.name,
+          action,
+          productId: product.id
+        })
+      })
+    } catch (error) {
+      console.error('Failed to notify supplier:', error)
+    }
+  }
+
+  const allProducts = [...pendingProducts, ...approvedProducts]
+  const filteredProducts = allProducts.filter(product => {
+    const matchesStatus = filterStatus === 'all' || product.status === filterStatus
+    const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         product.supplier.toLowerCase().includes(searchTerm.toLowerCase())
+    return matchesStatus && matchesSearch
+  })
 
   const handleFileUpload = async (file: File) => {
     setIsUploading(true)
@@ -109,39 +247,198 @@ Silk Fabrics,textiles,5000,50,meters,Pure silk fabric for export,5007,A+,5`
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="bg-white rounded-lg shadow-lg p-6">
-        <div className="mb-6">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Product Management</h1>
-          <p className="text-gray-600">Upload Excel files to automatically create and update product cards with pricing</p>
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <div className="bg-white shadow">
+        <div className="container-max">
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center py-4 sm:py-6 gap-4">
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">Product Management</h1>
+              <p className="text-sm sm:text-base text-gray-600">
+                Review and approve supplier products before they go live for clients
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
+              <span className="text-sm text-orange-600 bg-orange-100 px-3 py-1 rounded-full">
+                {pendingProducts.length} pending approval
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="container-max py-4 sm:py-8">
+        {/* Filter and Search Controls */}
+        <div className="bg-white rounded-lg shadow mb-6 p-4 sm:p-6">
+          <div className="flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between">
+            <div className="flex flex-wrap gap-2">
+              {(['all', 'pending', 'approved', 'rejected'] as const).map((status) => (
+                <button
+                  key={status}
+                  onClick={() => setFilterStatus(status)}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    filterStatus === status
+                      ? 'bg-blue-600 text-white'
+                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  }`}
+                >
+                  {status === 'all' ? 'All Products' : `${status.charAt(0).toUpperCase() + status.slice(1)}`}
+                  {status === 'pending' && pendingProducts.length > 0 && (
+                    <span className="ml-2 bg-orange-500 text-white text-xs px-2 py-1 rounded-full">
+                      {pendingProducts.length}
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+            
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+              <input
+                type="text"
+                placeholder="Search products or suppliers..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent w-full sm:w-64"
+              />
+            </div>
+          </div>
         </div>
 
-        {/* Template Download */}
-        <div className="mb-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
-          <h3 className="text-lg font-semibold text-blue-900 mb-2">📋 Excel Template</h3>
-          <p className="text-blue-700 mb-3">Download our template to ensure proper formatting</p>
-          <button
-            onClick={downloadTemplate}
-            className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors"
-          >
-            Download Template (.CSV)
-          </button>
+        {/* Products List */}
+        <div className="space-y-4">
+          {filteredProducts.length === 0 ? (
+            <div className="bg-white rounded-lg shadow p-8 text-center">
+              <Package className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+              <h3 className="text-lg font-medium text-gray-900 mb-2">No products found</h3>
+              <p className="text-gray-500">
+                {filterStatus === 'pending' ? 'No products pending approval' : 'No products match your filters'}
+              </p>
+            </div>
+          ) : (
+            filteredProducts.map((product) => (
+              <motion.div
+                key={product.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-white rounded-lg shadow hover:shadow-lg transition-shadow"
+              >
+                <div className="p-4 sm:p-6">
+                  <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                    {/* Product Info */}
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-start justify-between mb-2">
+                        <div>
+                          <h3 className="text-lg font-semibold text-gray-900 truncate">
+                            {product.name}
+                          </h3>
+                          <p className="text-sm text-gray-600">
+                            by {product.supplier} • {product.category}
+                          </p>
+                        </div>
+                        <div className={`px-3 py-1 rounded-full text-xs font-medium ${
+                          product.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                          product.status === 'approved' ? 'bg-green-100 text-green-800' :
+                          'bg-red-100 text-red-800'
+                        }`}>
+                          {product.status === 'pending' && <Clock className="w-3 h-3 inline mr-1" />}
+                          {product.status === 'approved' && <Check className="w-3 h-3 inline mr-1" />}
+                          {product.status === 'rejected' && <X className="w-3 h-3 inline mr-1" />}
+                          {product.status.charAt(0).toUpperCase() + product.status.slice(1)}
+                        </div>
+                      </div>
+                      
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
+                        <div>
+                          <span className="text-gray-500">Price:</span>
+                          <div className="font-medium">₹{product.finalPrice}/{product.unit}</div>
+                        </div>
+                        <div>
+                          <span className="text-gray-500">MOQ:</span>
+                          <div className="font-medium">{product.moq} {product.unit}s</div>
+                        </div>
+                        <div>
+                          <span className="text-gray-500">HSN:</span>
+                          <div className="font-medium">{product.hsnCode || 'N/A'}</div>
+                        </div>
+                        <div>
+                          <span className="text-gray-500">Uploaded:</span>
+                          <div className="font-medium">
+                            {new Date(product.uploadedAt).toLocaleDateString()}
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <p className="text-sm text-gray-600 mt-2 truncate">
+                        {product.description}
+                      </p>
+                    </div>
+
+                    {/* Action Buttons */}
+                    <div className="flex flex-col sm:flex-row gap-2 lg:flex-col lg:w-32">
+                      {product.status === 'pending' && (
+                        <>
+                          <button
+                            onClick={() => handleProductAction(product.id, 'approve')}
+                            className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 flex items-center justify-center space-x-2 text-sm"
+                          >
+                            <Check className="w-4 h-4" />
+                            <span>Approve</span>
+                          </button>
+                          <button
+                            onClick={() => handleProductAction(product.id, 'reject')}
+                            className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 flex items-center justify-center space-x-2 text-sm"
+                          >
+                            <X className="w-4 h-4" />
+                            <span>Reject</span>
+                          </button>
+                        </>
+                      )}
+                      <button className="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 flex items-center justify-center space-x-2 text-sm">
+                        <Eye className="w-4 h-4" />
+                        <span>View Details</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            ))
+          )}
         </div>
 
-        {/* File Upload Area */}
-        <div
-          className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
-            dragActive 
-              ? 'border-primary-500 bg-primary-50' 
-              : 'border-gray-300 hover:border-gray-400'
-          }`}
-          onDrop={handleDrop}
-          onDragOver={(e) => {
-            e.preventDefault()
-            setDragActive(true)
-          }}
-          onDragLeave={() => setDragActive(false)}
-        >
+        {/* Upload Section - Moved to bottom */}
+        <div className="mt-8 bg-white rounded-lg shadow">
+          <div className="p-4 sm:p-6 border-b border-gray-200">
+            <h3 className="text-lg font-semibold text-gray-900">Direct Product Upload</h3>
+            <p className="text-sm text-gray-600">Upload products directly to admin review queue</p>
+          </div>
+          <div className="p-4 sm:p-6">
+            {/* Template Download */}
+            <div className="mb-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
+              <h3 className="text-lg font-semibold text-blue-900 mb-2">📋 Excel Template</h3>
+              <p className="text-blue-700 mb-3">Download our template to ensure proper formatting</p>
+              <button
+                onClick={downloadTemplate}
+                className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors"
+              >
+                Download Template (.CSV)
+              </button>
+            </div>
+
+            {/* File Upload Area */}
+            <div
+              className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
+                dragActive 
+                  ? 'border-primary-500 bg-primary-50' 
+                  : 'border-gray-300 hover:border-gray-400'
+              }`}
+              onDrop={handleDrop}
+              onDragOver={(e) => {
+                e.preventDefault()
+                setDragActive(true)
+              }}
+              onDragLeave={() => setDragActive(false)}
+            >
           {isUploading ? (
             <div className="flex flex-col items-center">
               <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600 mb-4"></div>
@@ -270,6 +567,8 @@ Silk Fabrics,textiles,5000,50,meters,Pure silk fabric for export,5007,A+,5`
               💡 <strong>Government Subsidy:</strong> The system automatically calculates final prices 
               with government export subsidies (default 5%). Final price = Base price × (1 - Subsidy%)
             </p>
+          </div>
+        </div>
           </div>
         </div>
       </div>

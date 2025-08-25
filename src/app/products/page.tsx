@@ -1,15 +1,45 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useCallback, useMemo } from 'react'
 import Link from 'next/link'
 import { ArrowRight, Eye, Package, ShoppingCart, Search, Plus, Minus } from 'lucide-react'
 import { useCart, cartHelpers, CartItem } from '../../contexts/CartContext'
+import DynamicProducts from '../../components/products/DynamicProducts'
+import ApprovedProductCards from '../../components/products/ApprovedProductCards'
+import SecurityMonitor from '../../components/security/SecurityMonitor'
+import { sanitizeSearchTerm, detectThreats } from '../../lib/security'
 
 export default function ProductsPage() {
   const { dispatch } = useCart()
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [quantities, setQuantities] = useState<{ [key: string]: number }>({})
+
+  // Secure search handler with input validation
+  const handleSearchChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    const rawValue = e.target.value
+    
+    // Sanitize the search term
+    const sanitizedTerm = sanitizeSearchTerm(rawValue)
+    
+    // Check for security threats
+    const { isSecure, threats } = detectThreats(sanitizedTerm)
+    
+    if (!isSecure) {
+      console.warn('Suspicious search detected:', threats)
+      return // Block suspicious searches
+    }
+    
+    setSearchTerm(sanitizedTerm)
+  }, [])
+
+  // Secure quantity validation
+  const validateQuantity = useCallback((quantity: number, minQty: number): number => {
+    // Prevent negative quantities and unrealistic values
+    if (quantity < minQty) return minQty
+    if (quantity > 1000000) return 1000000 // Max reasonable quantity
+    return Math.floor(quantity) // Ensure integer
+  }, [])
 
   const categories = [
     {
@@ -203,21 +233,31 @@ export default function ProductsPage() {
     }
   ]
 
-  // Filter products based on search and category
-  const filteredProducts = featuredProducts.filter(product => {
-    const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         product.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         product.category.toLowerCase().includes(searchTerm.toLowerCase())
-    const matchesCategory = selectedCategory === 'all' || product.category.toLowerCase() === selectedCategory.toLowerCase()
-    return matchesSearch && matchesCategory
-  })
+  // Filter products based on search and category with enhanced security
+  const filteredProducts = useMemo(() => {
+    return featuredProducts.filter(product => {
+      // Use sanitized search term for filtering
+      const safeTerm = sanitizeSearchTerm(searchTerm)
+      
+      const matchesSearch = safeTerm === '' || 
+        product.name.toLowerCase().includes(safeTerm.toLowerCase()) ||
+        product.description.toLowerCase().includes(safeTerm.toLowerCase()) ||
+        product.category.toLowerCase().includes(safeTerm.toLowerCase())
+        
+      const matchesCategory = selectedCategory === 'all' || 
+        product.category.toLowerCase() === selectedCategory.toLowerCase()
+        
+      return matchesSearch && matchesCategory
+    })
+  }, [searchTerm, selectedCategory, featuredProducts])
 
   const handleQuantityChange = (productId: number, newQuantity: number) => {
     const product = featuredProducts.find(p => p.id === productId)
-    if (product && newQuantity >= product.minOrderQty) {
+    if (product) {
+      const validatedQuantity = validateQuantity(newQuantity, product.minOrderQty)
       setQuantities(prev => ({
         ...prev,
-        [productId]: newQuantity
+        [productId]: validatedQuantity
       }))
     }
   }
@@ -244,6 +284,9 @@ export default function ProductsPage() {
 
   return (
     <div className="min-h-screen">
+      {/* Security monitoring (invisible) */}
+      <SecurityMonitor />
+      
       {/* Hero Section */}
       <section className="relative bg-gradient-to-r from-primary-600 to-primary-700 text-white section-padding">
         <div className="container-max">
@@ -273,7 +316,8 @@ export default function ProductsPage() {
                   type="text"
                   placeholder="Search products, categories, or descriptions..."
                   value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
+                  onChange={handleSearchChange}
+                  maxLength={100}
                   className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-600 focus:border-transparent transition-all"
                 />
               </div>
@@ -500,6 +544,27 @@ export default function ProductsPage() {
               })}
             </div>
           )}
+        </div>
+      </section>
+
+      {/* Excel Uploaded Products */}
+      <section className="section-padding bg-gray-50">
+        <div className="container-max">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 font-serif">
+              Available Products
+            </h2>
+            <div className="w-20 h-1 heritage-gradient rounded-full mx-auto mb-4"></div>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Explore our complete product catalog with Excel uploaded inventory
+            </p>
+          </div>
+          
+          {/* Show Approved Products */}
+          <ApprovedProductCards 
+            category={selectedCategory === 'all' ? undefined : selectedCategory}
+            showFilters={true}
+          />
         </div>
       </section>
 

@@ -5,8 +5,10 @@ import { createContext, useContext, useState, useEffect, ReactNode } from 'react
 interface User {
   id: number
   email: string
-  role: 'admin' | 'client'
+  role: 'admin' | 'client' | 'supplier'
   name: string
+  supplierId?: string
+  companyName?: string
 }
 
 interface AuthContextType {
@@ -17,6 +19,7 @@ interface AuthContextType {
   isAuthenticated: boolean
   isAdmin: boolean
   isClient: boolean
+  isSupplier: boolean
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
@@ -81,6 +84,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     isAuthenticated: !!user,
     isAdmin: user?.role === 'admin',
     isClient: user?.role === 'client',
+    isSupplier: user?.role === 'supplier',
   }
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
