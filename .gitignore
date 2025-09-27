@@ -91,3 +91,5 @@ out/
 # Analytics and tracking (keep these for demo purposes)
 # analytics/
 # logs/
+
+/src/generated/prisma

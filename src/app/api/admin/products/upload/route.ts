@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import jwt from 'jsonwebtoken'
 import * as XLSX from 'xlsx'
-import fs from 'fs'
-import path from 'path'
+import { PrismaClient } from '@prisma/client'
+
+const prisma = new PrismaClient()
 
 export async function POST(request: NextRequest) {
   try {
@@ -84,19 +85,37 @@ export async function POST(request: NextRequest) {
     }
 
     // Process and validate data with enhanced calculations
-    const processedProducts = data.map((row: any, index: number) => {
+    const processedProducts = await Promise.all(data.map(async (row: any, index: number) => {
       const basePrice = parseFloat(getColumnValue(row, flexibleColumns.price)) || 0
       const subsidy = parseFloat(getColumnValue(row, flexibleColumns.subsidy)) || 5 // Default 5% government subsidy
       const finalPrice = Math.round(basePrice * (1 - subsidy / 100))
       
+      // Find or create category
+      const categoryName = getColumnValue(row, flexibleColumns.category)
+      const categorySlug = categoryName.toLowerCase().replace(/[^a-z0-9]/g, '-')
+      
+      let category = await prisma.productCategory.findUnique({
+        where: { slug: categorySlug }
+      })
+
+      if (!category) {
+        category = await prisma.productCategory.create({
+          data: {
+            name: categoryName,
+            slug: categorySlug,
+            description: `${categoryName} products for export`,
+            isActive: true
+          }
+        })
+      }
+      
       const product = {
-        id: row.id || `product_${Date.now()}_${index}`,
         name: getColumnValue(row, flexibleColumns.name),
-        category: getColumnValue(row, flexibleColumns.category),
+        category: category,
         basePrice: basePrice,
         finalPrice: finalPrice,
-        unit: getColumnValue(row, flexibleColumns.unit) || 'pieces',
-        minOrderQty: parseInt(getColumnValue(row, flexibleColumns.moq)) || 1,
+        unit: getColumnValue(row, flexibleColumns.unit) || 'PIECE',
+        minOrderQuantity: parseInt(getColumnValue(row, flexibleColumns.moq)) || 1,
         description: getColumnValue(row, flexibleColumns.description) || '',
         hsnCode: getColumnValue(row, flexibleColumns.hsnCode) || '',
         exportGrade: getColumnValue(row, flexibleColumns.exportGrade) || 'A',
@@ -106,9 +125,7 @@ export async function POST(request: NextRequest) {
         certifications: row.certifications || 'Government Certified',
         shelfLife: row.shelfLife || '',
         packaging: row.packaging || 'Export Quality Packaging',
-        moq: parseInt(getColumnValue(row, flexibleColumns.moq)) || 1,
         leadTime: row.leadTime || '7-14 days',
-        updatedAt: new Date().toISOString(),
         updatedBy: decoded.name || decoded.email
       }
 
@@ -118,136 +135,151 @@ export async function POST(request: NextRequest) {
       }
 
       return product
-    })
-
-    // Transform admin products to match our standard format
-    const standardProducts = processedProducts.map((product, index) => ({
-      id: `${product.category.toLowerCase()}-${product.name.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${Date.now()}-${index}`,
-      name: product.name,
-      category: product.category.toLowerCase(),
-      basePrice: product.basePrice,
-      finalPrice: product.finalPrice,
-      unit: product.unit,
-      moq: product.moq || product.minOrderQty,
-      description: product.description || `Premium quality ${product.name.toLowerCase()} for export`,
-      hsnCode: product.hsnCode || Math.floor(1000 + Math.random() * 9000).toString(),
-      exportGrade: product.exportGrade || 'A',
-      subsidy: product.subsidy || 5,
-      leadTime: product.leadTime || `${Math.floor(5 + Math.random() * 20)} days`,
-      specifications: product.specifications || 'Export quality specifications available on request',
-      image: null
     }))
 
-    // Save to the same products.json file that the UI reads from
-    const dataDir = path.join(process.cwd(), 'data')
-    if (!fs.existsSync(dataDir)) {
-      fs.mkdirSync(dataDir, { recursive: true })
-    }
-
-    const productsFile = path.join(dataDir, 'products.json')
-    
-    // Load existing products if file exists
-    let existingProducts: any[] = []
-    if (fs.existsSync(productsFile)) {
-      try {
-        const existingData = fs.readFileSync(productsFile, 'utf8')
-        existingProducts = JSON.parse(existingData)
-      } catch (error) {
-        console.log('No existing products file found, creating new one')
-        existingProducts = []
-      }
-    }
-
-    // Create a map of existing products by name and category for efficient lookup
-    const existingProductsMap = new Map()
-    existingProducts.forEach(product => {
-      const key = `${product.name.toLowerCase()}-${product.category.toLowerCase()}`
-      existingProductsMap.set(key, product)
-    })
-
-    // Process new products: update existing or add new
+    // Process products: update existing or add new to database
     let updatedCount = 0
     let addedCount = 0
+    const processedResults = []
     
-    const finalProcessedProducts = standardProducts.map(newProduct => {
-      const key = `${newProduct.name.toLowerCase()}-${newProduct.category.toLowerCase()}`
-      
-      if (existingProductsMap.has(key)) {
-        // Update existing product while preserving id and other metadata
-        const existingProduct = existingProductsMap.get(key)
-        updatedCount++
+    for (const productData of processedProducts) {
+      try {
+        // Generate SKU
+        const sku = `KE-${productData.category.slug.toUpperCase()}-${String(Date.now()).slice(-6)}`
         
-        return {
-          ...existingProduct,
-          basePrice: newProduct.basePrice,
-          finalPrice: newProduct.finalPrice,
-          subsidy: newProduct.subsidy,
-          moq: newProduct.moq,
-          unit: newProduct.unit,
-          description: newProduct.description || existingProduct.description,
-          specifications: newProduct.specifications || existingProduct.specifications,
-          hsnCode: newProduct.hsnCode || existingProduct.hsnCode,
-          exportGrade: newProduct.exportGrade || existingProduct.exportGrade,
-          leadTime: newProduct.leadTime || existingProduct.leadTime,
-          lastUpdated: new Date().toISOString(),
-          updatedBy: decoded.name || decoded.email
+        // Check if product already exists (by name and category)
+        const existingProduct = await prisma.product.findFirst({
+          where: {
+            name: productData.name,
+            categoryId: productData.category.id
+          }
+        })
+
+        if (existingProduct) {
+          // Update existing product
+          const updatedProduct = await prisma.product.update({
+            where: { id: existingProduct.id },
+            data: {
+              basePrice: productData.basePrice,
+              unit: productData.unit,
+              minOrderQuantity: productData.minOrderQuantity,
+              description: productData.description || existingProduct.description,
+              weight: productData.weight || existingProduct.weight || 1,
+              weightUnit: productData.weightUnit || existingProduct.weightUnit || 'KG',
+              stockQuantity: productData.stockQuantity || existingProduct.stockQuantity || 100,
+              isActive: true,
+              isFeatured: existingProduct.isFeatured,
+              metadata: JSON.stringify({
+                hsnCode: productData.hsnCode,
+                exportGrade: productData.exportGrade,
+                subsidy: productData.subsidy,
+                origin: productData.origin,
+                certifications: productData.certifications,
+                shelfLife: productData.shelfLife,
+                packaging: productData.packaging,
+                leadTime: productData.leadTime,
+                updatedBy: productData.updatedBy,
+                lastUpdated: new Date().toISOString()
+              })
+            },
+            include: {
+              category: true
+            }
+          })
+          updatedCount++
+          processedResults.push(updatedProduct)
+        } else {
+          // Create new product
+          const newProduct = await prisma.product.create({
+            data: {
+              name: productData.name,
+              sku: sku,
+              categoryId: productData.category.id,
+              description: productData.description || `Premium quality ${productData.name.toLowerCase()} for export`,
+              basePrice: productData.basePrice,
+              currency: 'USD',
+              unit: productData.unit,
+              minOrderQuantity: productData.minOrderQuantity,
+              stockQuantity: 100, // Default stock
+              weight: 1, // Default weight
+              weightUnit: 'KG',
+              isActive: true,
+              isFeatured: false,
+              metadata: JSON.stringify({
+                hsnCode: productData.hsnCode,
+                exportGrade: productData.exportGrade,
+                subsidy: productData.subsidy,
+                origin: productData.origin,
+                certifications: productData.certifications,
+                shelfLife: productData.shelfLife,
+                packaging: productData.packaging,
+                leadTime: productData.leadTime,
+                createdBy: productData.updatedBy,
+                createdAt: new Date().toISOString()
+              })
+            },
+            include: {
+              category: true
+            }
+          })
+          addedCount++
+          processedResults.push(newProduct)
         }
-      } else {
-        // Add new product
-        addedCount++
-        return {
-          ...newProduct,
-          createdAt: new Date().toISOString(),
-          lastUpdated: new Date().toISOString(),
-          createdBy: decoded.name || decoded.email
+      } catch (error) {
+        console.error(`Error processing product ${productData.name}:`, error)
+        throw new Error(`Failed to process product: ${productData.name}`)
+      }
+    }
+
+    // Get total products count
+    const totalProducts = await prisma.product.count()
+
+    console.log(`✅ Admin upload: Successfully processed ${processedResults.length} products`)
+    console.log(`📝 Updated ${updatedCount} existing products`)
+    console.log(`➕ Added ${addedCount} new products`)
+    console.log(`📊 Total products in database: ${totalProducts}`)
+
+    // Get unique categories
+    const categories = await prisma.productCategory.findMany({
+      select: {
+        name: true,
+        slug: true,
+        _count: {
+          select: { products: true }
         }
       }
     })
-
-    // Merge with existing products that weren't in the upload
-    const uploadedKeys = new Set(standardProducts.map(p => `${p.name.toLowerCase()}-${p.category.toLowerCase()}`))
-    const unchangedProducts = existingProducts.filter(product => {
-      const key = `${product.name.toLowerCase()}-${product.category.toLowerCase()}`
-      return !uploadedKeys.has(key)
-    })
-
-    // Combine all products
-    const allProducts = [...unchangedProducts, ...finalProcessedProducts]
-
-    // Save updated products to JSON file
-    fs.writeFileSync(productsFile, JSON.stringify(allProducts, null, 2))
-
-    console.log(`✅ Admin upload: Successfully processed ${standardProducts.length} products`)
-    console.log(`📝 Updated ${updatedCount} existing products`)
-    console.log(`➕ Added ${addedCount} new products`)
-    console.log(`📊 Total products in system: ${allProducts.length}`)
-
-    // Get unique categories
-    const categories = Array.from(new Set(allProducts.map(p => p.category)))
     
-    // Log the upload activity
+    // Log the upload activity (optional: could also save to database)
     const uploadLog = {
       timestamp: new Date().toISOString(),
       adminUser: decoded.name || decoded.email,
       fileName: file.name,
-      recordsProcessed: standardProducts.length,
+      recordsProcessed: processedResults.length,
       updatedCount,
       addedCount,
-      totalProducts: allProducts.length,
+      totalProducts,
       status: 'success'
     }
 
     return NextResponse.json({
       success: true,
-      message: `Successfully processed ${standardProducts.length} products (${updatedCount} updated, ${addedCount} new)`,
+      message: `Successfully processed ${processedResults.length} products (${updatedCount} updated, ${addedCount} new)`,
       data: {
-        productsProcessed: standardProducts.length,
+        productsProcessed: processedResults.length,
         updatedCount,
         addedCount,
-        totalProducts: allProducts.length,
+        totalProducts,
         categories,
         uploadLog,
-        sampleProducts: finalProcessedProducts.slice(0, 3) // Return first 3 for preview
+        sampleProducts: processedResults.slice(0, 3).map(p => ({
+          id: p.id,
+          name: p.name,
+          category: p.category.name,
+          basePrice: p.basePrice,
+          sku: p.sku,
+          unit: p.unit
+        })) // Return first 3 for preview
       }
     })
 
@@ -257,6 +289,8 @@ export async function POST(request: NextRequest) {
       error: error.message || 'Failed to process Excel file',
       details: 'Please check the file format and required columns'
     }, { status: 500 })
+  } finally {
+    await prisma.$disconnect()
   }
 }
 
@@ -273,46 +307,82 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Admin access required' }, { status: 403 })
     }
 
+    // Get sample data from database for template
+    const categories = await prisma.productCategory.findMany({
+      select: { name: true, slug: true }
+    })
+    
+    const sampleProduct = await prisma.product.findFirst({
+      include: { category: true }
+    })
+
     // Return Excel template structure
     const template = {
       requiredColumns: [
-        'name',
-        'category', 
-        'price',
-        'unit',
-        'minOrderQty',
-        'description'
+        'Product Name',
+        'Category', 
+        'Base Price (INR)',
+        'Unit',
+        'MOQ',
+        'Description'
       ],
       optionalColumns: [
-        'id',
-        'specifications',
-        'origin',
-        'certifications',
-        'shelfLife',
-        'packaging',
-        'leadTime'
+        'HSN Code',
+        'Export Grade',
+        'Subsidy %',
+        'Origin',
+        'Certifications',
+        'Shelf Life',
+        'Packaging',
+        'Lead Time'
       ],
-      sampleData: [
-        {
-          name: 'Premium Turmeric Powder',
-          category: 'Spices',
-          price: 250,
-          unit: 'kg',
-          minOrderQty: 100,
-          description: 'High-quality turmeric powder with rich color and aroma',
-          specifications: 'Curcumin content: 3-5%',
-          origin: 'Varanasi-Kashi, UP',
-          certifications: 'Organic, Government Certified',
-          shelfLife: '24 months',
-          packaging: 'Export Quality HDPE Bags',
-          leadTime: '7-14 days'
-        }
-      ]
+      availableCategories: categories.map(c => c.name),
+      sampleData: sampleProduct ? {
+        'Product Name': sampleProduct.name,
+        'Category': sampleProduct.category.name,
+        'Base Price (INR)': sampleProduct.basePrice,
+        'Unit': sampleProduct.unit,
+        'MOQ': sampleProduct.minOrderQuantity,
+        'Description': sampleProduct.description,
+        'HSN Code': JSON.parse(sampleProduct.metadata || '{}').hsnCode || '1234',
+        'Export Grade': JSON.parse(sampleProduct.metadata || '{}').exportGrade || 'A',
+        'Subsidy %': JSON.parse(sampleProduct.metadata || '{}').subsidy || 5,
+        'Origin': JSON.parse(sampleProduct.metadata || '{}').origin || 'Varanasi-Kashi, UP',
+        'Certifications': JSON.parse(sampleProduct.metadata || '{}').certifications || 'Government Certified',
+        'Shelf Life': JSON.parse(sampleProduct.metadata || '{}').shelfLife || '24 months',
+        'Packaging': JSON.parse(sampleProduct.metadata || '{}').packaging || 'Export Quality HDPE Bags',
+        'Lead Time': JSON.parse(sampleProduct.metadata || '{}').leadTime || '7-14 days'
+      } : {
+        'Product Name': 'Premium Turmeric Powder',
+        'Category': 'Spices',
+        'Base Price (INR)': 250,
+        'Unit': 'KG',
+        'MOQ': 100,
+        'Description': 'High-quality turmeric powder with rich color and aroma',
+        'HSN Code': '0910',
+        'Export Grade': 'A',
+        'Subsidy %': 5,
+        'Origin': 'Varanasi-Kashi, UP',
+        'Certifications': 'Organic, Government Certified',
+        'Shelf Life': '24 months',
+        'Packaging': 'Export Quality HDPE Bags',
+        'Lead Time': '7-14 days'
+      },
+      instructions: {
+        'Product Name': 'Enter the exact product name',
+        'Category': `Choose from: ${categories.map(c => c.name).join(', ')} or create new`,
+        'Base Price (INR)': 'Enter price in Indian Rupees',
+        'Unit': 'Options: KG, GRAM, LITER, PIECE, METER, TON',
+        'MOQ': 'Minimum Order Quantity (number)',
+        'Subsidy %': 'Government subsidy percentage (0-20%)'
+      }
     }
 
+    await prisma.$disconnect()
     return NextResponse.json(template)
 
   } catch (error) {
+    await prisma.$disconnect()
     return NextResponse.json({ error: 'Failed to get template' }, { status: 500 })
   }
 }

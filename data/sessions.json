@@ -3,9 +3,9 @@
     "sessionId": "session_1755089371337_x463xg4n5",
     "userId": 1,
     "startTime": "2025-08-13T14:51:32.772Z",
-    "lastActivity": "2025-08-25T12:10:04.144Z",
-    "pageViews": 207,
-    "totalTimeOnSite": 1027111372,
+    "lastActivity": "2025-08-25T14:13:58.825Z",
+    "pageViews": 208,
+    "totalTimeOnSite": 1034546053,
     "ipAddress": "::1",
     "location": {
       "country": "India",
@@ -354,7 +354,9 @@
       "event_1756123775417_hfx1wju6o",
       "event_1756123803179_ynb9dcjuh",
       "event_1756123805004_8q4y0dqmk",
-      "event_1756123805082_hbjwgnwen"
+      "event_1756123805082_hbjwgnwen",
+      "event_1756131238812_bb4aoatks",
+      "event_1756131238864_po43tsyqu"
     ],
     "cartItems": [
       {

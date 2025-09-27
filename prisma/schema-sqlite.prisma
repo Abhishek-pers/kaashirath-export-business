@@ -1,0 +1,651 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// User Roles Enum
+enum UserRole {
+  ADMIN
+  MANAGER
+  USER
+}
+
+// Contact Status Enum
+enum ContactStatus {
+  NEW
+  IN_PROGRESS
+  QUOTED
+  CONVERTED
+  CLOSED
+}
+
+// Contact Priority Enum
+enum ContactPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+// Contact Source Enum
+enum ContactSource {
+  WEBSITE
+  EMAIL
+  PHONE
+  TRADE_SHOW
+  REFERRAL
+}
+
+// Quote Status Enum
+enum QuoteStatus {
+  DRAFT
+  SENT
+  ACCEPTED
+  REJECTED
+  EXPIRED
+}
+
+// Order Status Enum
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+// Payment Status Enum
+enum PaymentStatus {
+  pending
+  completed
+  failed
+  refunded
+}
+
+// Notification Status Enum
+enum NotificationStatus {
+  PENDING
+  SENT
+  DELIVERED
+  FAILED
+}
+
+// Notification Type Enum
+enum NotificationType {
+  EMAIL
+  SMS
+  PUSH
+}
+
+// ============================================================================
+// CORE MODELS
+// ============================================================================
+
+model User {
+  id                      String        @id @default(cuid())
+  email                   String        @unique
+  password                String
+  name                    String
+  role                    UserRole      @default(USER)
+  isActive                Boolean       @default(true) @map("is_active")
+  emailVerified           Boolean       @default(false) @map("email_verified")
+  emailVerifiedAt         DateTime?     @map("email_verified_at")
+  lastLoginAt             DateTime?     @map("last_login_at")
+  createdAt               DateTime      @default(now()) @map("created_at")
+  updatedAt               DateTime      @updatedAt @map("updated_at")
+  metadata                String?       // JSON as string in SQLite
+
+  // Relations
+  sessions                UserSession[]
+  passwordResets          PasswordResetToken[]
+  createdContacts         Contact[]     @relation("UserCreatedContacts")
+  assignedContacts        Contact[]     @relation("UserAssignedContacts")
+  followUps               ContactFollowUp[]
+  quotes                  Quote[]       @relation("UserQuotes")
+  clientQuotes            Quote[]       @relation("ClientQuotes")
+  orders                  Order[]
+  notifications           Notification[]
+  securityLogs            SecurityLog[]
+  auditLogs               AuditLog[]
+
+  @@map("users")
+}
+
+model UserSession {
+  id           String    @id @default(cuid())
+  userId       String    @map("user_id")
+  token        String    @unique
+  expiresAt    DateTime  @map("expires_at")
+  isActive     Boolean   @default(true) @map("is_active")
+  lastActivity DateTime  @default(now()) @map("last_activity")
+  ipAddress    String?   @map("ip_address")
+  userAgent    String?   @map("user_agent")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_sessions")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String    @map("user_id")
+  token     String    @unique
+  expiresAt DateTime  @map("expires_at")
+  used      Boolean   @default(false)
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("password_reset_tokens")
+}
+
+// ============================================================================
+// CONTACT MANAGEMENT
+// ============================================================================
+
+model Contact {
+  id                       String            @id @default(cuid())
+  inquiryId                String            @unique @map("inquiry_id")
+  name                     String
+  email                    String
+  phone                    String?
+  company                  String?
+  country                  String?
+  state                    String?
+  city                     String?
+  productInterest          String?           @map("product_interest")
+  productCategory          String?           @map("product_category")
+  message                  String
+  expectedQuantity         Int?              @map("expected_quantity")
+  expectedBudget           Float?            @map("expected_budget")
+  urgency                  String            @default("standard")
+  source                   ContactSource     @default(WEBSITE)
+  status                   ContactStatus     @default(NEW)
+  priority                 ContactPriority   @default(MEDIUM)
+  isQualified              Boolean           @default(false) @map("is_qualified")
+  createdByUserId          String?           @map("created_by_user_id")
+  assignedToUserId         String?           @map("assigned_to_user_id")
+  nextFollowUpDate         DateTime?         @map("next_followup_date")
+  lastContactedAt          DateTime?         @map("last_contacted_at")
+  convertedAt              DateTime?         @map("converted_at")
+  createdAt                DateTime          @default(now()) @map("created_at")
+  updatedAt                DateTime          @updatedAt @map("updated_at")
+  metadata                 String?           // JSON as string
+
+  // Relations
+  createdBy        User?            @relation("UserCreatedContacts", fields: [createdByUserId], references: [id])
+  assignedTo       User?            @relation("UserAssignedContacts", fields: [assignedToUserId], references: [id])
+  followUps        ContactFollowUp[]
+  quotes           Quote[]
+
+  @@map("contacts")
+}
+
+model ContactFollowUp {
+  id                 String    @id @default(cuid())
+  contactId          String    @map("contact_id")
+  userId             String    @map("user_id")
+  notes              String
+  followUpType       String    @default("call") @map("followup_type")
+  nextFollowUpDate   DateTime? @map("next_followup_date")
+  isCompleted        Boolean   @default(false) @map("is_completed")
+  completedAt        DateTime? @map("completed_at")
+  createdAt          DateTime  @default(now()) @map("created_at")
+
+  // Relations
+  contact Contact @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id])
+
+  @@map("contact_followups")
+}
+
+// ============================================================================
+// PRODUCT CATALOG
+// ============================================================================
+
+model ProductCategory {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  description String?
+  slug        String    @unique
+  parentId    String?   @map("parent_id")
+  sortOrder   Int       @default(0) @map("sort_order")
+  isActive    Boolean   @default(true) @map("is_active")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  // Relations
+  parent   ProductCategory?  @relation("CategoryHierarchy", fields: [parentId], references: [id])
+  children ProductCategory[] @relation("CategoryHierarchy")
+  products Product[]
+
+  @@map("product_categories")
+}
+
+model Product {
+  id                String        @id @default(cuid())
+  name              String
+  description       String?
+  sku               String        @unique
+  categoryId        String        @map("category_id")
+  basePrice         Float         @map("base_price")
+  currency          String        @default("USD")
+  unit              String        @default("PIECE")
+  minOrderQuantity  Int           @map("min_order_quantity")
+  stockQuantity     Int           @default(0) @map("stock_quantity")
+  weight            Float?
+  weightUnit        String?       @map("weight_unit")
+  dimensions        String?       // JSON as string
+  hsnCode           String?       @map("hsn_code")
+  images            String?       // JSON array as string
+  isActive          Boolean       @default(true) @map("is_active")
+  isFeatured        Boolean       @default(false) @map("is_featured")
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+  metadata          String?       // JSON as string
+
+  // Relations
+  category        ProductCategory       @relation(fields: [categoryId], references: [id])
+  specifications  ProductSpecification[]
+  variants        ProductVariant[]
+  quoteItems      QuoteItem[]
+  orderItems      OrderItem[]
+
+  @@map("products")
+}
+
+model ProductSpecification {
+  id        String @id @default(cuid())
+  productId String @map("product_id")
+  name      String
+  value     String
+  unit      String?
+
+  // Relations
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("product_specifications")
+}
+
+model ProductVariant {
+  id              String  @id @default(cuid())
+  productId       String  @map("product_id")
+  name            String
+  value           String
+  additionalPrice Float   @default(0) @map("additional_price")
+  stockQuantity   Int     @default(0) @map("stock_quantity")
+  isActive        Boolean @default(true) @map("is_active")
+
+  // Relations
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("product_variants")
+}
+
+// ============================================================================
+// SUPPLIER MANAGEMENT
+// ============================================================================
+
+model Supplier {
+  id                       String    @id @default(cuid())
+  name                     String
+  email                    String    @unique
+  phone                    String?
+  address                  String?
+  contactPerson            String?   @map("contact_person")
+  businessLicense          String?   @map("business_license")
+  taxId                    String?   @map("tax_id")
+  website                  String?
+  rating                   Float?    @default(0)
+  qualityRating            Float?    @map("quality_rating")
+  deliveryRating           Float?    @map("delivery_rating")
+  communicationRating      Float?    @map("communication_rating")
+  overallRating            Float?    @map("overall_rating")
+  certifications           String?   // JSON array as string
+  exportExperienceYears    Int?      @map("export_experience_years")
+  clientReferences         String?   @map("client_references") // JSON array
+  bankDetails              String?   @map("bank_details") // JSON
+  status                   String    @default("pending_approval")
+  approvedBy               String?   @map("approved_by")
+  approvedAt               DateTime? @map("approved_at")
+  contractStartDate        DateTime? @map("contract_start_date")
+  contractEndDate          DateTime? @map("contract_end_date")
+  isActive                 Boolean   @default(true) @map("is_active")
+  isVerified               Boolean   @default(false) @map("is_verified")
+  createdAt                DateTime  @default(now()) @map("created_at")
+  updatedAt                DateTime  @updatedAt @map("updated_at")
+  metadata                 String?   // JSON
+
+  @@map("suppliers")
+}
+
+// ============================================================================
+// QUOTE MANAGEMENT
+// ============================================================================
+
+model Quote {
+  id                       String      @id @default(cuid())
+  quoteNumber              String      @unique @map("quote_number")
+  contactId                String?     @map("contact_id")
+  clientId                 String?     @map("client_id")
+  userId                   String      @map("user_id")
+  parentQuoteId            String?     @map("parent_quote_id")
+  clientName               String      @map("client_name")
+  clientEmail              String      @map("client_email")
+  clientPhone              String?     @map("client_phone")
+  clientCompany            String?     @map("client_company")
+  clientAddress            String?     @map("client_address")
+  shippingAddress          String?     @map("shipping_address")
+  portOfLoading            String      @map("port_of_loading")
+  portOfDischarge          String      @map("port_of_discharge")
+  incoterm                 String      @default("FOB")
+  paymentTerms             String      @map("payment_terms")
+  deliveryTime             String      @map("delivery_time")
+  validityDays             Int         @default(30) @map("validity_days")
+  validUntil               DateTime    @map("valid_until")
+  subtotal                 Float       @map("subtotal")
+  packingCharges           Float       @default(0) @map("packing_charges")
+  shippingCharges          Float       @default(0) @map("shipping_charges")
+  insuranceCharges         Float       @default(0) @map("insurance_charges")
+  totalAmount              Float       @map("total_amount")
+  currency                 String      @default("USD")
+  exchangeRate             Float       @default(1) @map("exchange_rate")
+  amountInInr              Float?      @map("amount_in_inr")
+  paymentMethod            String      @map("payment_method")
+  paymentStatus            PaymentStatus @default(pending) @map("payment_status")
+  paymentTerms             String?     @map("payment_terms")
+  advancePaymentPercentage Float       @default(0) @map("advance_payment_percentage")
+  advanceAmount            Float       @default(0) @map("advance_amount")
+  balanceAmount            Float?      @map("balance_amount")
+  specialRequirements      String?     @map("special_requirements")
+  internalNotes            String?     @map("internal_notes")
+  status                   QuoteStatus @default(DRAFT)
+  sentAt                   DateTime?   @map("sent_at")
+  viewedAt                 DateTime?   @map("viewed_at")
+  respondedAt              DateTime?   @map("responded_at")
+  acceptedAt               DateTime?   @map("accepted_at")
+  rejectedAt               DateTime?   @map("rejected_at")
+  rejectionReason          String?     @map("rejection_reason")
+  revisionNumber           Int         @default(1) @map("revision_number")
+  isLatestRevision         Boolean     @default(true) @map("is_latest_revision")
+  proformaInvoiceGenerated Boolean     @default(false) @map("proforma_invoice_generated")
+  proformaInvoiceUrl       String?     @map("proforma_invoice_url")
+  createdAt                DateTime    @default(now()) @map("created_at")
+  updatedAt                DateTime    @updatedAt @map("updated_at")
+  metadata                 String?     // JSON
+
+  // Relations
+  contact     Contact?    @relation(fields: [contactId], references: [id])
+  client      User?       @relation("ClientQuotes", fields: [clientId], references: [id])
+  user        User        @relation("UserQuotes", fields: [userId], references: [id])
+  parentQuote Quote?      @relation("QuoteRevisions", fields: [parentQuoteId], references: [id])
+  revisions   Quote[]     @relation("QuoteRevisions")
+  items       QuoteItem[]
+  orders      Order[]
+
+  @@map("quotes")
+}
+
+model QuoteItem {
+  id              String  @id @default(cuid())
+  quoteId         String  @map("quote_id")
+  productId       String  @map("product_id")
+  productName     String  @map("product_name")
+  productSku      String  @map("product_sku")
+  description     String?
+  quantity        Int
+  unitPrice       Float   @map("unit_price")
+  totalPrice      Float   @map("total_price")
+  specifications  String? // JSON
+  packingDetails  String? @map("packing_details")
+  sortOrder       Int     @default(0) @map("sort_order")
+
+  // Relations
+  quote   Quote   @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+
+  @@map("quote_items")
+}
+
+// ============================================================================
+// ORDER MANAGEMENT
+// ============================================================================
+
+model Order {
+  id                       String      @id @default(cuid())
+  orderNumber              String      @unique @map("order_number")
+  quoteId                  String?     @map("quote_id")
+  clientId                 String      @map("client_id")
+  orderType                String      @default("export") @map("order_type")
+  clientName               String      @map("client_name")
+  clientEmail              String      @map("client_email")
+  clientPhone              String?     @map("client_phone")
+  clientCompany            String?     @map("client_company")
+  billingAddress           String      @map("billing_address")
+  shippingAddress          String      @map("shipping_address")
+  portOfLoading            String      @map("port_of_loading")
+  portOfDischarge          String      @map("port_of_discharge")
+  incoterm                 String      @default("FOB")
+  expectedShipDate         DateTime?   @map("expected_ship_date")
+  requestedDeliveryDate    DateTime?   @map("requested_delivery_date")
+  subtotal                 Float
+  packingCharges           Float       @default(0) @map("packing_charges")
+  shippingCharges          Float       @default(0) @map("shipping_charges")
+  insuranceCharges         Float       @default(0) @map("insurance_charges")
+  customsDutyEstimate      Float       @default(0) @map("customs_duty_estimate")
+  totalAmount              Float       @map("total_amount")
+  currency                 String      @default("USD")
+  exchangeRate             Float       @default(1) @map("exchange_rate")
+  totalAmountInr           Float?      @map("total_amount_inr")
+  paymentTerms             String      @map("payment_terms")
+  advancePaymentPercentage Float       @default(30) @map("advance_payment_percentage")
+  advanceAmount            Float       @map("advance_amount")
+  balanceAmount            Float       @map("balance_amount")
+  advancePaid              Boolean     @default(false) @map("advance_paid")
+  advancePaidAt            DateTime?   @map("advance_paid_at")
+  balancePaid              Boolean     @default(false) @map("balance_paid")
+  balancePaidAt            DateTime?   @map("balance_paid_at")
+  paymentStatus            PaymentStatus @default(pending) @map("payment_status")
+  status                   OrderStatus @default(PENDING)
+  confirmedAt              DateTime?   @map("confirmed_at")
+  processingStartedAt      DateTime?   @map("processing_started_at")
+  readyForShipmentAt       DateTime?   @map("ready_for_shipment_at")
+  shippedAt                DateTime?   @map("shipped_at")
+  deliveredAt              DateTime?   @map("delivered_at")
+  cancelledAt              DateTime?   @map("cancelled_at")
+  cancellationReason       String?     @map("cancellation_reason")
+  specialInstructions      String?     @map("special_instructions")
+  internalNotes            String?     @map("internal_notes")
+  createdAt                DateTime    @default(now()) @map("created_at")
+  updatedAt                DateTime    @updatedAt @map("updated_at")
+  metadata                 String?     // JSON
+
+  // Relations
+  quote    Quote?      @relation(fields: [quoteId], references: [id])
+  client   User        @relation(fields: [clientId], references: [id])
+  items    OrderItem[]
+  payments Payment[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id              String  @id @default(cuid())
+  orderId         String  @map("order_id")
+  productId       String  @map("product_id")
+  productName     String  @map("product_name")
+  productSku      String  @map("product_sku")
+  description     String?
+  quantity        Int
+  unitPrice       Float   @map("unit_price")
+  totalPrice      Float   @map("total_price")
+  specifications  String? // JSON
+  packingDetails  String? @map("packing_details")
+  sortOrder       Int     @default(0) @map("sort_order")
+
+  // Relations
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+
+  @@map("order_items")
+}
+
+// ============================================================================
+// PAYMENT MANAGEMENT
+// ============================================================================
+
+model Payment {
+  id                    String        @id @default(cuid())
+  paymentId             String        @unique @map("payment_id")
+  orderId               String        @map("order_id")
+  invoiceNumber         String?       @map("invoice_number")
+  paymentType           String?       @map("payment_type")
+  amount                Float
+  currency              String
+  exchangeRate          Float         @default(1) @map("exchange_rate")
+  amountInInr           Float?        @map("amount_in_inr")
+  paymentMethod         String        @map("payment_method")
+  paymentGateway        String?       @map("payment_gateway")
+  gatewayTransactionId  String?       @map("gateway_transaction_id")
+  gatewayFee            Float         @default(0) @map("gateway_fee")
+  bankReferenceNumber   String?       @map("bank_reference_number")
+  chequeNumber          String?       @map("cheque_number")
+  utrNumber             String?       @map("utr_number")
+  wireTransferDetails   String?       @map("wire_transfer_details") // JSON
+  status                PaymentStatus @default(pending)
+  paidAt                DateTime?     @map("paid_at")
+  processedAt           DateTime?     @map("processed_at")
+  failedAt              DateTime?     @map("failed_at")
+  failureReason         String?       @map("failure_reason")
+  refundedAt            DateTime?     @map("refunded_at")
+  refundAmount          Float?        @map("refund_amount")
+  refundReason          String?       @map("refund_reason")
+  notes                 String?
+  receiptUrl            String?       @map("receipt_url")
+  createdAt             DateTime      @default(now()) @map("created_at")
+  updatedAt             DateTime      @updatedAt @map("updated_at")
+  metadata              String?       // JSON
+
+  // Relations
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@map("payments")
+}
+
+// ============================================================================
+// ANALYTICS & TRACKING
+// ============================================================================
+
+model AnalyticsEvent {
+  id          String   @id @default(cuid())
+  eventType   String   @map("event_type")
+  page        String?
+  userAgent   String?  @map("user_agent")
+  ipAddress   String?  @map("ip_address")
+  userId      String?  @map("user_id")
+  sessionId   String?  @map("session_id")
+  timestamp   DateTime @default(now())
+  metadata    String?  // JSON
+
+  @@map("analytics_events")
+}
+
+model SecurityLog {
+  id          String   @id @default(cuid())
+  eventType   String   @map("event_type")
+  severity    String   @default("MEDIUM")
+  description String
+  userId      String?  @map("user_id")
+  ipAddress   String?  @map("ip_address")
+  userAgent   String?  @map("user_agent")
+  timestamp   DateTime @default(now())
+  metadata    String?  // JSON
+
+  // Relations
+  user User? @relation(fields: [userId], references: [id])
+
+  @@map("security_logs")
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  action     String
+  entityType String   @map("entity_type")
+  entityId   String   @map("entity_id")
+  changes    String   // JSON
+  userId     String?  @map("user_id")
+  timestamp  DateTime @default(now())
+  metadata   String?  // JSON
+
+  // Relations
+  user User? @relation(fields: [userId], references: [id])
+
+  @@map("audit_logs")
+}
+
+// ============================================================================
+// NOTIFICATIONS
+// ============================================================================
+
+model Notification {
+  id           String             @id @default(cuid())
+  userId       String?            @map("user_id")
+  type         NotificationType
+  title        String
+  content      String
+  templateId   String?            @map("template_id")
+  status       NotificationStatus @default(PENDING)
+  isRead       Boolean            @default(false) @map("is_read")
+  readAt       DateTime?          @map("read_at")
+  scheduledFor DateTime?          @map("scheduled_for")
+  sentAt       DateTime?          @map("sent_at")
+  deliveredAt  DateTime?          @map("delivered_at")
+  failedAt     DateTime?          @map("failed_at")
+  failureReason String?           @map("failure_reason")
+  createdAt    DateTime           @default(now()) @map("created_at")
+  metadata     String?            // JSON
+
+  // Relations
+  user User? @relation(fields: [userId], references: [id])
+
+  @@map("notifications")
+}
+
+model NotificationTemplate {
+  id          String  @id @default(cuid())
+  name        String  @unique
+  subject     String
+  content     String
+  type        NotificationType
+  isActive    Boolean @default(true) @map("is_active")
+  variables   String? // JSON array of available variables
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("notification_templates")
+}
+
+// ============================================================================
+// SYSTEM CONFIGURATION
+// ============================================================================
+
+model SystemSetting {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       String
+  description String?
+  category    String   @default("general")
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("system_settings")
+}

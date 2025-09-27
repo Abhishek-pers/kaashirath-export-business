@@ -1,39 +1,250 @@
-import fs from 'fs'
-import path from 'path'
+// Database client with connection pooling and security
+import { PrismaClient } from '@prisma/client'
 
-// Simple file-based storage for analytics data
-const DATA_DIR = path.join(process.cwd(), 'data')
-const EVENTS_FILE = path.join(DATA_DIR, 'events.json')
-const SESSIONS_FILE = path.join(DATA_DIR, 'sessions.json')
-
-// Ensure data directory exists
-if (!fs.existsSync(DATA_DIR)) {
-  fs.mkdirSync(DATA_DIR, { recursive: true })
+const globalForPrisma = globalThis as unknown as {
+  prisma: PrismaClient | undefined
 }
 
-// Initialize files if they don't exist
-if (!fs.existsSync(EVENTS_FILE)) {
-  fs.writeFileSync(EVENTS_FILE, JSON.stringify([]))
-}
-if (!fs.existsSync(SESSIONS_FILE)) {
-  fs.writeFileSync(SESSIONS_FILE, JSON.stringify({}))
+export const prisma = globalForPrisma.prisma ?? new PrismaClient({
+  log: process.env.NODE_ENV === 'development' ? ['query', 'error', 'warn'] : ['error'],
+  datasources: {
+    db: {
+      url: process.env.DATABASE_URL,
+    },
+  },
+})
+
+if (process.env.NODE_ENV !== 'production') {
+  globalForPrisma.prisma = prisma
 }
 
-interface EventData {
-  id: string
-  sessionId: string
-  userId?: string
-  userRole?: string
-  event: string
-  page: string
-  timestamp: string
+// Graceful shutdown
+process.on('beforeExit', async () => {
+  await prisma.$disconnect()
+})
+
+// Database utility functions
+export async function createUser(data: {
+  email: string
+  passwordHash: string
+  name: string
+  role?: 'ADMIN' | 'CLIENT' | 'SUPPLIER' | 'MANAGER'
+  company?: string
+  phone?: string
+  country?: string
+}) {
+  return await prisma.user.create({
+    data,
+    select: {
+      id: true,
+      email: true,
+      name: true,
+      role: true,
+      company: true,
+      phone: true,
+      country: true,
+      isActive: true,
+      createdAt: true,
+    },
+  })
+}
+
+export async function findUserByEmail(email: string) {
+  return await prisma.user.findUnique({
+    where: { email },
+    select: {
+      id: true,
+      email: true,
+      passwordHash: true,
+      name: true,
+      role: true,
+      isActive: true,
+      isEmailVerified: true,
+    },
+  })
+}
+
+export async function createContact(data: {
+  name: string
+  email: string
+  phone?: string
+  country?: string
+  productInterest?: string
+  message: string
+  inquiryId: string
+  ipAddress?: string
+  userAgent?: string
+  source?: string
+}) {
+  return await prisma.contact.create({
+    data,
+  })
+}
+
+export async function createQuote(data: {
+  quoteId: string
+  clientId: number
+  clientDetails: any
+  products: any
+  subtotal: number
+  estimatedShipping: number
+  estimatedTotal: number
+  specialRequirements?: string
+  urgency?: 'STANDARD' | 'URGENT' | 'EXPEDITED'
+  expectedDelivery?: Date
+}) {
+  return await prisma.quote.create({
+    data,
+    include: {
+      client: {
+        select: {
+          id: true,
+          email: true,
+          name: true,
+          company: true,
+        },
+      },
+    },
+  })
+}
+
+export async function trackAnalyticsEvent(data: {
+  eventType: string
+  userId?: number
+  sessionId?: string
+  pageUrl?: string
+  userAgent?: string
+  ipAddress?: string
+  country?: string
+  eventData?: any
+}) {
+  return await prisma.analyticsEvent.create({
+    data,
+  })
+}
+
+export async function createSecurityLog(data: {
+  eventType: string
   ipAddress: string
-  userAgent: string
-  referrer?: string
-  location: {
-    country: string
-    city: string
-    lat: number
+  userAgent?: string
+  userId?: number
+  description: string
+  severity: 'low' | 'medium' | 'high' | 'critical'
+}) {
+  return await prisma.securityLog.create({
+    data,
+  })
+}
+
+export async function checkRateLimit(
+  ipAddress: string,
+  endpoint: string,
+  windowMs: number,
+  maxRequests: number
+): Promise<boolean> {
+  const windowStart = new Date(Date.now() - windowMs)
+  
+  // Clean up old entries
+  await prisma.rateLimit.deleteMany({
+    where: {
+      window: {
+        lt: windowStart,
+      },
+    },
+  })
+  
+  // Get current window
+  const currentWindow = new Date(Math.floor(Date.now() / windowMs) * windowMs)
+  
+  const existingLimit = await prisma.rateLimit.findUnique({
+    where: {
+      ipAddress_endpoint_window: {
+        ipAddress,
+        endpoint,
+        window: currentWindow,
+      },
+    },
+  })
+  
+  if (existingLimit) {
+    if (existingLimit.requests >= maxRequests) {
+      return false // Rate limit exceeded
+    }
+    
+    // Increment request count
+    await prisma.rateLimit.update({
+      where: {
+        id: existingLimit.id,
+      },
+      data: {
+        requests: {
+          increment: 1,
+        },
+      },
+    })
+  } else {
+    // Create new rate limit entry
+    await prisma.rateLimit.create({
+      data: {
+        ipAddress,
+        endpoint,
+        window: currentWindow,
+        requests: 1,
+      },
+    })
+  }
+  
+  return true // Within rate limit
+}
+
+export async function createUserSession(userId: number, token: string, expiresAt: Date) {
+  return await prisma.userSession.create({
+    data: {
+      userId,
+      token,
+      expiresAt,
+    },
+  })
+}
+
+export async function findValidSession(token: string) {
+  return await prisma.userSession.findUnique({
+    where: {
+      token,
+      expiresAt: {
+        gt: new Date(),
+      },
+    },
+    include: {
+      user: {
+        select: {
+          id: true,
+          email: true,
+          name: true,
+          role: true,
+          isActive: true,
+        },
+      },
+    },
+  })
+}
+
+export async function deleteUserSession(token: string) {
+  await prisma.userSession.delete({
+    where: { token },
+  })
+}
+
+// Health check function
+export async function checkDatabaseHealth(): Promise<boolean> {
+  try {
+    await prisma.$queryRaw`SELECT 1`
+    return true
+  } catch (error) {
+    console.error('Database health check failed:', error)
+    return false
+  }
+}
     lng: number
   }
   metadata: any

@@ -9416,5 +9416,39 @@
     "isNewVisitor": false,
     "referrer": "http://localhost:3000/contact",
     "businessPotential": "low"
+  },
+  {
+    "timestamp": "2025-08-25T14:13:57.543Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": 1,
+    "page": "/login",
+    "duration": 1034544771,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/login",
+    "businessPotential": "very_high"
+  },
+  {
+    "timestamp": "2025-08-25T14:13:58.825Z",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "userId": 1,
+    "page": "/login",
+    "duration": 1034546053,
+    "isNewVisitor": false,
+    "referrer": "http://localhost:3001/login",
+    "businessPotential": "very_high"
   }
 ]

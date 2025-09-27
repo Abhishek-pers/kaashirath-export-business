@@ -15659,5 +15659,62 @@
     "metadata": {
       "timestamp": "2025-08-25T12:12:15.006Z"
     }
+  },
+  {
+    "id": "event_1756131238812_bb4aoatks",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "page_view",
+    "page": "/login",
+    "data": {},
+    "timestamp": "2025-08-25T14:13:57.543Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36 Edg/139.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "referrer": "http://localhost:3001/login",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2025-08-25T14:13:58.812Z"
+    }
+  },
+  {
+    "id": "event_1756131238864_po43tsyqu",
+    "userId": 1,
+    "userRole": "admin",
+    "sessionId": "session_1755089371337_x463xg4n5",
+    "event": "user_login",
+    "page": "/login",
+    "data": {
+      "userRole": "admin"
+    },
+    "timestamp": "2025-08-25T14:13:58.825Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36 Edg/139.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": "http://localhost:3001/login",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "userRole": "admin",
+      "timestamp": "2025-08-25T14:13:58.864Z"
+    }
   }
 ]
