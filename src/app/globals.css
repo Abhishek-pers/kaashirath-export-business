@@ -128,3 +128,85 @@ body {
     box-shadow: 0 10px 20px -3px rgba(0, 0, 0, 0.15), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
   }
 }
+
+/* ── Hero Carousel Animations ── */
+
+@keyframes carouselEnter {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes carouselExitLeft {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-60px) scale(0.96);
+  }
+}
+
+@keyframes carouselExitRight {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(60px) scale(0.96);
+  }
+}
+
+@keyframes carouselFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(3deg); }
+}
+
+@keyframes carouselFloatSlow {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-30px) scale(1.05); }
+}
+
+@keyframes carouselProgress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.carousel-slide {
+  will-change: transform, opacity;
+}
+
+.carousel-enter {
+  animation: carouselEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.carousel-exit-left {
+  animation: carouselExitLeft 0.4s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+}
+
+.carousel-exit-right {
+  animation: carouselExitRight 0.4s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+}
+
+.carousel-float {
+  animation: carouselFloat 8s ease-in-out infinite;
+}
+
+.carousel-float-delayed {
+  animation: carouselFloat 10s ease-in-out 2s infinite;
+}
+
+.carousel-float-slow {
+  animation: carouselFloatSlow 12s ease-in-out infinite;
+}
+
+.carousel-progress {
+  animation: carouselProgress 6s linear forwards;
+}

@@ -1,4 +1,5 @@
 import Logo from '../components/ui/Logo'
+import HeroCarousel from '../components/home/HeroCarousel'
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -23,38 +24,8 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-accent-cream-light">
-      {/* Sophisticated Hero Section */}
-      <section className="luxury-gradient text-white py-12 sm:py-16 lg:py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-heritage-maroon via-heritage-burgundy to-accent-gold opacity-90"></div>
-        <div className="relative container-max text-center">
-          <div className="mb-6 sm:mb-8">
-            <Logo size="hero" className="mx-auto mb-4 sm:mb-6" />
-            <div className="w-24 sm:w-32 h-1 bg-accent-gold mx-auto mb-6 sm:mb-8"></div>
-          </div>
-          <div className="mb-6 sm:mb-8">
-            <p className="text-lg sm:text-xl lg:text-2xl font-serif mb-3 sm:mb-4 text-accent-cream italic px-4">
-              "From the Sacred Ghats of Varanasi-Kashi to Global Markets — We Export Excellence."
-            </p>
-            <p className="text-base sm:text-lg text-accent-cream opacity-90 px-4">
-              Premium Export Gateway from the Heritage City of Varanasi, Uttar Pradesh
-            </p>
-          </div>
-          <h1 className="text-sm sm:text-base lg:text-xl mb-8 sm:mb-10 max-w-4xl mx-auto leading-relaxed text-accent-cream px-4">
-            <strong>Kaashirath Enterprises</strong> – Your trusted export partner from Varanasi-Kashi, Uttar Pradesh. 
-            Specializing in <em>premium handloom textiles</em>, <em>authentic Banarasi sarees</em>, <em>traditional Indian spices</em>, 
-            <em>fresh organic vegetables</em>, <em>quality grains</em>, and <em>heritage garments</em> — all government-certified 
-            for quality, authenticity, and excellence in global exports with competitive bulk pricing.
-          </h1>
-          <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center px-4">
-            <button className="w-full sm:w-auto bg-accent-gold hover:bg-accent-gold-dark text-heritage-brown px-6 sm:px-10 py-3 sm:py-4 font-serif font-semibold text-base sm:text-lg shadow-gold transition-all duration-300 transform hover:scale-105">
-              Request Premium Quote
-            </button>
-            <button className="w-full sm:w-auto border-2 border-accent-gold text-accent-gold hover:bg-accent-gold hover:text-heritage-brown px-6 sm:px-10 py-3 sm:py-4 font-serif font-semibold text-base sm:text-lg transition-all duration-300">
-              View Heritage Collection
-            </button>
-          </div>
-        </div>
-      </section>
+      {/* Dynamic Hero Carousel */}
+      <HeroCarousel />
 
       {/* Premium Products Collection */}
       <section className="section-padding">
