@@ -62,6 +62,14 @@ export default function AdminNavigation() {
       isComplete: false
     },
     {
+      id: 'bcg',
+      label: 'BCG Strategy',
+      href: '/admin/bcg',
+      icon: TrendingUp,
+      description: 'BCG Matrix — classify products & apply growth strategies',
+      isComplete: true
+    },
+    {
       id: 'analytics',
       label: 'Analytics',
       href: '/admin/analytics',

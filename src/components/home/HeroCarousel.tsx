@@ -1,12 +1,14 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 
 interface Slide {
   id: number
-  badge: string
-  badgeIcon: string
+  type: 'brand' | 'product'
+  badge?: string
+  badgeIcon?: string
   title: string
   titleHighlight: string
   description: string
@@ -20,7 +22,26 @@ interface Slide {
 
 const slides: Slide[] = [
   {
+    id: 0,
+    type: 'brand',
+    title: 'काशीरथ',
+    titleHighlight: 'KAASHIRATH',
+    description:
+      '"From the Sacred Ghats of Varanasi-Kashi to Global Markets — We Export Excellence." Your trusted export partner specializing in premium handloom textiles, Banarasi sarees, traditional Indian spices, fresh organic vegetables, quality grains, and heritage garments.',
+    cta: { label: 'Request Premium Quote', href: '/contact' },
+    ctaSecondary: { label: 'View Heritage Collection', href: '/products' },
+    stats: [
+      { value: '500+', label: 'Products Exported', sub: 'Across 50+ Countries', color: 'text-accent-gold' },
+      { value: '30%', label: 'Cost Savings', sub: 'Through Govt. Subsidies', color: 'text-yellow-300' },
+      { value: 'ISO', label: 'Certified Quality', sub: 'International Standards', color: 'text-green-300' },
+    ],
+    bgGradient: 'from-heritage-maroon via-heritage-burgundy to-[#5a0f2a]',
+    overlayPattern: 'radial-gradient(circle at 50% 30%, rgba(212,175,55,0.12) 0%, transparent 50%)',
+    accentEmoji: '🕉️',
+  },
+  {
     id: 1,
+    type: 'product',
     badge: 'Heritage of Varanasi-Kashi',
     badgeIcon: '🕉️',
     title: 'Premium Handloom',
@@ -40,6 +61,7 @@ const slides: Slide[] = [
   },
   {
     id: 2,
+    type: 'product',
     badge: 'Organic & Authentic',
     badgeIcon: '🌿',
     title: 'Traditional Indian',
@@ -59,6 +81,7 @@ const slides: Slide[] = [
   },
   {
     id: 3,
+    type: 'product',
     badge: 'Farm Fresh Exports',
     badgeIcon: '🥬',
     title: 'Fresh Vegetables',
@@ -78,6 +101,7 @@ const slides: Slide[] = [
   },
   {
     id: 4,
+    type: 'product',
     badge: 'Government Certified Exporter',
     badgeIcon: '🏛️',
     title: 'Global Export',
@@ -99,39 +123,37 @@ const slides: Slide[] = [
 
 export default function HeroCarousel() {
   const [current, setCurrent] = useState(0)
-  const [direction, setDirection] = useState<'next' | 'prev'>('next')
   const [isAnimating, setIsAnimating] = useState(false)
   const [isPaused, setIsPaused] = useState(false)
+  const [logoError, setLogoError] = useState(false)
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
-  const goTo = useCallback(
-    (index: number, dir?: 'next' | 'prev') => {
-      if (isAnimating || index === current) return
-      setDirection(dir ?? (index > current ? 'next' : 'prev'))
-      setIsAnimating(true)
-      setTimeout(() => {
-        setCurrent(index)
-        setTimeout(() => setIsAnimating(false), 50)
-      }, 400)
-    },
-    [current, isAnimating]
-  )
+  const goTo = useCallback((index: number) => {
+    if (isAnimating || index === current) return
+    setIsAnimating(true)
+    setTimeout(() => {
+      setCurrent(index)
+      setTimeout(() => setIsAnimating(false), 50)
+    }, 350)
+  }, [isAnimating, current])
 
-  const next = useCallback(() => {
-    goTo((current + 1) % slides.length, 'next')
-  }, [current, goTo])
-
-  const prev = useCallback(() => {
-    goTo((current - 1 + slides.length) % slides.length, 'prev')
-  }, [current, goTo])
-
-  // Auto-play
+  // Auto-advance — ref-based interval, no stale closures
   useEffect(() => {
-    if (isPaused) return
-    const timer = setInterval(next, 6000)
-    return () => clearInterval(timer)
-  }, [next, isPaused])
+    if (isPaused) {
+      if (timerRef.current) clearInterval(timerRef.current)
+      return
+    }
+    timerRef.current = setInterval(() => {
+      setCurrent(prev => (prev + 1) % slides.length)
+    }, 6000)
+
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current)
+    }
+  }, [isPaused])
 
   const slide = slides[current]
+  const isBrandSlide = slide.type === 'brand'
 
   return (
     <section
@@ -139,13 +161,11 @@ export default function HeroCarousel() {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* ── Background ── */}
-      <div
-        className={`absolute inset-0 bg-gradient-to-br ${slide.bgGradient} transition-all duration-700 ease-in-out`}
-      />
+      {/* Background */}
+      <div className={`absolute inset-0 bg-gradient-to-br ${slide.bgGradient} transition-all duration-700 ease-in-out`} />
       <div className="absolute inset-0" style={{ background: slide.overlayPattern }} />
 
-      {/* Decorative floating elements */}
+      {/* Floating decorations */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-20 -right-20 w-96 h-96 rounded-full bg-white/[0.03] carousel-float" />
         <div className="absolute -bottom-32 -left-32 w-[500px] h-[500px] rounded-full bg-white/[0.02] carousel-float-delayed" />
@@ -154,33 +174,70 @@ export default function HeroCarousel() {
         </div>
       </div>
 
-      {/* ── Content ── */}
+      {/* Content */}
       <div className="relative z-10 flex items-center justify-center min-h-[100svh] px-4 sm:px-6 lg:px-8">
         <div className="w-full max-w-7xl mx-auto py-20 sm:py-24">
-          <div
-            key={slide.id}
-            className={`carousel-slide ${isAnimating ? (direction === 'next' ? 'carousel-exit-left' : 'carousel-exit-right') : 'carousel-enter'}`}
-          >
-            {/* Badge */}
-            <div className="flex justify-center mb-6 sm:mb-8">
-              <span className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-medium tracking-wide">
-                <span>{slide.badgeIcon}</span>
-                {slide.badge}
-              </span>
-            </div>
+          <div key={slide.id} className={`carousel-slide ${isAnimating ? 'carousel-exit-left' : 'carousel-enter'}`}>
 
-            {/* Heading */}
-            <h1 className="text-center text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-white leading-[1.1] mb-6 sm:mb-8">
-              {slide.title}
-              <span className="block mt-1 sm:mt-2 text-transparent bg-clip-text bg-gradient-to-r from-accent-gold via-yellow-300 to-accent-gold">
-                {slide.titleHighlight}
-              </span>
-            </h1>
+            {/* ─── BRAND SLIDE (Slide 0) ─── */}
+            {isBrandSlide ? (
+              <>
+                {/* Logo */}
+                <div className="flex justify-center mb-6 sm:mb-8">
+                  <div className="w-28 h-28 sm:w-36 sm:h-36 lg:w-44 lg:h-44 relative">
+                    {!logoError ? (
+                      <Image
+                        src="/images/kaashirath-logo.png"
+                        alt="काशीरथ KAASHIRATH Logo"
+                        fill
+                        className="object-contain drop-shadow-2xl"
+                        onError={() => setLogoError(true)}
+                        priority
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center border-2 border-accent-gold/30">
+                        <span className="text-accent-gold font-serif font-bold text-3xl">काशी</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
 
-            {/* Description */}
-            <p className="text-center text-base sm:text-lg md:text-xl text-white/80 max-w-3xl mx-auto leading-relaxed mb-8 sm:mb-12 font-light">
-              {slide.description}
-            </p>
+                {/* Brand Name */}
+                <h1 className="text-center text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-white font-serif leading-[1.1] mb-2">
+                  {slide.title}
+                </h1>
+                <h2 className="text-center text-2xl sm:text-3xl md:text-4xl font-bold text-accent-gold tracking-[0.2em] mb-4">
+                  {slide.titleHighlight}
+                </h2>
+                <div className="w-24 sm:w-32 h-1 bg-accent-gold mx-auto mb-6 sm:mb-8" />
+
+                {/* Tagline */}
+                <p className="text-center text-base sm:text-lg md:text-xl text-white/80 max-w-3xl mx-auto leading-relaxed mb-8 sm:mb-12 font-light italic">
+                  {slide.description}
+                </p>
+              </>
+            ) : (
+              <>
+                {/* ─── PRODUCT SLIDES ─── */}
+                <div className="flex justify-center mb-6 sm:mb-8">
+                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-medium tracking-wide">
+                    <span>{slide.badgeIcon}</span>
+                    {slide.badge}
+                  </span>
+                </div>
+
+                <h1 className="text-center text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-white leading-[1.1] mb-6 sm:mb-8">
+                  {slide.title}
+                  <span className="block mt-1 sm:mt-2 text-transparent bg-clip-text bg-gradient-to-r from-accent-gold via-yellow-300 to-accent-gold">
+                    {slide.titleHighlight}
+                  </span>
+                </h1>
+
+                <p className="text-center text-base sm:text-lg md:text-xl text-white/80 max-w-3xl mx-auto leading-relaxed mb-8 sm:mb-12 font-light">
+                  {slide.description}
+                </p>
+              </>
+            )}
 
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center mb-12 sm:mb-16">
@@ -202,13 +259,8 @@ export default function HeroCarousel() {
             {/* Stats */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-4xl mx-auto">
               {slide.stats.map((stat, i) => (
-                <div
-                  key={i}
-                  className="bg-white/[0.08] backdrop-blur-sm border border-white/10 p-5 sm:p-6 text-center hover:bg-white/[0.12] transition-colors duration-300"
-                >
-                  <div className={`text-3xl sm:text-4xl lg:text-5xl font-bold ${stat.color} mb-1`}>
-                    {stat.value}
-                  </div>
+                <div key={i} className="bg-white/[0.08] backdrop-blur-sm border border-white/10 p-5 sm:p-6 text-center hover:bg-white/[0.12] transition-colors duration-300">
+                  <div className={`text-3xl sm:text-4xl lg:text-5xl font-bold ${stat.color} mb-1`}>{stat.value}</div>
                   <div className="text-white/90 font-medium text-sm sm:text-base">{stat.label}</div>
                   <div className="text-white/50 text-xs sm:text-sm mt-1">{stat.sub}</div>
                 </div>
@@ -218,23 +270,23 @@ export default function HeroCarousel() {
         </div>
       </div>
 
-      {/* ── Navigation Arrows ── */}
+      {/* Navigation Arrows */}
       <button
-        onClick={prev}
+        onClick={() => setCurrent(prev => (prev - 1 + slides.length) % slides.length)}
         aria-label="Previous slide"
         className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white transition-all duration-300 hover:scale-110 group"
       >
         <svg className="w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
       </button>
       <button
-        onClick={next}
+        onClick={() => setCurrent(prev => (prev + 1) % slides.length)}
         aria-label="Next slide"
         className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white transition-all duration-300 hover:scale-110 group"
       >
         <svg className="w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
       </button>
 
-      {/* ── Dot Indicators ── */}
+      {/* Dot Indicators */}
       <div className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3">
         {slides.map((s, i) => (
           <button
@@ -247,14 +299,12 @@ export default function HeroCarousel() {
                 : 'w-3 h-3 bg-white/40 hover:bg-white/60 rounded-full'
             }`}
           >
-            {i === current && (
-              <span className="absolute inset-0 rounded-full bg-accent-gold animate-pulse opacity-40" />
-            )}
+            {i === current && <span className="absolute inset-0 rounded-full bg-accent-gold animate-pulse opacity-40" />}
           </button>
         ))}
       </div>
 
-      {/* ── Progress Bar ── */}
+      {/* Progress Bar */}
       {!isPaused && (
         <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/10 z-20">
           <div className="h-full bg-accent-gold/70 carousel-progress" key={`progress-${current}`} />

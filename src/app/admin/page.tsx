@@ -166,6 +166,14 @@ export default function AdminDashboard() {
       urgent: false
     },
     {
+      title: 'BCG Product Strategy',
+      description: 'Classify products & apply growth strategies',
+      href: '/admin/bcg',
+      icon: Target,
+      color: 'bg-emerald-600',
+      urgent: false
+    },
+    {
       title: 'View Analytics',
       description: 'Performance insights and reports',
       href: '/admin/analytics',

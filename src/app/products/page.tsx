@@ -6,6 +6,7 @@ import { ArrowRight, Eye, Package, ShoppingCart, Search, Plus, Minus } from 'luc
 import { useCart, cartHelpers, CartItem } from '../../contexts/CartContext'
 import DynamicProducts from '../../components/products/DynamicProducts'
 import ApprovedProductCards from '../../components/products/ApprovedProductCards'
+import PromotionsBanner from '../../components/products/PromotionsBanner'
 import SecurityMonitor from '../../components/security/SecurityMonitor'
 import { sanitizeSearchTerm, detectThreats } from '../../lib/security'
 
@@ -286,6 +287,9 @@ export default function ProductsPage() {
     <div className="min-h-screen">
       {/* Security monitoring (invisible) */}
       <SecurityMonitor />
+
+      {/* Live Promotions Banner (from BCG strategies) */}
+      <PromotionsBanner />
       
       {/* Hero Section */}
       <section className="relative bg-gradient-to-r from-primary-600 to-primary-700 text-white section-padding">
