@@ -103,3 +103,14 @@ prisma/*.db-journal
 # Audit/quarantine artifacts
 .quarantine/
 *.bak
+
+# Local credentials reference - MUST NEVER be committed
+CREDENTIALS.local.md
+
+# Runtime analytics stores - contain visitor IPs and geolocation (personal data).
+# Regenerated automatically by src/lib/enhanced_database.ts on first use.
+data/events.json
+data/sessions.json
+data/clients.json
+data/cart_analytics.json
+data/geolocation.json
