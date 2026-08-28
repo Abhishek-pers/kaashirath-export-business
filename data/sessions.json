@@ -5389,5 +5389,142 @@
     "engagementScore": 5,
     "interests": [],
     "searchQueries": []
+  },
+  "session_1775217409904_o5rvhiw8q": {
+    "sessionId": "session_1775217409904_o5rvhiw8q",
+    "userId": null,
+    "startTime": "2026-04-03T11:56:49.904Z",
+    "lastActivity": "2026-04-05T10:33:38.650Z",
+    "pageViews": 10,
+    "totalTimeOnSite": 167808746,
+    "ipAddress": "::1",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "referrer": "http://localhost:3000/",
+    "actions": [
+      "event_1775217422116_xvytwodo7",
+      "event_1775217586723_8fx7km7x0",
+      "event_1775217623936_mai7tvhhy",
+      "event_1775217635347_2aedl7ijl",
+      "event_1775217639605_pki11i4y5",
+      "event_1775217644410_wkjlj5aaa",
+      "event_1775217653898_ml86kf4ce",
+      "event_1775218220455_miu6k1n94",
+      "event_1775223318053_p800ilrhn",
+      "event_1775385224454_6578fl513"
+    ],
+    "cartItems": [],
+    "cartValue": 0,
+    "isConverted": false,
+    "conversionValue": 0,
+    "engagementScore": 100,
+    "interests": [],
+    "searchQueries": []
+  },
+  "session_1775224007115_yxl22bndm": {
+    "sessionId": "session_1775224007115_yxl22bndm",
+    "userId": null,
+    "startTime": "2026-04-03T13:46:47.115Z",
+    "lastActivity": "2026-04-08T06:02:27.788Z",
+    "pageViews": 16,
+    "totalTimeOnSite": 404140673,
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "referrer": "http://localhost:3000/admin/bcg",
+    "actions": [
+      "event_1775224024109_jjvnxa7ux",
+      "event_1775224073924_xqxas7wu1",
+      "event_1775224226546_98qc4mzhm",
+      "event_1775224226592_6xr64bh5n",
+      "event_1775224726248_1gncsptms",
+      "event_1775224750864_17yezui6m",
+      "event_1775224834351_ibro4rqgq",
+      "event_1775224912519_xk5925ktx",
+      "event_1775224934631_h8c8ulked",
+      "event_1775628030897_adpvyynv7",
+      "event_1775628040689_3i9cissqr",
+      "event_1775628047928_ax6ry1guy",
+      "event_1775628056450_bj9qbalqa",
+      "event_1775628064926_uolq47i43",
+      "event_1775628068048_wf3ay5kvj",
+      "event_1775628073361_6iway30rk",
+      "event_1775628081081_zg9r755c7",
+      "event_1775628148407_fjoophq8q"
+    ],
+    "cartItems": [
+      {
+        "productId": "excel-spice_001",
+        "name": "Premium Turmeric Powder",
+        "quantity": 100,
+        "price": 266
+      },
+      {
+        "productId": "excel-textile_001",
+        "name": "Premium Cotton Sarees",
+        "quantity": 50,
+        "price": 2375
+      }
+    ],
+    "cartValue": 145350,
+    "isConverted": false,
+    "conversionValue": 0,
+    "engagementScore": 100,
+    "interests": [],
+    "searchQueries": []
+  },
+  "session_1775628168011_d95bq3swo": {
+    "sessionId": "session_1775628168011_d95bq3swo",
+    "userId": null,
+    "startTime": "2026-04-08T06:02:48.011Z",
+    "lastActivity": "2026-04-08T06:04:30.749Z",
+    "pageViews": 6,
+    "totalTimeOnSite": 102738,
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "referrer": "http://localhost:3000/admin",
+    "actions": [
+      "event_1775628169132_zykhf4pox",
+      "event_1775628187578_gvf7kd9x9",
+      "event_1775628250080_jc8mqecxa",
+      "event_1775628253464_qr4ndtjlm",
+      "event_1775628263540_zm6s6miay",
+      "event_1775628271900_67jzvzl4x"
+    ],
+    "cartItems": [],
+    "cartValue": 0,
+    "isConverted": false,
+    "conversionValue": 0,
+    "engagementScore": 7,
+    "interests": [],
+    "searchQueries": []
   }
 }

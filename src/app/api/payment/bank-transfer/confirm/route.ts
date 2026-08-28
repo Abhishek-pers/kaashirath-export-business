@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { recordBusinessEvent } from '@/lib/businessEvents'
 
 export async function POST(request: NextRequest) {
   try {
@@ -15,20 +16,24 @@ export async function POST(request: NextRequest) {
     // Generate unique reference number
     const reference = `BT-${orderId}-${Date.now()}`
 
-    // Log bank transfer request
-    console.log('Bank Transfer Request:', {
-      orderId,
-      amount,
-      currency,
-      customerInfo,
-      reference
-    })
-
-    // Here you would typically:
-    // 1. Save pending order to database
-    // 2. Send bank transfer instructions email/SMS
-    // 3. Create tracking record
-    // 4. Set up payment monitoring
+    // The reference must be recorded before it is handed to the customer. This route
+    // previously only console.log'd it, so a customer could wire real money quoting a
+    // reference the business had no record of anywhere.
+    try {
+      await recordBusinessEvent({
+        action: 'BANK_TRANSFER_INITIATED',
+        entityType: 'payment',
+        entityId: reference,
+        payload: { orderId, amount, currency, customerInfo },
+        metadata: { method: 'bank_transfer', status: 'pending' },
+      })
+    } catch (dbError) {
+      console.error('Bank transfer persistence failed:', dbError)
+      return NextResponse.json(
+        { error: 'We could not record your payment request. Please contact us before transferring any funds.' },
+        { status: 503 }
+      )
+    }
 
     // Send confirmation email with bank transfer instructions
     await sendBankTransferInstructions({

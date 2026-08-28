@@ -1,6 +1,5 @@
 import jwt from 'jsonwebtoken'
-
-const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key'
+import { requireJwtSecret } from '@/lib/authSecret'
 
 // Mock suppliers data (in real app, this would be from database)
 const suppliers = [
@@ -21,10 +20,26 @@ const suppliers = [
   }
 ]
 
-// Verify JWT token for suppliers
-export function verifySupplierToken(token: string) {
+export interface SupplierIdentity {
+  supplierId: string
+  email: string
+  companyName: string
+}
+
+/**
+ * Discriminated union so that `if (!result.success) return` narrows `supplier` to
+ * a defined value in callers. The previous inferred return type widened `success`
+ * to `boolean`, so every call site had to treat `supplier` as possibly undefined.
+ */
+export type SupplierVerification =
+  | { success: true; supplier: SupplierIdentity; message?: undefined }
+  | { success: false; supplier?: undefined; message: string }
+
+// Resolved per call rather than at module load: a top-level call would throw during
+// the build's static analysis if JWT_SECRET were not present in the build environment.
+export function verifySupplierToken(token: string): SupplierVerification {
   try {
-    const decoded = jwt.verify(token, JWT_SECRET) as any
+    const decoded = jwt.verify(token, requireJwtSecret()) as any
     const supplier = suppliers.find(s => s.id === decoded.supplierId)
     
     if (!supplier) {

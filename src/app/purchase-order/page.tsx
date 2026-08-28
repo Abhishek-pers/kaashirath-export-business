@@ -132,7 +132,7 @@ export default function PurchaseOrderPage() {
       if (response.ok) {
         setOrderSuccess(true)
         setOrderId(result.orderId)
-        trackOrderPlaced(result.orderId, state.total, state.items.length)
+        trackOrderPlaced(result.orderId, state.totalAmount, state.items.length)
       } else {
         alert('Failed to place order: ' + result.error)
       }
@@ -362,7 +362,7 @@ export default function PurchaseOrderPage() {
             <div className="border-t pt-4 mt-4">
               <div className="flex justify-between items-center mb-2">
                 <span>Subtotal:</span>
-                <span>₹{state.total.toLocaleString()}</span>
+                <span>₹{state.totalAmount.toLocaleString()}</span>
               </div>
               <div className="flex justify-between items-center mb-2">
                 <span>Est. Shipping:</span>
@@ -370,7 +370,7 @@ export default function PurchaseOrderPage() {
               </div>
               <div className="flex justify-between items-center font-bold text-lg">
                 <span>Total:</span>
-                <span>₹{state.total.toLocaleString()}+</span>
+                <span>₹{state.totalAmount.toLocaleString()}+</span>
               </div>
             </div>
           </div>

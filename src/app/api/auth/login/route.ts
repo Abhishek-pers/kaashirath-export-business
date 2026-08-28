@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
+import { requireJwtSecret } from '@/lib/authSecret'
 
 // In a real application, this would be stored in a database
 const users = [
@@ -62,7 +63,7 @@ export async function POST(request: NextRequest) {
         role: user.role,
         name: user.name 
       },
-      process.env.JWT_SECRET || 'kaashirath-secret-key',
+      requireJwtSecret(),
       { expiresIn: '24h' }
     )
 

@@ -11,7 +11,8 @@ export async function POST(request: NextRequest) {
         const templateType = data.templateType || 'all'
         const excelBuffer = await ExcelTemplateGenerator.generateTemplate(templateType)
         
-        return new NextResponse(excelBuffer, {
+        // Node Buffer is not a valid BodyInit; hand the response a plain Uint8Array view.
+        return new NextResponse(new Uint8Array(excelBuffer), {
           headers: {
             'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
             'Content-Disposition': `attachment; filename="product_template_${templateType}.xlsx"`

@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "id": "bcg-vegetables-discount-1775224039861",
+    "quadrant": "questionMark",
+    "category": "vegetables",
+    "strategyType": "discount",
+    "action": "",
+    "discountPercent": 15,
+    "description": "Apply percentage discount to attract volume buyers",
+    "isActive": false,
+    "createdAt": "2026-04-03T13:47:19.861Z"
+  },
+  {
+    "id": "bcg-vegetables-discount-1775224762931",
+    "quadrant": "questionMark",
+    "category": "vegetables",
+    "strategyType": "discount",
+    "action": "",
+    "discountPercent": 10,
+    "description": "Apply percentage discount to attract volume buyers",
+    "isActive": false,
+    "createdAt": "2026-04-03T13:59:22.931Z"
+  }
+]

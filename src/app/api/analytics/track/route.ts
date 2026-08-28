@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import jwt from 'jsonwebtoken'
 import { insertTrackingEvent, insertCartAnalytics } from '@/lib/enhanced_database'
+import { requireJwtSecret } from '@/lib/authSecret'
 
 // Function to get geolocation from IP address
 async function getLocationFromIP(ipAddress: string) {
@@ -99,7 +100,7 @@ export async function POST(request: NextRequest) {
     
     if (token) {
       try {
-        const decoded = jwt.verify(token, process.env.JWT_SECRET || 'kaashirath-secret-key') as any
+        const decoded = jwt.verify(token, requireJwtSecret()) as any
         userId = decoded.userId
         userRole = decoded.role
       } catch (error) {
@@ -183,7 +184,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'kaashirath-secret-key') as any
+    const decoded = jwt.verify(token, requireJwtSecret()) as any
     if (decoded.role !== 'admin') {
       return NextResponse.json({ error: 'Admin access required' }, { status: 403 })
     }

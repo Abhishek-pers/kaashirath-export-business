@@ -1,13 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { verifySupplierToken } from '../../lib/auth'
-
-// Shared products store - replace with actual database
-let supplierProducts: any[] = []
-
-// Export function to access products from other routes
-export function getSupplierProducts() {
-  return supplierProducts
-}
+import { addSupplierProducts, getSupplierProducts } from '../../lib/productStore'
 
 // Excel file upload handler for suppliers
 export async function POST(request: NextRequest) {
@@ -107,9 +100,9 @@ export async function POST(request: NextRequest) {
     }
 
     // Save products to our in-memory store
-    supplierProducts.push(...products)
+    addSupplierProducts(products)
     console.log(`Processed ${products.length} products from Excel upload`)
-    console.log(`Total products in store: ${supplierProducts.length}`)
+    console.log(`Total products in store: ${getSupplierProducts().length}`)
 
     return NextResponse.json({
       success: true,

@@ -9,7 +9,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Company Info */}
           <div className="space-y-6">
-            <Logo size="md" showText={true} variant="light" />
+            <Logo size="medium" showText={true} variant="light" />
             <div className="space-y-3">
               <p className="text-accent-gold font-serif italic">
                 "From Sacred Varanasi-Kashi to Global Markets — We Export Excellence."

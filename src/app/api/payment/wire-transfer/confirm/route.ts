@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { recordBusinessEvent } from '@/lib/businessEvents'
 
 export async function POST(request: NextRequest) {
   try {
@@ -15,20 +16,24 @@ export async function POST(request: NextRequest) {
     // Generate unique reference number
     const reference = `WT-${orderId}-${Date.now()}`
 
-    // Log wire transfer request
-    console.log('Wire Transfer Request:', {
-      orderId,
-      amount,
-      currency,
-      customerInfo,
-      reference
-    })
-
-    // Here you would typically:
-    // 1. Save pending order to database
-    // 2. Send wire transfer instructions email
-    // 3. Create tracking record
-    // 4. Set up payment monitoring
+    // Recorded before the reference is returned, for the same reason as the bank
+    // transfer route: never hand a customer a payment reference the business
+    // cannot look up.
+    try {
+      await recordBusinessEvent({
+        action: 'WIRE_TRANSFER_INITIATED',
+        entityType: 'payment',
+        entityId: reference,
+        payload: { orderId, amount, currency, customerInfo },
+        metadata: { method: 'wire_transfer', status: 'pending' },
+      })
+    } catch (dbError) {
+      console.error('Wire transfer persistence failed:', dbError)
+      return NextResponse.json(
+        { error: 'We could not record your payment request. Please contact us before transferring any funds.' },
+        { status: 503 }
+      )
+    }
 
     // Send confirmation email with wire transfer instructions
     await sendWireTransferInstructions({

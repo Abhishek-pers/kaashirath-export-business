@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
+import { requireJwtSecret } from '@/lib/authSecret'
 
 // Mock database - replace with actual database
 let suppliers: any[] = [
@@ -108,12 +109,11 @@ let suppliers: any[] = [
   }
 ]
 
-const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key'
-
-// Verify JWT token for suppliers
-export function verifySupplierToken(token: string) {
+// Route files may only export HTTP method handlers, so this helper is module-private.
+// The exported copy used by other routes lives in ../lib/auth.ts.
+function verifySupplierToken(token: string) {
   try {
-    const decoded = jwt.verify(token, JWT_SECRET) as any
+    const decoded = jwt.verify(token, requireJwtSecret()) as any
     const supplier = suppliers.find(s => s.id === decoded.supplierId)
     
     if (!supplier) {
@@ -160,24 +160,22 @@ export async function POST(request: NextRequest) {
 async function handleLogin(data: any) {
   const { email, password } = data
 
-  console.log('Login attempt:', { email, password })
-
-  // Find supplier by email
+  // Find supplier by email.
+  //
+  // These handlers used to console.log the submitted plaintext password and the
+  // stored bcrypt hash on every attempt, which leaked credentials into server logs
+  // and any log aggregator downstream. Authentication logging must never include
+  // the secret itself.
   const supplier = suppliers.find(s => s.email === email)
   if (!supplier) {
-    console.log('Supplier not found for email:', email)
     return NextResponse.json(
       { success: false, message: 'Invalid credentials' },
       { status: 401 }
     )
   }
 
-  console.log('Supplier found:', supplier.email)
-  console.log('Stored password hash:', supplier.password)
-
   // Verify password
   const isValid = await bcrypt.compare(password, supplier.password)
-  console.log('Password valid:', isValid)
   if (!isValid) {
     return NextResponse.json(
       { success: false, message: 'Invalid credentials' },
@@ -192,7 +190,7 @@ async function handleLogin(data: any) {
       email: supplier.email,
       companyName: supplier.companyName 
     },
-    JWT_SECRET,
+    requireJwtSecret(),
     { expiresIn: '7d' }
   )
 
@@ -277,7 +275,7 @@ async function handleRegister(data: any) {
       email: newSupplier.email,
       companyName: newSupplier.companyName 
     },
-    JWT_SECRET,
+    requireJwtSecret(),
     { expiresIn: '7d' }
   )
 

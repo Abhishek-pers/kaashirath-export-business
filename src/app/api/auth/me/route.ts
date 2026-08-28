@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import jwt from 'jsonwebtoken'
+import { requireJwtSecret } from '@/lib/authSecret'
 
 export async function GET(request: NextRequest) {
   try {
@@ -9,7 +10,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ user: null })
     }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'kaashirath-secret-key') as any
+    const decoded = jwt.verify(token, requireJwtSecret()) as any
 
     return NextResponse.json({
       user: {

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { verifySupplierToken } from '../lib/auth'
-import { getSupplierProducts } from './upload/route'
+import { getSupplierProducts } from '../lib/productStore'
 
 // Products API for suppliers
 

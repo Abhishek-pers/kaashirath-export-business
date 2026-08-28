@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import jwt from 'jsonwebtoken'
 import * as XLSX from 'xlsx'
 import { PrismaClient } from '@prisma/client'
+import { extractUpload, parseWorkbookRows, UploadRejected } from '@/lib/uploadGuard'
+import { requireJwtSecret } from '@/lib/authSecret'
 
 const prisma = new PrismaClient()
 
@@ -13,24 +15,15 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'kaashirath-secret-key') as any
+    const decoded = jwt.verify(token, requireJwtSecret()) as any
     if (decoded.role !== 'admin') {
       return NextResponse.json({ error: 'Admin access required' }, { status: 403 })
     }
 
-    const formData = await request.formData()
-    const file = formData.get('file') as File
-
-    if (!file) {
-      return NextResponse.json({ error: 'No file uploaded' }, { status: 400 })
-    }
-
-    // Read Excel file
-    const buffer = await file.arrayBuffer()
-    const workbook = XLSX.read(buffer, { type: 'buffer' })
-    const sheetName = workbook.SheetNames[0]
-    const sheet = workbook.Sheets[sheetName]
-    const data = XLSX.utils.sheet_to_json(sheet)
+    // Size, extension, magic-byte and row/column limits are enforced here; the
+    // workbook is parsed with formulas and macros disabled.
+    const { buffer, filename } = await extractUpload(request)
+    const data = parseWorkbookRows(buffer)
 
     // Enhanced validation - support multiple column name formats
     const requiredColumns = ['name', 'category', 'price']
@@ -164,9 +157,11 @@ export async function POST(request: NextRequest) {
               unit: productData.unit,
               minOrderQuantity: productData.minOrderQuantity,
               description: productData.description || existingProduct.description,
-              weight: productData.weight || existingProduct.weight || 1,
-              weightUnit: productData.weightUnit || existingProduct.weightUnit || 'KG',
-              stockQuantity: productData.stockQuantity || existingProduct.stockQuantity || 100,
+              // The spreadsheet does not carry weight or stock columns, so existing
+              // values are preserved and only defaulted for brand-new records.
+              weight: existingProduct.weight || 1,
+              weightUnit: existingProduct.weightUnit || 'KG',
+              stockQuantity: existingProduct.stockQuantity || 100,
               isActive: true,
               isFeatured: existingProduct.isFeatured,
               metadata: JSON.stringify({
@@ -254,7 +249,7 @@ export async function POST(request: NextRequest) {
     const uploadLog = {
       timestamp: new Date().toISOString(),
       adminUser: decoded.name || decoded.email,
-      fileName: file.name,
+      fileName: filename,
       recordsProcessed: processedResults.length,
       updatedCount,
       addedCount,
@@ -302,7 +297,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'kaashirath-secret-key') as any
+    const decoded = jwt.verify(token, requireJwtSecret()) as any
     if (decoded.role !== 'admin') {
       return NextResponse.json({ error: 'Admin access required' }, { status: 403 })
     }

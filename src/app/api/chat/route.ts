@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import jwt from 'jsonwebtoken'
 import { ProductSearchHelper, CustomerRequestTracker, AnalyticsHelper } from '@/lib/chatHelpers'
+import { requireJwtSecret } from '@/lib/authSecret'
 
 // AI Chat Agent Types
 export interface ChatMessage {
@@ -331,7 +332,7 @@ export async function POST(request: NextRequest) {
     
     if (authToken) {
       try {
-        const decoded = jwt.verify(authToken, process.env.JWT_SECRET || 'kaashirath-secret-key') as any
+        const decoded = jwt.verify(authToken, requireJwtSecret()) as any
         if (decoded.role === 'admin') {
           actualUserType = 'admin'
         }

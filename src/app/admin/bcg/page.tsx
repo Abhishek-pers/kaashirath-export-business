@@ -120,6 +120,7 @@ export default function BCGMatrixPage() {
   const applyStrategy = async (strategyType: string) => {
     if (!selectedProduct) return
     setApplying(true)
+    setSuccessMsg('')
     try {
       const res = await fetch('/api/admin/bcg', {
         method: 'POST',
@@ -132,16 +133,27 @@ export default function BCGMatrixPage() {
           description: strategyDescription || STRATEGY_ACTIONS[strategyType]?.description || '',
         }),
       })
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({}))
+        setSuccessMsg(`❌ Failed: ${errorData.error || `Server returned ${res.status}`}`)
+        setTimeout(() => setSuccessMsg(''), 5000)
+        return
+      }
       const data = await res.json()
       if (data.success) {
         setSuccessMsg(`✅ ${STRATEGY_ACTIONS[strategyType]?.label} applied to ${selectedProduct.label}!`)
         setTimeout(() => setSuccessMsg(''), 4000)
-        fetchData()
+        await fetchData()
         setShowStrategyPanel(false)
         setStrategyDescription('')
+      } else {
+        setSuccessMsg(`❌ Failed: ${data.error || 'Unknown error'}`)
+        setTimeout(() => setSuccessMsg(''), 5000)
       }
     } catch (e) {
       console.error('Failed to apply strategy', e)
+      setSuccessMsg('❌ Network error — make sure the server is running and try again.')
+      setTimeout(() => setSuccessMsg(''), 5000)
     } finally {
       setApplying(false)
     }

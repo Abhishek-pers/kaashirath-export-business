@@ -93,3 +93,13 @@ out/
 # logs/
 
 /src/generated/prisma
+
+# Local SQLite database - contains real customer leads, must never be committed
+prisma/*.db
+prisma/*.db-journal
+*.sqlite
+*.sqlite3
+
+# Audit/quarantine artifacts
+.quarantine/
+*.bak

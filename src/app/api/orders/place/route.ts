@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import jwt from 'jsonwebtoken'
 import nodemailer from 'nodemailer'
+import { requireJwtSecret } from '@/lib/authSecret'
+import { recordBusinessEvent } from '@/lib/businessEvents'
 
 export async function POST(request: NextRequest) {
   try {
@@ -10,7 +12,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Please login to place orders' }, { status: 401 })
     }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'kaashirath-secret-key') as any
+    const decoded = jwt.verify(token, requireJwtSecret()) as any
 
     const orderData = await request.json()
     const {
@@ -65,8 +67,33 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    // Persist the order before any email is attempted. The route previously built
+    // this object, sent email, and returned the orderId to the customer without ever
+    // storing it - and because the email step could throw, a customer could receive a
+    // 500 for an order the business had no trace of.
+    try {
+      await recordBusinessEvent({
+        action: 'ORDER_PLACED',
+        entityType: 'order',
+        entityId: orderId,
+        payload: order,
+        metadata: {
+          clientId: decoded.userId,
+          total,
+          paymentMethod,
+          status: 'pending_review',
+        },
+      })
+    } catch (dbError) {
+      console.error('Order persistence failed:', dbError)
+      return NextResponse.json(
+        { error: 'We could not record your order. Please try again or contact us directly.' },
+        { status: 503 }
+      )
+    }
+
     // Create email transporter
-    const transporter = nodemailer.createTransporter({
+    const transporter = nodemailer.createTransport({
       service: 'gmail',
       auth: {
         user: process.env.SMTP_USER || 'kaashirathenterprises@gmail.com',

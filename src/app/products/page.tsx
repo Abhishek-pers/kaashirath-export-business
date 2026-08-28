@@ -1,8 +1,8 @@
 'use client'
 
-import { useState, useCallback, useMemo } from 'react'
+import { useState, useEffect, useCallback, useMemo } from 'react'
 import Link from 'next/link'
-import { ArrowRight, Eye, Package, ShoppingCart, Search, Plus, Minus } from 'lucide-react'
+import { ArrowRight, Eye, Package, ShoppingCart, Search, Plus, Minus, Tag } from 'lucide-react'
 import { useCart, cartHelpers, CartItem } from '../../contexts/CartContext'
 import DynamicProducts from '../../components/products/DynamicProducts'
 import ApprovedProductCards from '../../components/products/ApprovedProductCards'
@@ -10,11 +10,55 @@ import PromotionsBanner from '../../components/products/PromotionsBanner'
 import SecurityMonitor from '../../components/security/SecurityMonitor'
 import { sanitizeSearchTerm, detectThreats } from '../../lib/security'
 
+interface ActivePromotion {
+  id: string
+  category: string
+  discountPercent: number
+  label: string
+  description: string
+  badge: string
+  badgeColor: string
+}
+
 export default function ProductsPage() {
   const { dispatch } = useCart()
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [quantities, setQuantities] = useState<{ [key: string]: number }>({})
+  const [promotions, setPromotions] = useState<ActivePromotion[]>([])
+
+  // Fetch active promotions from BCG strategy engine
+  useEffect(() => {
+    async function fetchPromotions() {
+      try {
+        const res = await fetch('/api/promotions')
+        const data = await res.json()
+        if (data.success && data.promotions?.length > 0) {
+          setPromotions(data.promotions)
+        }
+      } catch {}
+    }
+    fetchPromotions()
+  }, [])
+
+  // Helper: get promotion for a category
+  const getPromotion = useCallback((category: string): ActivePromotion | undefined => {
+    return promotions.find(p => p.category.toLowerCase() === category.toLowerCase())
+  }, [promotions])
+
+  // Helper: compute discounted price
+  const getDiscountedPrice = useCallback((price: number, category: string): { original: number; discounted: number; hasDiscount: boolean; percent: number } => {
+    const promo = getPromotion(category)
+    if (promo) {
+      return {
+        original: price,
+        discounted: Math.round(price * (1 - promo.discountPercent / 100)),
+        hasDiscount: true,
+        percent: promo.discountPercent,
+      }
+    }
+    return { original: price, discounted: price, hasDiscount: false, percent: 0 }
+  }, [getPromotion])
 
   // Secure search handler with input validation
   const handleSearchChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
@@ -265,11 +309,12 @@ export default function ProductsPage() {
 
   const handleAddToCart = (product: typeof featuredProducts[0]) => {
     const quantity = quantities[product.id] || product.minOrderQty
+    const pricing = getDiscountedPrice(product.price, product.category)
     const cartItem: CartItem = {
       id: `featured-${product.id}`,
       name: product.name,
       category: product.category,
-      price: product.price,
+      price: pricing.discounted,
       unit: product.unit,
       quantity,
       minOrderQty: product.minOrderQty
@@ -403,10 +448,16 @@ export default function ProductsPage() {
                     </div>
                   </div>
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-all duration-300"></div>
-                  <div className="absolute top-4 right-4">
+                  <div className="absolute top-4 right-4 flex flex-col items-end gap-2">
                     <span className="bg-heritage-gold text-white text-sm font-semibold px-3 py-1 rounded-full">
                       {category.productCount}
                     </span>
+                    {getPromotion(category.id) && (
+                      <span className="bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full animate-pulse flex items-center gap-1">
+                        <Tag className="w-3 h-3" />
+                        {getPromotion(category.id)!.discountPercent}% OFF
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -483,10 +534,15 @@ export default function ProductsPage() {
                         </div>
                       </div>
                       
-                      <div className="absolute top-3 left-3">
+                      <div className="absolute top-3 left-3 flex items-center gap-1.5">
                         <span className="bg-heritage-gold text-white text-xs font-semibold px-2 py-1 rounded-full">
                           {product.category}
                         </span>
+                        {getDiscountedPrice(product.price, product.category).hasDiscount && (
+                          <span className="bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded-full animate-pulse">
+                            {getDiscountedPrice(product.price, product.category).percent}% OFF
+                          </span>
+                        )}
                       </div>
                     </div>
 
@@ -495,11 +551,27 @@ export default function ProductsPage() {
                       <p className="text-gray-600 text-xs mb-3 line-clamp-2">{product.description}</p>
                       
                       <div className="space-y-2 mb-4">
-                        <div className="flex justify-between items-center">
-                          <span className="font-bold text-heritage-burgundy text-lg">
-                            ₹{product.price.toLocaleString()} / {product.unit}
-                          </span>
-                        </div>
+                        {(() => {
+                          const pricing = getDiscountedPrice(product.price, product.category)
+                          return (
+                            <div className="flex justify-between items-center">
+                              {pricing.hasDiscount ? (
+                                <div>
+                                  <span className="font-bold text-heritage-burgundy text-lg">
+                                    ₹{pricing.discounted.toLocaleString()} / {product.unit}
+                                  </span>
+                                  <span className="text-xs text-gray-400 line-through ml-1.5">
+                                    ₹{pricing.original.toLocaleString()}
+                                  </span>
+                                </div>
+                              ) : (
+                                <span className="font-bold text-heritage-burgundy text-lg">
+                                  ₹{product.price.toLocaleString()} / {product.unit}
+                                </span>
+                              )}
+                            </div>
+                          )
+                        })()}
                         <div className="flex justify-between items-center text-xs text-gray-500">
                           <span>MOQ: {product.moq}</span>
                           <span>Min: {product.minOrderQty} {product.unit}</span>
@@ -535,7 +607,7 @@ export default function ProductsPage() {
                           className="w-full bg-heritage-burgundy hover:bg-heritage-brown text-white font-bold py-2 px-3 rounded-lg transition-colors text-xs flex items-center justify-center space-x-1"
                         >
                           <ShoppingCart className="w-3 h-3" />
-                          <span>Add ₹{(product.price * currentQuantity).toLocaleString()}</span>
+                          <span>Add ₹{(getDiscountedPrice(product.price, product.category).discounted * currentQuantity).toLocaleString()}</span>
                         </button>
                         <button className="w-full border border-gray-300 hover:border-heritage-burgundy text-gray-700 hover:text-heritage-burgundy font-medium py-2 px-3 rounded-lg transition-colors text-xs flex items-center justify-center space-x-1">
                           <Eye className="w-3 h-3" />

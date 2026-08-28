@@ -28,7 +28,16 @@ export async function POST(request: NextRequest) {
 
     // Create campaign record
     const campaignId = `campaign_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
-    const campaign = {
+    const campaign: {
+      id: string
+      customerId: unknown
+      method: unknown
+      customerData: unknown
+      createdAt: string
+      status: string
+      adminId: unknown
+      completedAt?: string
+    } = {
       id: campaignId,
       customerId,
       method,
@@ -66,7 +75,7 @@ export async function POST(request: NextRequest) {
 async function sendTargetedEmail(customerData: any, campaignId: string) {
   try {
     // Configure email transporter
-    const transporter = nodemailer.createTransporter({
+    const transporter = nodemailer.createTransport({
       service: 'gmail',
       auth: {
         user: process.env.EMAIL_USER || 'kaashirathenterprises@gmail.com',
@@ -302,7 +311,7 @@ function generateCallNotes(customerData: any) {
 
 async function notifySalesTeam(callTask: any) {
   try {
-    const transporter = nodemailer.createTransporter({
+    const transporter = nodemailer.createTransport({
       service: 'gmail',
       auth: {
         user: process.env.EMAIL_USER || 'kaashirathenterprises@gmail.com',

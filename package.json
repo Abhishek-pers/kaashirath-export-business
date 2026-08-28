@@ -51,6 +51,7 @@
     "framer-motion": "^10.12.18",
     "helmet": "^8.1.0",
     "isomorphic-dompurify": "^2.26.0",
+    "jose": "^6.2.9",
     "jsonwebtoken": "^9.0.2",
     "lucide-react": "^0.263.1",
     "multer": "^2.0.2",

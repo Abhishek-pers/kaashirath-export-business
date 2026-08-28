@@ -48,16 +48,21 @@ export function generateProformaInvoice(data: InvoiceGenerationData): ProformaIn
   // Calculate subtotal
   const subtotal = items.reduce((sum, item) => sum + item.totalPrice, 0)
 
-  // Calculate export charges
+  // Calculate export charges.
+  // The arguments were previously passed in the wrong order entirely - subtotal was
+  // supplied where the product array belongs and the product array where the shipping
+  // mode belongs - so every computed charge was garbage.
   const exportChargesResult = calculateExportCharges(
-    subtotal,
-    clientOrder.deliveryLocation.country,
-    'Sea', // Default shipping mode
-    clientOrder.paymentTerms.method,
     selectedProducts.map(item => ({
       hsnCode: item.product.hsnCode,
-      value: item.quantity * item.unitPrice
-    }))
+      quantity: item.quantity,
+      unitPrice: item.unitPrice,
+      weight: (item.product as { weight?: number }).weight ?? 1
+    })),
+    clientOrder.deliveryLocation.country,
+    'FOB',
+    clientOrder.paymentTerms.method as 'LC' | 'TT' | 'ADVANCE',
+    'sea'
   )
 
   // Map export charges to ProformaInvoice format

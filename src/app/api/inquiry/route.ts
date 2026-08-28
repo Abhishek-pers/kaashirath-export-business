@@ -1,100 +1,63 @@
 import { NextRequest, NextResponse } from 'next/server'
-import nodemailer from 'nodemailer'
+import { captureLead, leadSchema } from '@/lib/leadCapture'
+import { notifyNewLead } from '@/lib/notify'
+import { getClientIp } from '@/lib/requestContext'
 
-// Create a transporter for sending emails
-const transporter = nodemailer.createTransport({
-  service: 'gmail',
-  auth: {
-    user: process.env.EMAIL_USER || 'kaashirathenterprises@gmail.com',
-    pass: process.env.EMAIL_PASS || 'your-app-password', // Use App Password for Gmail
-  },
-})
-
+/**
+ * Customer enquiry intake.
+ *
+ * Order of operations is deliberate: validate -> persist -> notify. The enquiry is
+ * committed to the database before any email is attempted, so an SMTP outage can
+ * never lose a lead. Email failures are logged, not surfaced as request failures.
+ */
 export async function POST(request: NextRequest) {
+  let body: unknown
   try {
-    const body = await request.json()
-    const { name, email, phone, company, message, productCategory, urgency } = body
+    body = await request.json()
+  } catch {
+    return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 })
+  }
 
-    // Validate required fields
-    if (!name || !email || !message) {
-      return NextResponse.json(
-        { error: 'Name, email, and message are required' },
-        { status: 400 }
-      )
-    }
-
-    // Generate inquiry ID
-    const inquiryId = `INQ-${Date.now()}-${Math.random().toString(36).substr(2, 6).toUpperCase()}`
-
-    // Email to business
-    const businessEmailContent = `
-    New Inquiry Received - ${inquiryId}
-    
-    Customer Details:
-    ==================
-    Name: ${name}
-    Email: ${email}
-    Phone: ${phone || 'Not provided'}
-    Company: ${company || 'Not provided'}
-    Product Category: ${productCategory || 'General Inquiry'}
-    Urgency: ${urgency || 'Normal'}
-    
-    Message:
-    ==================
-    ${message}
-    
-    Please follow up within 24 hours.
-    
-    Best regards,
-    Kaashirath Enterprises Website
-    `
-
-    // Email to customer
-    const customerEmailContent = `
-    Dear ${name},
-    
-    Thank you for your inquiry with Kaashirath Enterprises.
-    
-    Your inquiry reference ID is: ${inquiryId}
-    
-    We have received your message and our sales team will contact you within 24 hours.
-    
-    For immediate assistance, please contact:
-    Phone: +91-9811130661
-    Email: kaashirathenterprises@gmail.com
-    
-    Best regards,
-    Kaashirath Enterprises
-    "From Fabric to Flavour to Freshness — We Ship Excellence."
-    `
-
-    // Send email to business
-    await transporter.sendMail({
-      from: process.env.EMAIL_USER || 'kaashirathenterprises@gmail.com',
-      to: 'kaashirathenterprises@gmail.com',
-      subject: `New Inquiry - ${inquiryId} - ${productCategory || 'General'}`,
-      text: businessEmailContent,
-    })
-
-    // Send confirmation email to customer
-    await transporter.sendMail({
-      from: process.env.EMAIL_USER || 'kaashirathenterprises@gmail.com',
-      to: email,
-      subject: 'Inquiry Received - Kaashirath Enterprises',
-      text: customerEmailContent,
-    })
-
-    return NextResponse.json({
-      success: true,
-      inquiryId,
-      message: 'Inquiry submitted successfully',
-    })
-
-  } catch (error) {
-    console.error('Error processing inquiry:', error)
+  const parsed = leadSchema.safeParse(body)
+  if (!parsed.success) {
     return NextResponse.json(
-      { error: 'Failed to process inquiry. Please try again later.' },
-      { status: 500 }
+      {
+        error: 'Validation failed',
+        details: parsed.error.issues.map((i) => `${i.path.join('.') || 'body'}: ${i.message}`),
+      },
+      { status: 400 }
     )
   }
+
+  let result
+  try {
+    result = await captureLead(parsed.data, {
+      clientIp: getClientIp(request),
+      userAgent: request.headers.get('user-agent') ?? undefined,
+    })
+  } catch (err) {
+    // The lead is NOT saved. Do not pretend otherwise - tell the customer to retry
+    // and give them a direct channel so the enquiry is not silently dropped.
+    console.error('[inquiry] failed to persist lead:', err)
+    return NextResponse.json(
+      {
+        error:
+          'We could not record your enquiry right now. Please try again shortly, or email us directly at kaashirathenterprises@gmail.com.',
+      },
+      { status: 503 }
+    )
+  }
+
+  // Best-effort; notifyNewLead never throws.
+  await notifyNewLead(parsed.data, result)
+
+  return NextResponse.json({
+    success: true,
+    inquiryId: result.inquiryId,
+    message: 'Enquiry received. Our sales team will contact you shortly.',
+  })
+}
+
+export async function GET() {
+  return NextResponse.json({ status: 'ok', endpoint: 'inquiry' })
 }

@@ -300,7 +300,20 @@ export default function AnalyticsPage() {
             <div className="bg-white rounded-lg shadow-luxury p-6 border border-heritage-burgundy/10 mb-8">
               <h2 className="text-2xl font-bold text-heritage-burgundy mb-6">Global Customer Distribution</h2>
               <div className="h-96">
-                <CustomerMap customers={analyticsData.customers} />
+                {/* CustomerProfile carries a nested `location`; CustomerMap expects a
+                    flat marker shape, so the projection happens here. Profiles without
+                    geolocation cannot be plotted and are dropped. */}
+                <CustomerMap
+                  customers={analyticsData.customers
+                    .filter((c) => c.location)
+                    .map((c) => ({
+                      name: c.location!.city || c.location!.country || 'Unknown',
+                      location: [c.location!.city, c.location!.country].filter(Boolean).join(', '),
+                      lat: c.location!.lat,
+                      lng: c.location!.lng,
+                      value: c.cartActions || c.pageViews || 0,
+                    }))}
+                />
               </div>
             </div>
 

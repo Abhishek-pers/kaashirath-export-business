@@ -15716,5 +15716,967 @@
       "userRole": "admin",
       "timestamp": "2025-08-25T14:13:58.864Z"
     }
+  },
+  {
+    "id": "event_1775217422116_xvytwodo7",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775217409904_o5rvhiw8q",
+    "event": "page_view",
+    "page": "/",
+    "data": {},
+    "timestamp": "2026-04-03T11:56:49.904Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "referrer": "http://localhost:3000/",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-03T11:57:02.116Z"
+    }
+  },
+  {
+    "id": "event_1775217586723_8fx7km7x0",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775217409904_o5rvhiw8q",
+    "event": "page_view",
+    "page": "/test-credentials",
+    "data": {},
+    "timestamp": "2026-04-03T11:59:46.036Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "referrer": "http://localhost:3000/test-credentials",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-03T11:59:46.723Z"
+    }
+  },
+  {
+    "id": "event_1775217623936_mai7tvhhy",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775217409904_o5rvhiw8q",
+    "event": "page_view",
+    "page": "/suppliers/auth",
+    "data": {},
+    "timestamp": "2026-04-03T12:00:23.306Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "referrer": "http://localhost:3000/suppliers/auth",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-03T12:00:23.936Z"
+    }
+  },
+  {
+    "id": "event_1775217635347_2aedl7ijl",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775217409904_o5rvhiw8q",
+    "event": "page_view",
+    "page": "/test-credentials",
+    "data": {},
+    "timestamp": "2026-04-03T12:00:33.804Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "referrer": "http://localhost:3000/test-credentials",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-03T12:00:35.347Z"
+    }
+  },
+  {
+    "id": "event_1775217639605_pki11i4y5",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775217409904_o5rvhiw8q",
+    "event": "page_view",
+    "page": "/suppliers/auth",
+    "data": {},
+    "timestamp": "2026-04-03T12:00:38.956Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "referrer": "http://localhost:3000/suppliers/auth",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-03T12:00:39.605Z"
+    }
+  },
+  {
+    "id": "event_1775217644410_wkjlj5aaa",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775217409904_o5rvhiw8q",
+    "event": "page_view",
+    "page": "/",
+    "data": {},
+    "timestamp": "2026-04-03T12:00:44.013Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "referrer": "http://localhost:3000/",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-03T12:00:44.410Z"
+    }
+  },
+  {
+    "id": "event_1775217653898_ml86kf4ce",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775217409904_o5rvhiw8q",
+    "event": "page_view",
+    "page": "/government-subsidy",
+    "data": {},
+    "timestamp": "2026-04-03T12:00:53.619Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "referrer": "http://localhost:3000/government-subsidy",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-03T12:00:53.898Z"
+    }
+  },
+  {
+    "id": "event_1775218220455_miu6k1n94",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775217409904_o5rvhiw8q",
+    "event": "page_view",
+    "page": "/",
+    "data": {},
+    "timestamp": "2026-04-03T12:10:12.111Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "referrer": "http://localhost:3000/",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-03T12:10:20.463Z"
+    }
+  },
+  {
+    "id": "event_1775223318053_p800ilrhn",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775217409904_o5rvhiw8q",
+    "event": "page_view",
+    "page": "/admin/bcg",
+    "data": {},
+    "timestamp": "2026-04-03T13:34:44.031Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": "http://localhost:3000/admin/bcg",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-03T13:35:18.053Z"
+    }
+  },
+  {
+    "id": "event_1775224024109_jjvnxa7ux",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775224007115_yxl22bndm",
+    "event": "page_view",
+    "page": "/admin/bcg",
+    "data": {},
+    "timestamp": "2026-04-03T13:46:47.115Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "referrer": "http://localhost:3000/admin/bcg",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-03T13:47:04.109Z"
+    }
+  },
+  {
+    "id": "event_1775224073924_xqxas7wu1",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775224007115_yxl22bndm",
+    "event": "page_view",
+    "page": "/products/vegetables",
+    "data": {},
+    "timestamp": "2026-04-03T13:47:53.290Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "referrer": "http://localhost:3000/products/vegetables",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-03T13:47:53.924Z"
+    }
+  },
+  {
+    "id": "event_1775224226546_98qc4mzhm",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775224007115_yxl22bndm",
+    "event": "page_view",
+    "page": "/products/vegetables",
+    "data": {},
+    "timestamp": "2026-04-03T13:50:23.946Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "referrer": "http://localhost:3000/products/vegetables",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-03T13:50:26.546Z"
+    }
+  },
+  {
+    "id": "event_1775224226592_6xr64bh5n",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775224007115_yxl22bndm",
+    "event": "page_view",
+    "page": "/admin/bcg",
+    "data": {},
+    "timestamp": "2026-04-03T13:50:24.088Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "referrer": "http://localhost:3000/admin/bcg",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-03T13:50:26.592Z"
+    }
+  },
+  {
+    "id": "event_1775224726248_1gncsptms",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775224007115_yxl22bndm",
+    "event": "page_view",
+    "page": "/products",
+    "data": {},
+    "timestamp": "2026-04-03T13:58:37.827Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "referrer": "http://localhost:3001/products",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-03T13:58:46.248Z"
+    }
+  },
+  {
+    "id": "event_1775224750864_17yezui6m",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775224007115_yxl22bndm",
+    "event": "page_view",
+    "page": "/admin/bcg",
+    "data": {},
+    "timestamp": "2026-04-03T13:59:05.147Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "referrer": "http://localhost:3001/admin/bcg",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-03T13:59:10.864Z"
+    }
+  },
+  {
+    "id": "event_1775224834351_ibro4rqgq",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775224007115_yxl22bndm",
+    "event": "page_view",
+    "page": "/products/vegetables",
+    "data": {},
+    "timestamp": "2026-04-03T14:00:33.926Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "referrer": "http://localhost:3001/products/vegetables",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-03T14:00:34.351Z"
+    }
+  },
+  {
+    "id": "event_1775224912519_xk5925ktx",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775224007115_yxl22bndm",
+    "event": "page_view",
+    "page": "/",
+    "data": {},
+    "timestamp": "2026-04-03T14:01:48.672Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "referrer": "http://localhost:3001/",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-03T14:01:52.519Z"
+    }
+  },
+  {
+    "id": "event_1775224934631_h8c8ulked",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775224007115_yxl22bndm",
+    "event": "page_view",
+    "page": "/government-subsidy",
+    "data": {},
+    "timestamp": "2026-04-03T14:02:14.252Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United Kingdom",
+      "city": "London",
+      "lat": 51.5074,
+      "lng": -0.1278
+    },
+    "referrer": "http://localhost:3001/government-subsidy",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-03T14:02:14.632Z"
+    }
+  },
+  {
+    "id": "event_1775385224454_6578fl513",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775217409904_o5rvhiw8q",
+    "event": "page_view",
+    "page": "/",
+    "data": {},
+    "timestamp": "2026-04-05T10:33:38.650Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "referrer": "http://localhost:3000/",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-05T10:33:44.454Z"
+    }
+  },
+  {
+    "id": "event_1775628030897_adpvyynv7",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775224007115_yxl22bndm",
+    "event": "page_view",
+    "page": "/login",
+    "data": {},
+    "timestamp": "2026-04-08T06:00:28.354Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "referrer": "http://localhost:3000/login",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-08T06:00:30.897Z"
+    }
+  },
+  {
+    "id": "event_1775628040689_3i9cissqr",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775224007115_yxl22bndm",
+    "event": "page_view",
+    "page": "/products/spices",
+    "data": {},
+    "timestamp": "2026-04-08T06:00:40.540Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "referrer": "http://localhost:3000/products/spices",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-08T06:00:40.689Z"
+    }
+  },
+  {
+    "id": "event_1775628047928_ax6ry1guy",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775224007115_yxl22bndm",
+    "event": "add_to_cart",
+    "page": "/products/spices",
+    "data": {
+      "productId": "excel-spice_001",
+      "product": "Premium Turmeric Powder",
+      "category": "spices",
+      "price": 266,
+      "quantity": 100,
+      "productTotal": 26600,
+      "timestamp": "2026-04-08T06:00:47.784Z",
+      "cartAction": true,
+      "devicePixelRatio": 1,
+      "screenResolution": "1920x1080",
+      "viewportSize": "1874x922"
+    },
+    "timestamp": "2026-04-08T06:00:47.928Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "referrer": "http://localhost:3000/products/spices",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "productId": "excel-spice_001",
+      "product": "Premium Turmeric Powder",
+      "category": "spices",
+      "price": 266,
+      "quantity": 100,
+      "productTotal": 26600,
+      "timestamp": "2026-04-08T06:00:47.928Z",
+      "cartAction": true,
+      "devicePixelRatio": 1,
+      "screenResolution": "1920x1080",
+      "viewportSize": "1874x922"
+    }
+  },
+  {
+    "id": "event_1775628056450_bj9qbalqa",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775224007115_yxl22bndm",
+    "event": "page_view",
+    "page": "/products/vegetables",
+    "data": {},
+    "timestamp": "2026-04-08T06:00:56.261Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "referrer": "http://localhost:3000/products/vegetables",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-08T06:00:56.450Z"
+    }
+  },
+  {
+    "id": "event_1775628064926_uolq47i43",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775224007115_yxl22bndm",
+    "event": "page_view",
+    "page": "/products/textiles",
+    "data": {},
+    "timestamp": "2026-04-08T06:01:04.824Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "France",
+      "city": "Paris",
+      "lat": 48.8566,
+      "lng": 2.3522
+    },
+    "referrer": "http://localhost:3000/products/textiles",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-08T06:01:04.926Z"
+    }
+  },
+  {
+    "id": "event_1775628068048_wf3ay5kvj",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775224007115_yxl22bndm",
+    "event": "add_to_cart",
+    "page": "/products/textiles",
+    "data": {
+      "productId": "excel-textile_001",
+      "product": "Premium Cotton Sarees",
+      "category": "textiles",
+      "price": 2375,
+      "quantity": 50,
+      "productTotal": 118750,
+      "timestamp": "2026-04-08T06:01:07.951Z",
+      "cartAction": true,
+      "devicePixelRatio": 1,
+      "screenResolution": "1920x1080",
+      "viewportSize": "1874x922"
+    },
+    "timestamp": "2026-04-08T06:01:08.048Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "referrer": "http://localhost:3000/products/textiles",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "productId": "excel-textile_001",
+      "product": "Premium Cotton Sarees",
+      "category": "textiles",
+      "price": 2375,
+      "quantity": 50,
+      "productTotal": 118750,
+      "timestamp": "2026-04-08T06:01:08.048Z",
+      "cartAction": true,
+      "devicePixelRatio": 1,
+      "screenResolution": "1920x1080",
+      "viewportSize": "1874x922"
+    }
+  },
+  {
+    "id": "event_1775628073361_6iway30rk",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775224007115_yxl22bndm",
+    "event": "page_view",
+    "page": "/cart",
+    "data": {},
+    "timestamp": "2026-04-08T06:01:13.209Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Germany",
+      "city": "Berlin",
+      "lat": 52.52,
+      "lng": 13.405
+    },
+    "referrer": "http://localhost:3000/cart",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-08T06:01:13.361Z"
+    }
+  },
+  {
+    "id": "event_1775628081081_zg9r755c7",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775224007115_yxl22bndm",
+    "event": "page_view",
+    "page": "/contact",
+    "data": {},
+    "timestamp": "2026-04-08T06:01:20.957Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "India",
+      "city": "Mumbai",
+      "lat": 19.076,
+      "lng": 72.8777
+    },
+    "referrer": "http://localhost:3000/contact",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-08T06:01:21.081Z"
+    }
+  },
+  {
+    "id": "event_1775628148407_fjoophq8q",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775224007115_yxl22bndm",
+    "event": "page_view",
+    "page": "/login",
+    "data": {},
+    "timestamp": "2026-04-08T06:02:27.788Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "referrer": "http://localhost:3000/login",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-08T06:02:28.407Z"
+    }
+  },
+  {
+    "id": "event_1775628169132_zykhf4pox",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775628168011_d95bq3swo",
+    "event": "page_view",
+    "page": "/admin",
+    "data": {},
+    "timestamp": "2026-04-08T06:02:48.011Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.114.0 Chrome/142.0.7444.265 Electron/39.8.3 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Singapore",
+      "city": "Singapore",
+      "lat": 1.3521,
+      "lng": 103.8198
+    },
+    "referrer": "http://localhost:3000/admin",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-08T06:02:49.132Z"
+    }
+  },
+  {
+    "id": "event_1775628187578_gvf7kd9x9",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775628168011_d95bq3swo",
+    "event": "page_view",
+    "page": "/admin/quotes",
+    "data": {},
+    "timestamp": "2026-04-08T06:03:07.519Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.114.0 Chrome/142.0.7444.265 Electron/39.8.3 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Japan",
+      "city": "Tokyo",
+      "lat": 35.6762,
+      "lng": 139.6503
+    },
+    "referrer": "http://localhost:3000/admin/quotes",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-08T06:03:07.578Z"
+    }
+  },
+  {
+    "id": "event_1775628250080_jc8mqecxa",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775628168011_d95bq3swo",
+    "event": "page_view",
+    "page": "/admin",
+    "data": {},
+    "timestamp": "2026-04-08T06:04:10.015Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.114.0 Chrome/142.0.7444.265 Electron/39.8.3 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Brazil",
+      "city": "São Paulo",
+      "lat": -23.5505,
+      "lng": -46.6333
+    },
+    "referrer": "http://localhost:3000/admin",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-08T06:04:10.080Z"
+    }
+  },
+  {
+    "id": "event_1775628253464_qr4ndtjlm",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775628168011_d95bq3swo",
+    "event": "page_view",
+    "page": "/admin/orders",
+    "data": {},
+    "timestamp": "2026-04-08T06:04:13.374Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.114.0 Chrome/142.0.7444.265 Electron/39.8.3 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Australia",
+      "city": "Sydney",
+      "lat": -33.8688,
+      "lng": 151.2093
+    },
+    "referrer": "http://localhost:3000/admin/orders",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-08T06:04:13.464Z"
+    }
+  },
+  {
+    "id": "event_1775628263540_zm6s6miay",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775628168011_d95bq3swo",
+    "event": "page_view",
+    "page": "/admin",
+    "data": {},
+    "timestamp": "2026-04-08T06:04:23.491Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.114.0 Chrome/142.0.7444.265 Electron/39.8.3 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "Canada",
+      "city": "Toronto",
+      "lat": 43.6532,
+      "lng": -79.3832
+    },
+    "referrer": "http://localhost:3000/admin",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-08T06:04:23.540Z"
+    }
+  },
+  {
+    "id": "event_1775628271900_67jzvzl4x",
+    "userId": null,
+    "userRole": null,
+    "sessionId": "session_1775628168011_d95bq3swo",
+    "event": "page_view",
+    "page": "/admin/bcg",
+    "data": {},
+    "timestamp": "2026-04-08T06:04:30.749Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.114.0 Chrome/142.0.7444.265 Electron/39.8.3 Safari/537.36",
+    "ipAddress": "::1",
+    "location": {
+      "country": "United States",
+      "city": "New York",
+      "lat": 40.7128,
+      "lng": -74.006
+    },
+    "referrer": "http://localhost:3000/admin/bcg",
+    "device": {
+      "type": "desktop",
+      "browser": "Chrome",
+      "os": "Windows"
+    },
+    "metadata": {
+      "timestamp": "2026-04-08T06:04:31.900Z"
+    }
   }
 ]

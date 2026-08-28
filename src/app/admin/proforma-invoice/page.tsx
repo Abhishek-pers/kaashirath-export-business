@@ -10,6 +10,11 @@ import { generateProformaInvoice, formatProformaInvoiceForPrint } from '@/lib/pr
 import { ProformaInvoice, ClientOrder, SupplierProduct } from '@/types/supplier'
 
 export default function ProformaInvoiceGenerator() {
+  // SupplierProduct stores supplier cost only. The quoted price is derived from it,
+  // so the margin lives here as a single named value rather than being baked into
+  // sample data. The admin can still override the price per line.
+  const DEFAULT_EXPORT_MARGIN = 0.25
+
   const [activeTab, setActiveTab] = useState('create')
   const [invoices, setInvoices] = useState<ProformaInvoice[]>([])
   const [selectedInvoice, setSelectedInvoice] = useState<ProformaInvoice | null>(null)
@@ -46,26 +51,19 @@ export default function ProformaInvoiceGenerator() {
     {
       id: 'PROD1',
       supplierId: 'SUP001',
-      supplierCompany: 'Gujarat Textiles',
       name: 'Cotton Fabric',
       category: 'Textiles',
       hsnCode: '521142',
       basePrice: 450,
-      sellingPrice: 562,
-      margin: 25,
+      currency: 'INR',
       unit: 'meter',
       moq: 100,
       availability: 5000,
       leadTime: '7-10 days',
-      location: { city: 'Ahmedabad', state: 'Gujarat', country: 'India' },
+      location: { city: 'Ahmedabad', state: 'Gujarat', pincode: '380001' },
       qualityCertifications: ['OEKO-TEX', 'GOTS'],
-      rating: 4.8,
-      isVerified: true,
       isActive: true,
-      isApproved: true,
       images: [],
-      tags: [],
-      reviewCount: 0,
       specifications: 'Premium 100% cotton fabric, 60s count',
       description: 'High quality cotton fabric suitable for garments',
       createdAt: new Date().toISOString(),
@@ -74,26 +72,19 @@ export default function ProformaInvoiceGenerator() {
     {
       id: 'PROD2',
       supplierId: 'SUP002',
-      supplierCompany: 'Kerala Spices Co',
       name: 'Turmeric Powder',
       category: 'Spices',
       hsnCode: '091030',
       basePrice: 280,
-      sellingPrice: 350,
-      margin: 25,
+      currency: 'INR',
       unit: 'kg',
       moq: 50,
       availability: 1000,
       leadTime: '3-5 days',
-      location: { city: 'Kochi', state: 'Kerala', country: 'India' },
+      location: { city: 'Kochi', state: 'Kerala', pincode: '682001' },
       qualityCertifications: ['FSSAI', 'Organic'],
-      rating: 4.9,
-      isVerified: true,
       isActive: true,
-      isApproved: true,
       images: [],
-      tags: [],
-      reviewCount: 0,
       specifications: 'Pure turmeric powder, Curcumin 3.5%',
       description: 'Premium quality turmeric powder',
       createdAt: new Date().toISOString(),
@@ -138,7 +129,7 @@ export default function ProformaInvoiceGenerator() {
       updateProduct(index, 'productName', product.name)
       updateProduct(index, 'hsnCode', product.hsnCode)
       updateProduct(index, 'unit', product.unit)
-      updateProduct(index, 'unitPrice', product.sellingPrice)
+      updateProduct(index, 'unitPrice', Math.round(product.basePrice * (1 + DEFAULT_EXPORT_MARGIN)))
       updateProduct(index, 'specifications', product.specifications)
     }
   }
@@ -151,6 +142,7 @@ export default function ProformaInvoiceGenerator() {
       products: formData.products.map(p => ({
         productId: p.productId,
         productName: p.productName,
+        hsnCode: p.hsnCode,
         quantity: p.quantity,
         unit: p.unit,
         specifications: p.specifications
@@ -387,7 +379,7 @@ export default function ProformaInvoiceGenerator() {
                     <option value="">Choose a product</option>
                     {mockProducts.map(p => (
                       <option key={p.id} value={p.id}>
-                        {p.name} - {p.supplierCompany}
+                        {p.name} - {p.location.city}
                       </option>
                     ))}
                   </select>

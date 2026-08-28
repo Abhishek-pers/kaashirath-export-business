@@ -3,13 +3,31 @@ import crypto from 'crypto'
 
 const Razorpay = require('razorpay')
 
-const razorpay = new Razorpay({
-  key_id: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID!,
-  key_secret: process.env.RAZORPAY_KEY_SECRET!
-})
+// The client used to be constructed at module scope, which runs during `next build`
+// page-data collection. With no keys configured the Razorpay constructor throws and
+// takes the entire build down. Constructing it lazily keeps the build independent of
+// payment credentials and turns a missing key into a clean 503 at request time.
+function getRazorpayClient() {
+  const keyId = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID
+  const keySecret = process.env.RAZORPAY_KEY_SECRET
+
+  if (!keyId || !keySecret || keyId.startsWith('your_') || keySecret.startsWith('your_')) {
+    return null
+  }
+
+  return new Razorpay({ key_id: keyId, key_secret: keySecret })
+}
 
 export async function POST(request: NextRequest) {
   try {
+    const razorpay = getRazorpayClient()
+    if (!razorpay) {
+      return NextResponse.json(
+        { error: 'Online payment is not configured. Please contact us to complete your order.' },
+        { status: 503 }
+      )
+    }
+
     const { amount, currency, orderId, customerInfo } = await request.json()
 
     // Validate required fields

@@ -1,12 +1,32 @@
 import { NextRequest, NextResponse } from 'next/server'
 import Stripe from 'stripe'
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: '2024-06-20'
-})
+// Constructed lazily for the same reason as the Razorpay client: a module-scope
+// client is instantiated during `next build`, so an unset key would break the build
+// rather than the single route that needs it.
+function getStripeClient() {
+  const key = process.env.STRIPE_SECRET_KEY
+
+  if (!key || key.startsWith('your_')) {
+    return null
+  }
+
+  return new Stripe(key, {
+    // Pinned to the version the installed stripe SDK expects.
+    apiVersion: '2025-07-30.basil'
+  })
+}
 
 export async function POST(request: NextRequest) {
   try {
+    const stripe = getStripeClient()
+    if (!stripe) {
+      return NextResponse.json(
+        { error: 'Card payment is not configured. Please contact us to complete your order.' },
+        { status: 503 }
+      )
+    }
+
     const { amount, currency, orderId, paymentMethodId, customerInfo } = await request.json()
 
     // Validate required fields

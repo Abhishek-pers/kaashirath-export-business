@@ -89,7 +89,7 @@ export default function DashboardPage() {
         template.requiredColumns.concat(template.optionalColumns).join(','),
         template.sampleData.map((row: any) => 
           template.requiredColumns.concat(template.optionalColumns)
-            .map(col => row[col] || '')
+            .map((col: string) => row[col] || '')
             .join(',')
         ).join('\n')
       ].join('\n')

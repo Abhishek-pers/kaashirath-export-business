@@ -2,10 +2,10 @@ import { NextRequest, NextResponse } from 'next/server'
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { quoteId: string } }
+  { params }: { params: Promise<{ quoteId: string }> }
 ) {
   try {
-    const quoteId = params.quoteId
+    const quoteId = (await params).quoteId
 
     // In a real implementation, fetch quote details from database
     // Mock proforma generation
