@@ -33,10 +33,30 @@ async function main() {
   const provided = process.env.ADMIN_PASSWORD
   const password = provided || generatePassword()
 
-  if (provided && provided.length < 12) {
-    console.error('ADMIN_PASSWORD must be at least 12 characters. Aborting.')
-    process.exitCode = 1
-    return
+  if (provided) {
+    // Mirrors the rules the signup route applies, so the seeded administrator
+    // cannot be weaker than an ordinary self-registered account.
+    if (provided.length < 12) {
+      console.error('ADMIN_PASSWORD must be at least 12 characters. Aborting.')
+      process.exitCode = 1
+      return
+    }
+    const lowered = provided.toLowerCase()
+    const common = [
+      'password', '12345678', 'qwerty', 'letmein', 'welcome',
+      'admin123', 'client123', 'supplier123', 'iloveyou', 'changeme',
+    ]
+    if (common.some((c) => lowered.includes(c))) {
+      console.error('ADMIN_PASSWORD is too common. Choose something harder to guess. Aborting.')
+      process.exitCode = 1
+      return
+    }
+    const localPart = email.split('@')[0]
+    if (localPart && localPart.length >= 3 && lowered.includes(localPart.toLowerCase())) {
+      console.error('ADMIN_PASSWORD must not contain the email address. Aborting.')
+      process.exitCode = 1
+      return
+    }
   }
 
   const passwordHash = await bcrypt.hash(password, 12)

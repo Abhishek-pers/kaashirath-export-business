@@ -57,9 +57,36 @@ Kaashirath is a comprehensive export-import business website specializing in tex
    ```
    
 4. Configure your environment variables in `.env.local`:
+   - `DATABASE_URL` for the database
+   - `JWT_SECRET` — required, the app refuses to start without it
    - SMTP settings for contact form
+   - Google OAuth credentials (optional, enables "Continue with Google")
    - Google Analytics ID (optional)
    - Facebook Pixel ID (optional)
+
+5. Create the database schema:
+   ```bash
+   npx prisma migrate deploy
+   npx prisma generate
+   ```
+
+### Sign-in credentials
+
+This project ships with **no default accounts and no hardcoded passwords**.
+Publishing working credentials in a public repository would hand anyone who
+clones it full administrator access to a live deployment, so the first admin
+is created by you at install time:
+
+```bash
+# Choose your own strong password
+$env:ADMIN_EMAIL="you@example.com"; $env:ADMIN_PASSWORD="<a long unique password>"
+node scripts/seed-admin.js
+```
+
+The script hashes the password with bcrypt before storing it and will refuse
+weak or common passwords. Everyone else signs up through `/signup`, or with
+Google if OAuth is configured. Store the password in a password manager, not
+in the repository — `CREDENTIALS.local.md` is git-ignored for local notes.
 
 ### Development
 Run the development server:
