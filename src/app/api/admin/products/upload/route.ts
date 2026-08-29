@@ -4,6 +4,7 @@ import * as XLSX from 'xlsx'
 import { PrismaClient } from '@prisma/client'
 import { extractUpload, parseWorkbookRows, UploadRejected } from '@/lib/uploadGuard'
 import { requireJwtSecret } from '@/lib/authSecret'
+import { isAdminRole } from '@/lib/authEdge'
 
 const prisma = new PrismaClient()
 
@@ -16,7 +17,7 @@ export async function POST(request: NextRequest) {
     }
 
     const decoded = jwt.verify(token, requireJwtSecret()) as any
-    if (decoded.role !== 'admin') {
+    if (!isAdminRole(decoded.role)) {
       return NextResponse.json({ error: 'Admin access required' }, { status: 403 })
     }
 
@@ -298,7 +299,7 @@ export async function GET(request: NextRequest) {
     }
 
     const decoded = jwt.verify(token, requireJwtSecret()) as any
-    if (decoded.role !== 'admin') {
+    if (!isAdminRole(decoded.role)) {
       return NextResponse.json({ error: 'Admin access required' }, { status: 403 })
     }
 

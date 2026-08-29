@@ -51,8 +51,18 @@ export async function verifyAuthToken(token: string | undefined): Promise<AuthCl
   }
 }
 
-const ADMIN_ROLES = new Set(['admin', 'ADMIN', 'super_admin', 'SUPER_ADMIN'])
+const ADMIN_ROLES = new Set(['admin', 'super_admin'])
+
+/**
+ * Case-insensitive because roles reach this code from two sources that disagree
+ * on casing: the database enum is uppercase (ADMIN) while the supplier portal
+ * and older tokens use lowercase. Comparing against a single casing silently
+ * locked real admins out of every admin API.
+ */
+export function isAdminRole(role: unknown): boolean {
+  return typeof role === 'string' && ADMIN_ROLES.has(role.trim().toLowerCase())
+}
 
 export function isAdmin(claims: AuthClaims | null): boolean {
-  return !!claims && typeof claims.role === 'string' && ADMIN_ROLES.has(claims.role)
+  return !!claims && isAdminRole(claims.role)
 }

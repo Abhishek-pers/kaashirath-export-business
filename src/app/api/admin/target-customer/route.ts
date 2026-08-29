@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import jwt from 'jsonwebtoken'
 import nodemailer from 'nodemailer'
+import { requireJwtSecret } from '@/lib/authSecret'
+import { isAdminRole } from '@/lib/authEdge'
 
 // Mock database for tracking targeting campaigns
 const targetingCampaigns = new Map()
@@ -8,15 +10,15 @@ const targetingCampaigns = new Map()
 export async function POST(request: NextRequest) {
   try {
     // Verify admin authentication
-    const token = request.cookies.get('auth_token')?.value
+    const token = request.cookies.get('auth-token')?.value ?? request.cookies.get('auth_token')?.value
     
     if (!token) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'fallback_secret') as any
+    const decoded = jwt.verify(token, requireJwtSecret()) as any
     
-    if (decoded.role !== 'admin') {
+    if (!isAdminRole(decoded.role)) {
       return NextResponse.json({ error: 'Admin access required' }, { status: 403 })
     }
 
@@ -347,15 +349,15 @@ async function notifySalesTeam(callTask: any) {
 // GET endpoint to retrieve targeting campaigns
 export async function GET(request: NextRequest) {
   try {
-    const token = request.cookies.get('auth_token')?.value
+    const token = request.cookies.get('auth-token')?.value ?? request.cookies.get('auth_token')?.value
     
     if (!token) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'fallback_secret') as any
+    const decoded = jwt.verify(token, requireJwtSecret()) as any
     
-    if (decoded.role !== 'admin') {
+    if (!isAdminRole(decoded.role)) {
       return NextResponse.json({ error: 'Admin access required' }, { status: 403 })
     }
 

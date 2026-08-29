@@ -549,20 +549,6 @@ model Payment {
 // ANALYTICS & TRACKING
 // ============================================================================
 
-model AnalyticsEvent {
-  id          String   @id @default(cuid())
-  eventType   String   @map("event_type")
-  page        String?
-  userAgent   String?  @map("user_agent")
-  ipAddress   String?  @map("ip_address")
-  userId      String?  @map("user_id")
-  sessionId   String?  @map("session_id")
-  timestamp   DateTime @default(now())
-  metadata    String?  // JSON
-
-  @@map("analytics_events")
-}
-
 model SecurityLog {
   id          String   @id @default(cuid())
   eventType   String   @map("event_type")
@@ -653,4 +639,147 @@ model SystemSetting {
   updatedAt   DateTime @updatedAt @map("updated_at")
 
   @@map("system_settings")
+}
+
+// ============================================================================
+// VISITOR ANALYTICS
+//
+// Previously these lived in data/*.json on the local filesystem. That does not
+// survive a deploy on a serverless host, and it also meant visitor IP addresses
+// and geolocation were being committed to the repository. Storing them here
+// keeps the data durable and keeps personal data out of source control.
+//
+// JSON-shaped values are kept as serialised strings so the schema works
+// unchanged on both SQLite and PostgreSQL.
+// ============================================================================
+
+model AnalyticsEvent {
+  id         String   @id @default(cuid())
+  sessionId  String   @map("session_id")
+  userId     String?  @map("user_id")
+  userRole   String?  @map("user_role")
+  event      String
+  page       String
+  data       String?
+  timestamp  DateTime @default(now())
+  userAgent  String?  @map("user_agent")
+  ipAddress  String?  @map("ip_address")
+  country    String?
+  city       String?
+  lat        Float?
+  lng        Float?
+  referrer   String?
+  deviceType String?  @map("device_type")
+  browser    String?
+  os         String?
+  metadata   String?
+
+  @@index([timestamp])
+  @@index([sessionId])
+  @@index([event, timestamp])
+  @@map("analytics_events")
+}
+
+model VisitorSession {
+  sessionId       String   @id @map("session_id")
+  userId          String?  @map("user_id")
+  startTime       DateTime @map("start_time")
+  lastActivity    DateTime @map("last_activity")
+  pageViews       Int      @default(0) @map("page_views")
+  totalTimeOnSite Int      @default(0) @map("total_time_on_site")
+  ipAddress       String?  @map("ip_address")
+  country         String?
+  city            String?
+  lat             Float?
+  lng             Float?
+  deviceType      String?  @map("device_type")
+  browser         String?
+  os              String?
+  referrer        String?
+  cartItems       String?  @map("cart_items")
+  cartValue       Float    @default(0) @map("cart_value")
+  isConverted     Boolean  @default(false) @map("is_converted")
+  conversionValue Float    @default(0) @map("conversion_value")
+  engagementScore Int      @default(0) @map("engagement_score")
+  interests       String?
+  searchQueries   String?  @map("search_queries")
+  actions         String?
+
+  @@index([lastActivity])
+  @@index([isConverted])
+  @@map("visitor_sessions")
+}
+
+model VisitorProfile {
+  id                     String    @id
+  email                  String?
+  name                   String?
+  role                   String?
+  registrationDate       DateTime? @map("registration_date")
+  lastLogin              DateTime? @map("last_login")
+  totalSessions          Int       @default(0) @map("total_sessions")
+  totalPageViews         Int       @default(0) @map("total_page_views")
+  totalTimeOnSite        Int       @default(0) @map("total_time_on_site")
+  averageSessionDuration Float     @default(0) @map("average_session_duration")
+  totalCartValue         Float     @default(0) @map("total_cart_value")
+  totalOrders            Int       @default(0) @map("total_orders")
+  totalOrderValue        Float     @default(0) @map("total_order_value")
+  preferredProducts      String?   @map("preferred_products")
+  country                String?
+  city                   String?
+  lat                    Float?
+  lng                    Float?
+  engagementLevel        String    @default("low") @map("engagement_level")
+  isActive               Boolean   @default(true) @map("is_active")
+  tags                   String?
+  notes                  String?
+  lastActivity           DateTime  @map("last_activity")
+
+  @@index([engagementLevel])
+  @@map("visitor_profiles")
+}
+
+model CartEvent {
+  id              String   @id @default(cuid())
+  sessionId       String   @map("session_id")
+  userId          String?  @map("user_id")
+  timestamp       DateTime @default(now())
+  action          String
+  productId       String   @map("product_id")
+  productName     String   @map("product_name")
+  productCategory String?  @map("product_category")
+  quantity        Int      @default(0)
+  unitPrice       Float    @default(0) @map("unit_price")
+  totalValue      Float    @default(0) @map("total_value")
+  cartTotalValue  Float    @default(0) @map("cart_total_value")
+  cartItemCount   Int      @default(0) @map("cart_item_count")
+  country         String?
+  city            String?
+  lat             Float?
+  lng             Float?
+
+  @@index([timestamp])
+  @@index([productName])
+  @@map("cart_events")
+}
+
+model GeoVisit {
+  id                String   @id @default(cuid())
+  timestamp         DateTime @default(now())
+  ipAddress         String?  @map("ip_address")
+  country           String?
+  city              String?
+  lat               Float?
+  lng               Float?
+  sessionId         String   @map("session_id")
+  userId            String?  @map("user_id")
+  page              String
+  duration          Int      @default(0)
+  isNewVisitor      Boolean  @default(true) @map("is_new_visitor")
+  referrer          String?
+  businessPotential String   @default("low") @map("business_potential")
+
+  @@index([timestamp])
+  @@index([country, city])
+  @@map("geo_visits")
 }

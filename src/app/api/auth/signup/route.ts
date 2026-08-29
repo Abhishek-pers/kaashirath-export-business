@@ -56,7 +56,7 @@ export async function POST(request: NextRequest) {
       NextResponse.json(
         {
           success: true,
-          user: { id: user.id, email: user.email, name: user.name, role: user.role },
+          user: { id: user.id, email: user.email, name: user.name, role: toSessionUser(user).role },
         },
         { status: 201 }
       ),

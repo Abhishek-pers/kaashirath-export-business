@@ -26,7 +26,7 @@ export async function GET(request: NextRequest) {
       user: {
         id: user.id,
         email: user.email,
-        role: user.role,
+        role: user.role.toLowerCase(),
         name: user.name,
         image: user.image,
       },

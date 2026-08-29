@@ -97,13 +97,19 @@ export function clearSession(response: NextResponse): NextResponse {
   return response
 }
 
+/**
+ * Shapes a database user for the client session. The role is lower-cased
+ * because the Prisma enum is uppercase (ADMIN) while every UI comparison and
+ * the supplier portal use lowercase; normalising once here keeps a single
+ * casing on the wire instead of scattering toLowerCase() through components.
+ */
 export function toSessionUser(user: {
   id: string
   email: string
   role: string
   name: string
 }): SessionUser {
-  return { userId: user.id, email: user.email, role: user.role, name: user.name }
+  return { userId: user.id, email: user.email, role: user.role.toLowerCase(), name: user.name }
 }
 
 /**
