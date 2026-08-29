@@ -87,8 +87,7 @@ const Header = () => {
     },
     { name: 'Government Subsidy', href: '/government-subsidy' },
     { name: 'Contact Us', href: '/contact' },
-    { name: 'FAQ', href: '/faq' },
-    { name: 'Test Login', href: '/test-credentials', className: 'text-blue-600 font-semibold' }
+    { name: 'FAQ', href: '/faq' }
   ]
 
   return (
@@ -140,7 +139,7 @@ const Header = () => {
                 ) : (
                   <Link
                     href={item.href}
-                    className={item.className || "text-gray-700 hover:text-primary-600 font-medium transition-colors"}
+                    className="text-gray-700 hover:text-primary-600 font-medium transition-colors"
                   >
                     {item.name}
                   </Link>
@@ -296,9 +295,7 @@ const Header = () => {
                   ) : (
                     <Link
                       href={item.href}
-                      className={`block py-2 font-medium transition-colors text-base ${
-                        item.className || "text-gray-700 hover:text-primary-600"
-                      }`}
+                      className="block py-2 font-medium transition-colors text-base text-gray-700 hover:text-primary-600"
                       onClick={() => setIsMenuOpen(false)}
                     >
                       {item.name}

@@ -2,9 +2,9 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { useAuth } from '@/contexts/AuthContext'
 import { Eye, EyeOff, LogIn } from 'lucide-react'
-import { Metadata } from 'next'
 
 export default function LoginPage() {
   const [email, setEmail] = useState('')
@@ -112,15 +112,31 @@ export default function LoginPage() {
             </div>
           </form>
 
-          <div className="mt-8 pt-6 border-t border-gray-200">
-            <div className="text-sm text-heritage-brown opacity-70">
-              <h4 className="font-semibold mb-2">Demo Accounts:</h4>
-              <div className="space-y-1">
-                <p><strong>Admin:</strong> admin@kaashirath.com / admin123</p>
-                <p><strong>Client:</strong> client@example.com / client123</p>
-              </div>
-            </div>
+          <div className="flex items-center gap-3 my-6">
+            <div className="h-px bg-gray-200 flex-1" />
+            <span className="text-sm text-heritage-brown opacity-60">or</span>
+            <div className="h-px bg-gray-200 flex-1" />
           </div>
+
+          <a
+            href="/api/auth/google"
+            className="w-full flex items-center justify-center gap-3 border border-gray-300 rounded-lg py-3 px-4 hover:bg-gray-50 transition-colors font-medium text-heritage-brown"
+          >
+            <svg className="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.76h3.57c2.08-1.92 3.27-4.74 3.27-8.09Z" />
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.76c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23Z" />
+              <path fill="#FBBC05" d="M5.84 14.11a6.6 6.6 0 0 1 0-4.22V7.05H2.18a11 11 0 0 0 0 9.9l3.66-2.84Z" />
+              <path fill="#EA4335" d="M12 4.75c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 1.46 14.97.5 12 .5A11 11 0 0 0 2.18 7.05l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53Z" />
+            </svg>
+            Continue with Google
+          </a>
+
+          <p className="mt-6 text-center text-sm text-heritage-brown opacity-80">
+            New to Kaashirath?{' '}
+            <Link href="/signup" className="font-semibold text-heritage-burgundy hover:underline">
+              Create an account
+            </Link>
+          </p>
         </div>
       </div>
     </div>

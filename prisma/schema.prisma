@@ -89,7 +89,7 @@ enum NotificationType {
 model User {
   id                      String        @id @default(cuid())
   email                   String        @unique
-  password                String
+  password                String?
   name                    String
   role                    UserRole      @default(USER)
   isActive                Boolean       @default(true) @map("is_active")
@@ -99,6 +99,12 @@ model User {
   createdAt               DateTime      @default(now()) @map("created_at")
   updatedAt               DateTime      @updatedAt @map("updated_at")
   metadata                String?       // JSON as string in SQLite
+
+  googleId                String?       @unique @map("google_id")
+  image                   String?
+  authProvider            String        @default("credentials") @map("auth_provider")
+  marketingConsent        Boolean       @default(false) @map("marketing_consent")
+  signupSource            String?       @map("signup_source")
 
   // Relations
   sessions                UserSession[]
