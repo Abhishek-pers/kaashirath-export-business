@@ -114,3 +114,7 @@ data/sessions.json
 data/clients.json
 data/cart_analytics.json
 data/geolocation.json
+
+# Database exports - contain password hashes, customer emails and visitor IP addresses
+data-export.json
+data-export*.json

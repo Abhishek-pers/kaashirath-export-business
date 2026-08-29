@@ -1,5 +1,6 @@
 import nodemailer, { type Transporter } from 'nodemailer'
 import type { CaptureResult } from './leadCapture'
+import { getSalesInbox } from './settings'
 
 /**
  * Best-effort notification. Every function here swallows its own errors.
@@ -68,9 +69,21 @@ export interface LeadNotification {
 }
 
 export async function notifyNewLead(lead: LeadNotification, result: CaptureResult): Promise<void> {
-  const salesInbox =
-    process.env.SALES_MANAGER_EMAIL || process.env.ADMIN_EMAIL || process.env.BUSINESS_EMAIL
+  // Resolved per send rather than at import time so an admin changing the
+  // address takes effect without restarting the server.
+  let salesInbox: string | null = null
+  try {
+    salesInbox = await getSalesInbox()
+  } catch (err) {
+    console.error('[notify] could not resolve the sales inbox:', (err as Error).message)
+  }
 
+  if (!salesInbox) {
+    console.warn(
+      '[notify] no sales notification address configured - the lead is saved but nobody was emailed. ' +
+        'Set one at /admin/settings.'
+    )
+  }
   const internal = [
     `New enquiry ${result.inquiryId}`,
     `Priority: ${result.priority}`,
